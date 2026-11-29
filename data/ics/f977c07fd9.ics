@@ -133,4 +133,19 @@ LOCATION:إلكتروني
 DESCRIPTION:نظري · وجاهي · الأعمال والتجارة ال
  الكترونية – العلوم الادارية والمالية
 END:VEVENT
+BEGIN:VEVENT
+UID:bc9be5e0ae1176a2@uopstaff
+DTSTAMP:20270314T000000Z
+DTSTART;TZID=Asia/Amman:20270314T210000
+DTEND;TZID=Asia/Amman:20270314T220000
+RRULE:FREQ=WEEKLY;BYDAY=TU,TH,SU;UNTIL=20270622T205959Z
+EXDATE;TZID=Asia/Amman:20270516T210000,20270518T210000,20270525T210000,2027
+ 0606T210000
+SUMMARY:9304000 خدمة المجتمع المحلي ( الاعمال وا
+ لتجارة الالكترونية ) – ش1
+LOCATION:إلكتروني
+DESCRIPTION:نظري · الكتروني كامل · الأعمال وال
+ تجارة الالكترونية – العلوم الادارية وال
+ مالية
+END:VEVENT
 END:VCALENDAR

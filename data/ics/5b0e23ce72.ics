@@ -110,7 +110,7 @@ DESCRIPTION:نظري · الكتروني كامل · العلوم الأس
  اسية - متطلبات الجامعة – الآداب والعلوم
 END:VEVENT
 BEGIN:VEVENT
-UID:b069b6de7e5cabc6@uopstaff
+UID:c9664a50cdb5c020@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270315T110000
 DTEND;TZID=Asia/Amman:20270315T123000
@@ -122,7 +122,7 @@ DESCRIPTION:نظري · وجاهي · المحاسبة – العلوم ا
  لادارية والمالية
 END:VEVENT
 BEGIN:VEVENT
-UID:c9664a50cdb5c020@uopstaff
+UID:b069b6de7e5cabc6@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270315T110000
 DTEND;TZID=Asia/Amman:20270315T123000

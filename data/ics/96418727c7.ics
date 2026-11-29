@@ -148,4 +148,19 @@ DESCRIPTION:نظري · الكتروني كامل · ذكاء الأعما
  ل وتحليل البيانات – العلوم الادارية وال
  مالية
 END:VEVENT
+BEGIN:VEVENT
+UID:79c0add1137ff244@uopstaff
+DTSTAMP:20270314T000000Z
+DTSTART;TZID=Asia/Amman:20270314T210000
+DTEND;TZID=Asia/Amman:20270314T220000
+RRULE:FREQ=WEEKLY;BYDAY=TU,TH,SU;UNTIL=20270622T205959Z
+EXDATE;TZID=Asia/Amman:20270516T210000,20270518T210000,20270525T210000,2027
+ 0606T210000
+SUMMARY:9307000 خدمة المجتمع المحلي ( ذكاءالأعما
+ ل وتحليل البيانات ) – ش1
+LOCATION:إلكتروني
+DESCRIPTION:نظري · الكتروني كامل · ذكاء الأعما
+ ل وتحليل البيانات – العلوم الادارية وال
+ مالية
+END:VEVENT
 END:VCALENDAR

@@ -87,7 +87,7 @@ DESCRIPTION:نظري · وجاهي · المحاسبة – العلوم ا
  لادارية والمالية
 END:VEVENT
 BEGIN:VEVENT
-UID:31e42b2517f24b3c@uopstaff
+UID:b4f3277c0eec72ff@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270315T123000
 DTEND;TZID=Asia/Amman:20270315T140000
@@ -99,7 +99,7 @@ DESCRIPTION:نظري · وجاهي · المحاسبة – العلوم ا
  لادارية والمالية
 END:VEVENT
 BEGIN:VEVENT
-UID:b4f3277c0eec72ff@uopstaff
+UID:31e42b2517f24b3c@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270315T123000
 DTEND;TZID=Asia/Amman:20270315T140000

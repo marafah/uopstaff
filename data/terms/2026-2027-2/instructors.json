@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-11-29T10:35:02Z",
+"updated": "2026-11-29T19:23:52Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -654,7 +654,7 @@
 {
 "id": "96418727c7",
 "name": "د. احمد علي صالح عيادات",
-"sections": 4,
+"sections": 5,
 "department": "ذكاء الأعمال وتحليل البيانات",
 "faculty": "العلوم الادارية والمالية",
 "email": "ahmad.eyadat@uop.edu.jo",
@@ -1224,7 +1224,7 @@
 {
 "id": "71c16962d8",
 "name": "د. خلف سهيل عيسى البقاعين",
-"sections": 4,
+"sections": 5,
 "department": "التكنولوجيا المالية",
 "faculty": "العلوم الادارية والمالية",
 "email": "kbqain@uop.edu.jo",
@@ -1623,7 +1623,7 @@
 {
 "id": "b4a6ffae9b",
 "name": "د. سيما غالب مصطفى مقاطف",
-"sections": 4,
+"sections": 5,
 "department": "التسويق الرقمي",
 "faculty": "العلوم الادارية والمالية",
 "email": "smagatef@uop.edu.jo",
@@ -2427,13 +2427,13 @@
 "email": "muhammad.kawakzeh@uop.edu.jo",
 "ext": "6333",
 "office": "",
-"photo": "assets/photos/26b49fc8a65e6ba4.jpg",
+"photo": "assets/photos/e8842629a22fcfe4.jpg",
 "rank": "أستاذ مشارك",
-"job": "أستاذ مشارك في قسم اللغة العربية وآدابها",
+"job": "عضو هيئة تدريسية",
 "role": "",
-"profile": "https://artsci.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F000D00",
+"profile": "https://artsci.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F00",
 "name_en": "Muhammad Hasan Bakhit Kawakzeh",
-"directory_id": "A:6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F000D00",
+"directory_id": "A:6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F00",
 "corrected": false,
 "ics": "data/ics/635e6332ba.ics"
 },
@@ -3238,7 +3238,7 @@
 {
 "id": "f977c07fd9",
 "name": "د. واصف محمود سعد مطر",
-"sections": 4,
+"sections": 5,
 "department": "الأعمال والتجارة الالكترونية",
 "faculty": "العلوم الادارية والمالية",
 "email": "wasef.matar@uop.edu.jo",
@@ -3276,7 +3276,7 @@
 {
 "id": "0235650c09",
 "name": "د. ياسر محمد احمد همشري",
-"sections": 4,
+"sections": 5,
 "department": "المحاسبة",
 "faculty": "العلوم الادارية والمالية",
 "email": "yhamshari@uop.edu.jo",
@@ -3466,7 +3466,7 @@
 {
 "id": "d5ca07c8e5",
 "name": "د.عمر صالح عقلة الحواطمة",
-"sections": 4,
+"sections": 6,
 "department": "إدارة سلاسل التوريد والعلوم اللوجستية",
 "faculty": "العلوم الادارية والمالية",
 "email": "omar.alhawatmeh@uop.edu.jo",
