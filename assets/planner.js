@@ -117,7 +117,7 @@
             <button type="button" class="btn btn-sm btn-outline-danger" id="pl-clear" ${st.courses.length ? '' : 'disabled'}><i class="bi bi-trash3"></i> مسح</button>
           </div></div></div>
         <div class="pl-courses">${st.courses.map(cid => courseCard(cid, st, inClash, chosen)).join('')}</div>
-        ${chosen.length ? `<section class="card mt-3"><div class="card-header"><i class="bi bi-calendar-week"></i> جدولي الأسبوعي</div>
+        ${chosen.length ? `<section class="card mt-3" id="pl-week"><div class="card-header"><i class="bi bi-calendar-week"></i> جدولي الأسبوعي</div>
           <div class="card-body">${U.weekGrid(weekItems, {})}</div></section>` : ''}
       </section></div>`;
     bind(st, chosen);
@@ -169,21 +169,50 @@
       return { combo, days: days.size, gaps, closed, s: closed * 1000 + days.size * 100 + gaps / 30 };
     };
     const ranked = found.map(score).sort((a, b) => a.s - b.s).slice(0, 6);
-    U.modal('<i class="bi bi-magic"></i> توزيعات مقترحة بلا تعارض', ranked.length ? `<p class="small text-muted">الأفضل أولاً: شعب فيها مقاعد، ثم أقل أيام دوام، ثم أقل فراغات بين المحاضرات.${found.length >= 3000 ? ' (من أول 3000 توزيع ممكن)' : ` (من ${found.length} توزيعاً ممكناً)`}</p>
+    const isCurrent = r => r.combo.every(s => st.pick[partId(s)] === U.sectionKey(s));
+    const items = combo => combo.flatMap(s => s.meetings.filter(live).map(m => ({ day: m.day, start: m.start, end: m.end, title: `${s.code} ش${s.section}`,
+      sub: s.room === '0' ? 'قاعة افتراضية' : s.room, cls: (U.MODE[m.mode] || {}).cls })));
+    // the option in detail: its week and its sections (time, room, instructor, seats), and the button that adopts it
+    const detail = (r, i) => `<div class="pl-sug-d mt-2" id="pl-sd-${i}" hidden>
+        ${U.weekGrid(items(r.combo), { px: 34 })}
+        <div class="table-responsive mt-2"><table class="table table-sm align-middle mb-2 small"><thead><tr><th>المقرر</th><th>النشاط</th><th class="text-center">الشعبة</th><th>الوقت</th><th>القاعة</th><th>المدرس</th><th class="text-center">المقاعد</th></tr></thead>
+          <tbody>${r.combo.slice().sort((a, b) => a.code.localeCompare(b.code)).map(s => `<tr><td><b dir="ltr">${esc(s.code)}</b> ${esc(s.name)}</td><td>${esc(s.activity)}</td><td class="text-center">${esc(s.section)}</td>
+            <td>${s.meetings.map(m => `<b dir="ltr">${m.start || ''}${m.end ? '–' + m.end : ''}</b> ${esc(U.DAYS[m.day] || '')}${m.mode !== 'وجاهي' ? ' · ' + esc(m.mode) : ''}`).join('<br>')}</td>
+            <td>${s.room === '0' ? 'قاعة افتراضية' : esc(s.room)}</td><td>${esc(s.instructor)}</td>
+            <td class="text-center"><span dir="ltr" class="${free(s) > 0 ? '' : 'text-danger fw-bold'}">${s.registered}/${s.capacity}</span></td></tr>`).join('')}</tbody></table></div>
+        <div class="d-flex justify-content-end">${isCurrent(r)
+          ? '<span class="badge text-bg-secondary p-2"><i class="bi bi-check2"></i> هذا هو توزيعك الحالي</span>'
+          : `<button type="button" class="btn btn-sm btn-primary" data-apply="${i}"><i class="bi bi-check2-circle"></i> اعتماد هذا التوزيع</button>`}</div></div>`;
+    U.modal('<i class="bi bi-magic"></i> توزيعات مقترحة بلا تعارض', ranked.length ? `<p class="small text-muted">الأفضل أولاً: شعب فيها مقاعد، ثم أقل أيام دوام، ثم أقل فراغات بين المحاضرات.${found.length >= 3000 ? ' (من أول 3000 توزيع ممكن)' : ''} اضغط «عرض الجدول» لترى الخيار بالتفصيل ثم اعتمده.</p>
       ${ranked.map((r, i) => `<div class="pl-sug"><div class="d-flex flex-wrap gap-2 align-items-center mb-1"><b>الخيار ${i + 1}</b>
           <span class="badge text-bg-light border">${r.days} أيام دوام</span><span class="badge text-bg-light border">${r.gaps ? `فراغات ${U.dur(r.gaps)}` : 'بلا فراغات'}</span>
           ${r.closed ? `<span class="badge text-bg-danger">${r.closed} شعبة مغلقة</span>` : '<span class="badge text-bg-success">كل الشعب فيها مقاعد</span>'}
-          <button type="button" class="btn btn-sm btn-primary ms-auto" data-apply="${i}">اعتماد هذا التوزيع</button></div>
-        <div class="small">${r.combo.slice().sort((a, b) => a.code.localeCompare(b.code)).map(s => `<span class="d-inline-block me-3"><b dir="ltr">${esc(s.code)}</b> ${esc(s.activity)} ش${esc(s.section)}</span>`).join('')}</div></div>`).join('')}`
+          ${isCurrent(r) ? '<span class="badge text-bg-secondary">التوزيع الحالي</span>' : ''}
+          <button type="button" class="btn btn-sm btn-outline-primary ms-auto" data-show="${i}" aria-expanded="false" aria-controls="pl-sd-${i}"><i class="bi bi-calendar-week"></i> عرض الجدول</button></div>
+        <div class="small">${r.combo.slice().sort((a, b) => a.code.localeCompare(b.code)).map(s => `<span class="d-inline-block me-3"><b dir="ltr">${esc(s.code)}</b> ${esc(s.activity)} ش${esc(s.section)}</span>`).join('')}</div>
+        ${detail(r, i)}</div>`).join('')}`
       : nodes > 400000 ? '<div class="alert alert-warning mb-0">توقّف البحث قبل إيجاد توزيع (عدد الاحتمالات كبير جداً). اختر شعبة لبعض المقررات يدوياً ثم أعد المحاولة.</div>'
         : '<div class="alert alert-warning mb-0">لا يوجد توزيع بلا تعارض لهذه المقررات معاً. جرّب إزالة مقرر أو اختيار درجة أخرى.</div>');
+    document.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
+      const d = $('#pl-sd-' + b.dataset.show), open = d.hidden;
+      d.hidden = !open; b.setAttribute('aria-expanded', open);
+      b.innerHTML = open ? '<i class="bi bi-chevron-up"></i> إخفاء الجدول' : '<i class="bi bi-calendar-week"></i> عرض الجدول';
+    }));
     document.querySelectorAll('[data-apply]').forEach(b => b.addEventListener('click', () => {
-      const r = ranked[+b.dataset.apply];
+      const n = +b.dataset.apply, r = ranked[n];
       const s2 = readState();
-      r.combo.forEach(s => { s2.pick[partId(s)] = U.sectionKey(s); });
+      let changed = 0;
+      r.combo.forEach(s => { if (s2.pick[partId(s)] !== U.sectionKey(s)) changed++; s2.pick[partId(s)] = U.sectionKey(s); });
       writeState(s2);
       bootstrap.Modal.getInstance($('#pgModal')).hide();
       render();
+      // what changed, where it can be seen: the week below
+      const wk = $('#pl-week');
+      if (wk) {
+        wk.insertAdjacentHTML('afterbegin', `<div class="alert alert-success d-flex align-items-center gap-2 m-2 py-2" role="status"><i class="bi bi-check-circle-fill"></i>
+          اعتُمد الخيار ${n + 1}: ${changed === 1 ? 'تغيّرت شعبة واحدة' : changed === 2 ? 'تغيّرت شعبتان' : `تغيّرت ${changed} شعب`}. هذا جدولك الأسبوعي الآن.</div>`);
+        wk.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }));
   }
 
@@ -226,6 +255,11 @@
     lines.push('END:VCALENDAR');
     U.download('جدولي.ics', lines.map(fold).join('\r\n') + '\r\n', 'text/calendar;charset=utf-8');
   }
+  // landscape A4: about 560px for the hours once the page header and the days row are drawn
+  function weekPx(items) {
+    const t = items.filter(x => x.start), lo = Math.min(8 * 60, ...t.map(x => toMin(x.start))), hi = Math.max(16 * 60, ...t.map(x => toMin(x.end)));
+    return Math.max(34, Math.min(70, Math.floor(560 / Math.max(1, Math.ceil(hi / 60) - Math.floor(lo / 60)))));
+  }
   function print(chosen) {
     const items = chosen.flatMap(s => s.meetings.filter(live).map(m => ({ day: m.day, start: m.start, end: m.end, title: `${s.code} ش${s.section}`,
       sub: s.room === '0' ? 'قاعة افتراضية' : s.room, cls: (U.MODE[m.mode] || {}).cls })));
@@ -233,7 +267,9 @@
       title: 'جدولي الدراسي', subtitle: TT.term, source: 'مخطط الجدول – للتخطيط فقط، التسجيل من بوابة الجامعة', orientation: 'landscape',
       css: ['https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css', 'assets/app.css'],
       stats: [['مقرر', new Set(chosen.map(s => s.code)).size], ['شعبة', chosen.length], ['أيام دوام', new Set(items.map(x => x.day)).size]],
-      raw: U.weekGrid(items, { px: 42, cls: 'wk-print' }),
+      // the week on a page of its own (after the table of sections), each hour as tall as the page allows
+      raw: `<div class="pl-print-wk"><div class="part-h">الجدول الأسبوعي</div>${U.weekGrid(items, { px: weekPx(items), cls: 'wk-print' })}</div>`,
+      rawCss: '.pl-print-wk { break-before: page; break-inside: avoid; }',
       sections: [{ columns: ['المقرر', 'النشاط', 'الشعبة', 'الوقت', 'القاعة', 'المدرس', 'المقاعد'], numCols: [2],
         rows: chosen.slice().sort((a, b) => a.code.localeCompare(b.code)).map(s => [{ html: `<b dir="ltr">${esc(s.code)}</b> ${esc(s.name)}` }, s.activity, { text: s.section, cls: 'num' },
           { html: s.meetings.map(m => `<b dir="ltr">${m.start}–${m.end}</b> ${esc(U.DAYS[m.day])}${m.mode !== 'وجاهي' ? ' · ' + esc(m.mode) : ''}`).join('<br>') },

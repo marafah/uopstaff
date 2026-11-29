@@ -1,6 +1,6 @@
 /* Print reports: a clean A4 document built from the data (not a print of the screen).
    printReport({ title, subtitle, filters: [[label, value]], stats: [[label, value]], sections: [{ title?, columns, rows, widths? }],
-                 orientation: 'landscape' | 'portrait', paper: 'A4' | 'A3', note, fit, fitParts })
+                 orientation: 'landscape' | 'portrait', paper: 'A4' | 'A3', note, fit, fitParts, raw, rawCss })
    (fitParts: each .part of o.raw on its own page, scaled to fit it but not below minZoom; fitMax: one-page fit may enlarge up to it;
    compact: a one-line header; hideFilters; frame + noPrint: draw a preview; returns a promise of { zoom, pages }) builds it (fit: scaled to one page) in a hidden frame and opens the print dialog
    (where "Save as PDF" saves it as a file). */
@@ -206,7 +206,7 @@ window.printReport = (function () {
     const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(o.title)}</title>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
       ${(o.css || []).map(h => `<link rel="stylesheet" href="${new URL(h, location.href).href}">`).join('')}
-      <style>${CSS.replace('__PAPER__', paper).replace('__ORIENT__', orient).replace('__MARGIN__', o.fit ? '0' : '14mm 12mm 16mm')}${o.raw ? RAW_CSS : ''}</style></head><body class="${o.fit ? 'fit' : ''} ${o.compact ? 'compact' : ''}">
+      <style>${CSS.replace('__PAPER__', paper).replace('__ORIENT__', orient).replace('__MARGIN__', o.fit ? '0' : '14mm 12mm 16mm')}${o.raw ? RAW_CSS : ''}${o.rawCss || ''}</style></head><body class="${o.fit ? 'fit' : ''} ${o.compact ? 'compact' : ''}">
       <div class="page">
         <header class="rh"><img src="${logo}" alt="">
           <div class="t"><small>بوصلة البترا · جامعة البترا</small><h1>${esc(o.title)}</h1>${o.subtitle ? `<h2>${esc(o.subtitle)}</h2>` : ''}</div>
