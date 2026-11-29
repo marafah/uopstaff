@@ -174,7 +174,7 @@
       sub: s.room === '0' ? 'قاعة افتراضية' : s.room, cls: (U.MODE[m.mode] || {}).cls })));
     // the option in detail: its week and its sections (time, room, instructor, seats), and the button that adopts it
     const detail = (r, i) => `<div class="pl-sug-d mt-2" id="pl-sd-${i}" hidden>
-        ${U.weekGrid(items(r.combo), { px: 34 })}
+        ${U.weekGrid(items(r.combo), { px: 46 })}
         <div class="table-responsive mt-2"><table class="table table-sm align-middle mb-2 small"><thead><tr><th>المقرر</th><th>النشاط</th><th class="text-center">الشعبة</th><th>الوقت</th><th>القاعة</th><th>المدرس</th><th class="text-center">المقاعد</th></tr></thead>
           <tbody>${r.combo.slice().sort((a, b) => a.code.localeCompare(b.code)).map(s => `<tr><td><b dir="ltr">${esc(s.code)}</b> ${esc(s.name)}</td><td>${esc(s.activity)}</td><td class="text-center">${esc(s.section)}</td>
             <td>${s.meetings.map(m => `<b dir="ltr">${m.start || ''}${m.end ? '–' + m.end : ''}</b> ${esc(U.DAYS[m.day] || '')}${m.mode !== 'وجاهي' ? ' · ' + esc(m.mode) : ''}`).join('<br>')}</td>
@@ -184,15 +184,24 @@
           ? '<span class="badge text-bg-secondary p-2"><i class="bi bi-check2"></i> هذا هو توزيعك الحالي</span>'
           : `<button type="button" class="btn btn-sm btn-primary" data-apply="${i}"><i class="bi bi-check2-circle"></i> اعتماد هذا التوزيع</button>`}</div></div>`;
     U.modal('<i class="bi bi-magic"></i> توزيعات مقترحة بلا تعارض', ranked.length ? `<p class="small text-muted">الأفضل أولاً: شعب فيها مقاعد، ثم أقل أيام دوام، ثم أقل فراغات بين المحاضرات.${found.length >= 3000 ? ' (من أول 3000 توزيع ممكن)' : ''} اضغط «عرض الجدول» لترى الخيار بالتفصيل ثم اعتمده.</p>
-      ${ranked.map((r, i) => `<div class="pl-sug"><div class="d-flex flex-wrap gap-2 align-items-center mb-1"><b>الخيار ${i + 1}</b>
-          <span class="badge text-bg-light border">${r.days} أيام دوام</span><span class="badge text-bg-light border">${r.gaps ? `فراغات ${U.dur(r.gaps)}` : 'بلا فراغات'}</span>
-          ${r.closed ? `<span class="badge text-bg-danger">${r.closed} شعبة مغلقة</span>` : '<span class="badge text-bg-success">كل الشعب فيها مقاعد</span>'}
-          ${isCurrent(r) ? '<span class="badge text-bg-secondary">التوزيع الحالي</span>' : ''}
-          <button type="button" class="btn btn-sm btn-outline-primary ms-auto" data-show="${i}" aria-expanded="false" aria-controls="pl-sd-${i}"><i class="bi bi-calendar-week"></i> عرض الجدول</button></div>
-        <div class="small">${r.combo.slice().sort((a, b) => a.code.localeCompare(b.code)).map(s => `<span class="d-inline-block me-3"><b dir="ltr">${esc(s.code)}</b> ${esc(s.activity)} ش${esc(s.section)}</span>`).join('')}</div>
-        ${detail(r, i)}</div>`).join('')}`
+      ${(() => {
+        // the options side by side: a row per option, a column per course; a section other than the one chosen now is
+        // highlighted, a section with no seat left is red
+        const cols = ranked[0].combo.slice().sort((a, b) => a.code.localeCompare(b.code) || a.activity.localeCompare(b.activity)).map(partId);
+        const head = id => { const s = ranked[0].combo.find(x => partId(x) === id); return `<th class="text-center" title="${esc(s.name)} – ${esc(s.activity)}"><b dir="ltr">${esc(s.code)}</b>${s.activity !== 'نظري' ? `<small class="d-block fw-normal">${esc(s.activity)}</small>` : ''}</th>`; };
+        const cell = (r, id) => { const s = r.combo.find(x => partId(x) === id), chg = st.pick[id] && st.pick[id] !== U.sectionKey(s), full = free(s) <= 0;
+          return `<td class="text-center pl-cmp-c${chg ? ' chg' : ''}${full ? ' full' : ''}" title="${full ? 'مغلقة (لا مقاعد)' : 'فيها مقاعد'}${chg ? ' · غير الشعبة المختارة الآن' : ''}">ش${esc(s.section)}${full ? ' <i class="bi bi-lock-fill"></i>' : ''}</td>`; };
+        return `<div class="table-responsive"><table class="table table-sm align-middle pl-cmp mb-1"><thead><tr><th>الخيار</th><th class="text-center">أيام الدوام</th><th class="text-center">الفراغات</th><th class="text-center">مغلقة</th>${cols.map(head).join('')}<th></th></tr></thead>
+          <tbody>${ranked.map((r, i) => `<tr class="${isCurrent(r) ? 'cur' : ''}"><th class="text-nowrap">${i + 1}${isCurrent(r) ? ' <span class="badge text-bg-secondary">الحالي</span>' : ''}</th>
+            <td class="text-center">${r.days}</td><td class="text-center text-nowrap">${r.gaps ? U.dur(r.gaps) : 'لا يوجد'}</td>
+            <td class="text-center">${r.closed ? `<span class="badge text-bg-danger">${r.closed}</span>` : '<span class="badge text-bg-success">0</span>'}</td>
+            ${cols.map(id => cell(r, id)).join('')}
+            <td class="text-nowrap"><button type="button" class="btn btn-sm btn-outline-primary" data-show="${i}" aria-expanded="false" aria-controls="pl-sd-${i}"><i class="bi bi-calendar-week"></i> عرض الجدول</button></td></tr>
+            <tr class="pl-cmp-d"><td colspan="${cols.length + 5}">${detail(r, i)}</td></tr>`).join('')}</tbody></table></div>
+          <p class="small text-muted mb-0"><span class="pl-cmp-key chg">ش</span> شعبة غير المختارة الآن · <span class="pl-cmp-key full">ش <i class="bi bi-lock-fill"></i></span> شعبة مغلقة (لا مقاعد)</p>`;
+      })()}`
       : nodes > 400000 ? '<div class="alert alert-warning mb-0">توقّف البحث قبل إيجاد توزيع (عدد الاحتمالات كبير جداً). اختر شعبة لبعض المقررات يدوياً ثم أعد المحاولة.</div>'
-        : '<div class="alert alert-warning mb-0">لا يوجد توزيع بلا تعارض لهذه المقررات معاً. جرّب إزالة مقرر أو اختيار درجة أخرى.</div>');
+        : '<div class="alert alert-warning mb-0">لا يوجد توزيع بلا تعارض لهذه المقررات معاً. جرّب إزالة مقرر أو اختيار درجة أخرى.</div>', { wide: true });
     document.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
       const d = $('#pl-sd-' + b.dataset.show), open = d.hidden;
       d.hidden = !open; b.setAttribute('aria-expanded', open);
