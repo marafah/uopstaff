@@ -66,4 +66,31 @@ LOCATION:9118 – مبنى كلية العلوم الإدارية
 DESCRIPTION:نظري · وجاهي · ذكاء الأعمال وتحليل 
  البيانات – العلوم الادارية والمالية
 END:VEVENT
+BEGIN:VEVENT
+UID:79c9d9f9f3d2ac50@uopstaff
+DTSTAMP:20270314T000000Z
+DTSTART;TZID=Asia/Amman:20270315T110000
+DTEND;TZID=Asia/Amman:20270315T123000
+RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270622T205959Z
+EXDATE;TZID=Asia/Amman:20270517T110000,20270519T110000
+SUMMARY:307202 أساسيات البرمجة لذكاء الاعمال – 
+ ش1
+LOCATION:إلكتروني
+DESCRIPTION:نظري · وجاهي · ذكاء الأعمال وتحليل 
+ البيانات – العلوم الادارية والمالية
+END:VEVENT
+BEGIN:VEVENT
+UID:ed5508fbab631aa6@uopstaff
+DTSTAMP:20270314T000000Z
+DTSTART;TZID=Asia/Amman:20270314T110000
+DTEND;TZID=Asia/Amman:20270314T120000
+RRULE:FREQ=WEEKLY;BYDAY=TU,SU;UNTIL=20270622T205959Z
+EXDATE;TZID=Asia/Amman:20270516T110000,20270518T110000,20270525T110000,2027
+ 0606T110000
+SUMMARY:307204 مقدمه في قواعد بيانات الاعمال – 
+ ش2
+LOCATION:إلكتروني
+DESCRIPTION:نظري · وجاهي · ذكاء الأعمال وتحليل 
+ البيانات – العلوم الادارية والمالية
+END:VEVENT
 END:VCALENDAR
