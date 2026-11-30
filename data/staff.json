@@ -1,5 +1,5 @@
 {
-"updated": "2026-11-29T19:20:27Z",
+"updated": "2026-11-30T11:44:56Z",
 "main_line": "+96265799555",
 "main_line_display": "06 5799555",
 "faculties": [
@@ -393,7 +393,7 @@
 "name": "الكادر الإداري – كلية الآداب والعلوم",
 "kind": "admin",
 "url": "https://artsci.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"count": 17,
+"count": 19,
 "faculty": 5
 },
 {
@@ -8587,7 +8587,7 @@
 "photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20070088.JPG"
 },
 {
-"id": "A:6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F00",
+"id": "A:6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F000D00",
 "type": "academic",
 "faculty": 5,
 "name": "د. محمد حسن بخيت قواقزة",
@@ -8604,7 +8604,7 @@
 "office": "6333",
 "email": "muhammad.kawakzeh@uop.edu.jo",
 "photo": "assets/photos/e8842629a22fcfe4.jpg",
-"profile": "https://artsci.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F00",
+"profile": "https://artsci.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F000D00",
 "source": "academic_api",
 "photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20222010.jpeg"
 },
@@ -9692,7 +9692,7 @@
 "faculty": 5,
 "name": "براءة بسام الخوالدة",
 "name_en": "Bara’ah Bassam Alkhawaldeh",
-"job": "سكرتيرة العميد",
+"job": "سكرتيرة القسم",
 "rank": "",
 "rank_order": 99,
 "role": "",
@@ -9775,6 +9775,28 @@
 "photo_src": "https://artsci.uop.edu.jo/PublishingImages/Staff/Kholod%20Ahmad.jpg"
 },
 {
+"id": "S:artsci:30",
+"type": "admin",
+"faculty": 5,
+"name": "دينا عدنان علي بدارنة",
+"name_en": "Dina Adnan Ali Badarneh",
+"job": "سكرتاريا / قسم اللغة العربية وآدابها",
+"rank": "",
+"rank_order": 99,
+"role": "",
+"sort": 30,
+"department": "",
+"specialization": "",
+"qualification": "بكالوريوس – جامعة القدس المفتوحة",
+"ext": "6110",
+"office": "كلية الآداب والعلوم",
+"email": "dina.badarneh@uop.edu.jo",
+"photo": "assets/photos/3dfbb76bc4fcdd36.jpg",
+"profile": "https://artsci.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"source": "admin_artsci",
+"photo_src": "https://artsci.uop.edu.jo/PublishingImages/Staff/Dina%20Badarneh.jpg"
+},
+{
 "id": "S:artsci:26",
 "type": "admin",
 "faculty": 5,
@@ -9853,7 +9875,7 @@
 "sort": 30,
 "department": "",
 "specialization": "",
-"qualification": "البكالوريوس – جامعة العلوم و التكنولوجيا الاردنية",
+"qualification": "البكالوريوس – جامعة العلوم والتكنولوجيا الاردنية",
 "ext": "7104",
 "office": "كلية تكنولوجيا المعلومات",
 "email": "oabualhaj@uop.edu.jo",
@@ -9883,6 +9905,28 @@
 "profile": "https://artsci.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
 "source": "admin_artsci",
 "photo_src": "https://artsci.uop.edu.jo/PublishingImages/Staff/%D9%81%D8%A7%D8%B7%D9%85%D8%A9%20%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%B1%D8%B6%D8%A7%20%D8%B9%D9%88%D8%A7%D8%AF%20.JPG"
+},
+{
+"id": "S:artsci:29",
+"type": "admin",
+"faculty": 5,
+"name": "فرح حسام طارق الزبن",
+"name_en": "Farah Hossam Tareq AlZaben",
+"job": "سكرتيرة اقسام / كلية الآداب والعلوم",
+"rank": "",
+"rank_order": 99,
+"role": "",
+"sort": 30,
+"department": "",
+"specialization": "",
+"qualification": "الماجستير في الإدارة والقيادة التربوية – جامعة الشرق الأوسط",
+"ext": "6410",
+"office": "كلية الآداب والعلوم",
+"email": "farah.alzaben@uop.edu.jo",
+"photo": "assets/photos/7e04cf53f9ced179.jpg",
+"profile": "https://artsci.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"source": "admin_artsci",
+"photo_src": "https://artsci.uop.edu.jo/PublishingImages/Staff/Farah%20AlZaben.jpg"
 },
 {
 "id": "S:artsci:9",

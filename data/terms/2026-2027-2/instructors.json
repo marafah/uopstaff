@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-11-29T19:23:52Z",
+"updated": "2026-11-30T11:50:30Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -190,7 +190,7 @@
 {
 "id": "fdaf185a01",
 "name": "أ.د. صبحي محمد هايل موسى البزلميط",
-"sections": 4,
+"sections": 3,
 "department": "هندسة العمارة",
 "faculty": "العمارة و التصميم",
 "email": "subhi.albazlamit@uop.edu.jo",
@@ -1205,7 +1205,7 @@
 {
 "id": "9d10ee13e8",
 "name": "د. خالد كمال الياس طرزي",
-"sections": 5,
+"sections": 4,
 "department": "هندسة العمارة",
 "faculty": "العمارة و التصميم",
 "email": "ktarazi@uop.edu.jo",
@@ -1775,7 +1775,7 @@
 {
 "id": "68948bfd92",
 "name": "د. عامر محمد عزت مصطفى الجوخدار",
-"sections": 3,
+"sections": 4,
 "department": "هندسة العمارة",
 "faculty": "العمارة و التصميم",
 "email": "amer.aljokhadar@uop.edu.jo",
@@ -2431,9 +2431,9 @@
 "rank": "أستاذ مشارك",
 "job": "عضو هيئة تدريسية",
 "role": "",
-"profile": "https://artsci.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F00",
+"profile": "https://artsci.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F000D00",
 "name_en": "Muhammad Hasan Bakhit Kawakzeh",
-"directory_id": "A:6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F00",
+"directory_id": "A:6D007500680061006D006D00610064002E006B006100770061006B007A0065006800400075006F0070002E006500640075002E006A006F000D00",
 "corrected": false,
 "ics": "data/ics/635e6332ba.ics"
 },
@@ -4139,7 +4139,7 @@
 {
 "id": "cc3014f3a9",
 "name": "م.رعد وجيه هلال عيسوه",
-"sections": 5,
+"sections": 7,
 "department": "هندسة العمارة",
 "faculty": "العمارة و التصميم",
 "email": "ressoh@uop.edu.jo",
@@ -4177,7 +4177,7 @@
 {
 "id": "5c9a3c6221",
 "name": "هيئه تدريسيه",
-"sections": 53,
+"sections": 52,
 "department": "",
 "faculty": "",
 "ics": "data/ics/5c9a3c6221.ics"

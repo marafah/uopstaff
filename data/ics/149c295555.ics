@@ -145,15 +145,15 @@ DESCRIPTION:نظري · وجاهي · العلوم الأساسية - مت
  طلبات الجامعة – الآداب والعلوم
 END:VEVENT
 BEGIN:VEVENT
-UID:4ab436292ff96378@uopstaff
+UID:7174f3dd06657c84@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270314T110000
 DTEND;TZID=Asia/Amman:20270314T120000
 RRULE:FREQ=WEEKLY;BYDAY=TU,SU;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270516T110000,20270518T110000,20270525T110000,2027
  0606T110000
-SUMMARY:9400123 مهارات الاتصال والتواصل باللغة 
- الانجليزية (1) – ش10
+SUMMARY:9400124 مهارات الاتصال والتواصل باللغة 
+ الانجليزية (2) – ش1
 LOCATION:06227 – مبنى كلية الآداب والعلوم
 DESCRIPTION:نظري · وجاهي · العلوم الأساسية - مت
  طلبات الجامعة – الآداب والعلوم
