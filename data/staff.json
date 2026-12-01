@@ -1,5 +1,5 @@
 {
-"updated": "2026-11-30T11:44:56Z",
+"updated": "2026-12-01T19:37:23Z",
 "main_line": "+96265799555",
 "main_line_display": "06 5799555",
 "faculties": [
@@ -8900,7 +8900,7 @@
 "faculty": 5,
 "name": "د. جهينة نهاد ياسين الموسى",
 "name_en": "Juhaina Almusa",
-"job": "Assistant Professor",
+"job": "عضو هيئة تدريس",
 "rank": "أستاذ مساعد",
 "rank_order": 3,
 "role": "",
@@ -8911,10 +8911,10 @@
 "ext": "6307",
 "office": "6307",
 "email": "jalmusa@uop.edu.jo",
-"photo": "assets/photos/a17733a893c1918c.jpg",
+"photo": "assets/photos/aa736c58a10226d8.jpg",
 "profile": "https://artsci.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=4A0061006C006D00750073006100400075006F0070002E006500640075002E006A006F00",
 "source": "academic_api",
-"photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20090074.jpg"
+"photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20090074.png"
 },
 {
 "id": "A:720061006C006B0068006100640065007200400075006F0070002E006500640075002E006A006F00",
