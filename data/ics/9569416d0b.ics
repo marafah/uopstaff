@@ -52,6 +52,18 @@ DESCRIPTION:نظري · وجاهي · علم البيانات والذكا
  ء الاصطناعي – تكنولوجيا المعلومات
 END:VEVENT
 BEGIN:VEVENT
+UID:8c508f5c24e0d6e9@uopstaff
+DTSTAMP:20270314T000000Z
+DTSTART;TZID=Asia/Amman:20270315T140000
+DTEND;TZID=Asia/Amman:20270315T160000
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20270622T205959Z
+EXDATE;TZID=Asia/Amman:20270517T140000
+SUMMARY:606273 مختبر البيانات الضخمة – ش1
+LOCATION:7420 – مبنى كلية تكنولوجيا المعلومات
+DESCRIPTION:عملي · وجاهي · علم البيانات والذكا
+ ء الاصطناعي – تكنولوجيا المعلومات
+END:VEVENT
+BEGIN:VEVENT
 UID:799087f66124b7ad@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270314T090000

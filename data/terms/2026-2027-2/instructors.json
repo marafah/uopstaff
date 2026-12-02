@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-12-01T19:40:12Z",
+"updated": "2026-12-02T16:20:25Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -736,7 +736,7 @@
 "email": "ibrahim.huwari@uop.edu.jo",
 "ext": "6217",
 "office": "",
-"photo": "assets/photos/defc61a92a3fe213.jpg",
+"photo": "assets/photos/e3dc9201aa7084bc.jpg",
 "rank": "أستاذ مشارك",
 "job": "عضو هيئة تدريس",
 "role": "",
@@ -1108,13 +1108,13 @@
 "ics": "data/ics/43d823905d.ics"
 },
 {
-"id": "071ecca28f",
-"name": "د. تاج ا لدين أحمد محمد الوديان",
+"id": "fd9da159e9",
+"name": "د. تاج الدين أحمد محمد الوديان",
 "sections": 5,
 "department": "العلوم التربوية / التربية الرياضية",
 "faculty": "الآداب والعلوم",
 "email": "taj.alwedyan@uop.edu.jo",
-"ext": "6215",
+"ext": "6306",
 "office": "",
 "photo": "assets/photos/acbc4e90e04aa6d9.jpg",
 "rank": "أستاذ مساعد",
@@ -1124,7 +1124,7 @@
 "name_en": "Tajuddin AlWedyan",
 "directory_id": "A:740061006A002E0061006C00770065006400790061006E00400075006F0070002E006500640075002E006A006F00",
 "corrected": false,
-"ics": "data/ics/071ecca28f.ics"
+"ics": "data/ics/fd9da159e9.ics"
 },
 {
 "id": "632e78b91e",
@@ -1992,7 +1992,7 @@
 {
 "id": "66239ce830",
 "name": "د. ضحى محمد عادل محمد الصمادي",
-"sections": 5,
+"sections": 7,
 "department": "علم الحاسوب",
 "faculty": "تكنولوجيا المعلومات",
 "email": "duha.alsmadi@uop.edu.jo",
@@ -2334,7 +2334,7 @@
 {
 "id": "7abc4a72d1",
 "name": "د. علاء محمد اسعد ابو سماحة",
-"sections": 4,
+"sections": 6,
 "department": "علم الحاسوب / الواقع الافتراضي والمعزز",
 "faculty": "تكنولوجيا المعلومات",
 "email": "ala.abusamaha@uop.edu.jo",
@@ -2695,7 +2695,7 @@
 {
 "id": "9569416d0b",
 "name": "د. لميس راتب احمد الزعبي",
-"sections": 4,
+"sections": 5,
 "department": "علم البيانات والذكاء الاصطناعي",
 "faculty": "تكنولوجيا المعلومات",
 "email": "lamees.alzoubi@uop.edu.jo",
@@ -3037,7 +3037,7 @@
 {
 "id": "56568bf4a7",
 "name": "د. محمد عدنان أحمد العضايلة",
-"sections": 5,
+"sections": 6,
 "department": "علم الحاسوب",
 "faculty": "تكنولوجيا المعلومات",
 "email": "m.aladaileh@uop.edu.jo",
@@ -3113,7 +3113,7 @@
 {
 "id": "abd66f59af",
 "name": "د. محمد عماد مصطفى عرفة",
-"sections": 6,
+"sections": 5,
 "department": "علم البيانات والذكاء الاصطناعي",
 "faculty": "تكنولوجيا المعلومات",
 "email": "mohammad.arafah@uop.edu.jo",
@@ -3740,7 +3740,7 @@
 {
 "id": "5d1117895b",
 "name": "د. نضال محمد صادق نواصرة",
-"sections": 6,
+"sections": 7,
 "department": "هندسة البرمجيات",
 "faculty": "تكنولوجيا المعلومات",
 "email": "nedal.nwasra@uop.edu.jo",
@@ -3782,8 +3782,8 @@
 "department": "الكيمياء",
 "faculty": "الآداب والعلوم",
 "email": "nswweidan@uop.edu.jo",
-"ext": "7115",
-"office": "6500",
+"ext": "6500",
+"office": "7115",
 "photo": "assets/photos/bd87a1dc2524572a.jpg",
 "rank": "أستاذ مشارك",
 "job": "رئيس القسم",
@@ -4352,11 +4352,11 @@
 "department": "العلوم التربوية / الطفولة المبكرة",
 "faculty": "الآداب والعلوم",
 "email": "majdi.aldheisat@uop.edu.jo",
-"ext": "6321",
+"ext": "6211",
 "office": "",
 "photo": "assets/photos/3006d81966f9a361.jpg",
 "rank": "أستاذ مساعد",
-"job": "عضو هيئة تدريس",
+"job": "استاذ مساعد",
 "role": "",
 "profile": "https://artsci.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6D0061006A00640069002E0061006C006400680065006900730061007400400075006F0070002E006500640075002E006A006F00",
 "name_en": "Majdi Adheisat",
@@ -4413,7 +4413,7 @@
 {
 "id": "fad4ba2e29",
 "name": "م. احمد غازي محمود الشتيات",
-"sections": 3,
+"sections": 2,
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "faculty": "الآداب والعلوم",
 "email": "ashtayyat@uop.edu.jo",
@@ -4470,7 +4470,7 @@
 {
 "id": "5c06a52cd3",
 "name": "م. باسل خلف جليل خلف",
-"sections": 7,
+"sections": 9,
 "department": "علم الحاسوب",
 "faculty": "تكنولوجيا المعلومات",
 "email": "basil.khalaf@uop.edu.jo",
@@ -4850,7 +4850,7 @@
 {
 "id": "6870b41efe",
 "name": "م. محمد نظمي محمد الشيخ حسن",
-"sections": 9,
+"sections": 8,
 "department": "علم الحاسوب",
 "faculty": "تكنولوجيا المعلومات",
 "email": "malsheikh@uop.edu.jo",
@@ -5116,7 +5116,7 @@
 {
 "id": "5c9a3c6221",
 "name": "هيئه تدريسيه",
-"sections": 90,
+"sections": 85,
 "department": "",
 "faculty": "",
 "ics": "data/ics/5c9a3c6221.ics"

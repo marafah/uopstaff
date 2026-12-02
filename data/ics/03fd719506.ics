@@ -121,7 +121,7 @@ DTEND;TZID=Asia/Amman:20270315T120000
 RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270517T103000,20270519T103000
 SUMMARY:203343 التحريك والموشن جرافيك – ش1
-LOCATION:4315 – مبنى كلية العمارة والتصميم
+LOCATION:إلكتروني
 DESCRIPTION:نظري · وجاهي · التصميم الجرافيكي –
   العمارة و التصميم
 END:VEVENT

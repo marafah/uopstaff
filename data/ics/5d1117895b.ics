@@ -181,6 +181,19 @@ DESCRIPTION:عملي · وجاهي · هندسة البرمجيات – ت
  كنولوجيا المعلومات
 END:VEVENT
 BEGIN:VEVENT
+UID:ac86a6d6ae95f140@uopstaff
+DTSTAMP:20270314T000000Z
+DTSTART;TZID=Asia/Amman:20270317T140000
+DTEND;TZID=Asia/Amman:20270317T160000
+RRULE:FREQ=WEEKLY;BYDAY=WE;UNTIL=20270622T205959Z
+EXDATE;TZID=Asia/Amman:20270519T140000
+SUMMARY:603103 مختبر مقدمة لتصميم المواقع الالك
+ ترونية – ش6
+LOCATION:7419 – مبنى كلية تكنولوجيا المعلومات
+DESCRIPTION:عملي · وجاهي · هندسة البرمجيات – ت
+ كنولوجيا المعلومات
+END:VEVENT
+BEGIN:VEVENT
 UID:688bf287d59a8cf8@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270314T080000
