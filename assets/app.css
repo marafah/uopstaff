@@ -2394,3 +2394,27 @@ html[data-theme="dark"] .modal-backdrop.show { opacity: .25; }
 .tt-chip.tt-ext { border-style: dashed; border-color: #b08a3e; }
 .tt-missed { padding: .35rem .9rem .5rem; border-top: 1px solid #eee; font-size: .8rem; color: #6c757d; }
 .tt-live { color: #1f6b30; font-weight: 700; } .tt-live .spinner-grow { width: .6rem; height: .6rem; vertical-align: middle; }
+/* timetable table: every row on one line (no wrapping); long names end with … and show whole on hover */
+.tt-tcard .tt-table td { white-space: nowrap; vertical-align: middle; padding-top: .42rem; padding-bottom: .42rem; line-height: 1.3; }
+.tt-tcard .tt-table thead th, .tt-tcard .tt-table thead th a { white-space: nowrap; }
+.tt-tcard .tt-name { min-width: 0; }
+.tt-tcard .tt-name > span:first-child { display: inline-block; max-width: 12.5rem; margin-inline-end: .4rem; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.tt-tcard .tt-tags { display: inline-flex; flex-wrap: nowrap; margin: 0; gap: 4px; vertical-align: middle; }
+.tt-tcard .tt-whencell .tt-when { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.tt-tcard .tt-whencell .tt-when + .tt-when { margin-top: 3px; padding-top: 3px; }
+.tt-tcard .tt-roomcell small { display: inline-block; max-width: 8.5rem; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; margin: 0 .35rem 0 0; }
+.tt-tcard .tt-roomcell small::before { content: "· "; color: #b9b2a3; }
+.tt-tcard .tt-seatcell .tt-seats { display: inline-flex; align-items: center; gap: 6px; }
+.tt-tcard .tt-seatcell .tt-st { grid-column: auto; }
+.tt-tcard .tt-instcell, .tt-tcard .tt-unit { min-width: 0; }
+.tt-tcard .tt-unit b, .tt-tcard .tt-unit small { display: inline-block; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.tt-tcard .tt-unit small { margin-inline-start: .35rem; max-width: 6.5rem; }
+.tt-tcard .tt-unit small::before { content: "· "; color: #b9b2a3; }
+.tt-tcard .tt-sec { min-width: 24px; height: 24px; font-size: .76rem; }
+.tt-tcard .tt-seatcell .tt-bar { width: 44px; }
+.tt-tcard .tt-whencell .tt-when { display: inline-flex; vertical-align: middle; }
+.tt-tcard .tt-whencell .tt-when + .tt-when { margin: 0 .5rem 0 0; padding: 0 .5rem 0 0; border-top: 0; border-inline-start: 1px solid #dfe3ea; }
+.tt-tcard .tt-day.tt-d1 { min-width: 2.1rem; justify-content: center; gap: 3px; padding-inline: .35rem; }
+.tt-tcard .tt-instcell .tt-inst { display: inline-block; max-width: 12.5rem; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.tt-tcard .tt-unit small { display: none; }   /* the faculty is in the cell's tooltip; the department names it */
+.tt-tcard .tt-unit b { max-width: 11rem; }

@@ -178,8 +178,9 @@
   }
 
   // ------------------------------------------------------------------ pieces
-  const mtg = m => `<span class="tt-day ${MODE[m.mode] ? MODE[m.mode].cls : ''}" title="${esc(DAYS[m.day] + ' ' + m.start + '–' + m.end + ' · ' + m.mode)}"><i class="bi ${(MODE[m.mode] || {}).icon || 'bi-dot'}"></i>${esc(DAYS[m.day] || m.day)}</span>`;
-  function when(s) {
+  // short = the portal's one-letter day (ح ن ث ر خ س) for the one-line table; the whole name stays in the tooltip
+  const mtg = (m, short) => `<span class="tt-day ${MODE[m.mode] ? MODE[m.mode].cls : ''}${short ? ' tt-d1' : ''}" title="${esc(DAYS[m.day] + ' ' + m.start + '–' + m.end + ' · ' + m.mode)}"><i class="bi ${(MODE[m.mode] || {}).icon || 'bi-dot'}"></i>${esc(short ? m.day : DAYS[m.day] || m.day)}</span>`;
+  function when(s, short) {
     // meetings grouped by time block, in the source order
     const blocks = [];
     s.meetings.forEach(m => {
@@ -187,7 +188,7 @@
       const b = blocks.find(x => x.k === k) || (blocks.push({ k, ms: [] }), blocks[blocks.length - 1]);
       b.ms.push(m);
     });
-    return blocks.map(b => `<div class="tt-when" title="${esc(s.time)}"><bdi dir="ltr" class="tt-time">${b.k}</bdi> <span class="tt-days">${b.ms.map(mtg).join('')}</span></div>`).join('');
+    return blocks.map(b => `<div class="tt-when" title="${esc(s.time)}"><bdi dir="ltr" class="tt-time">${b.k}</bdi> <span class="tt-days">${b.ms.map(m => mtg(m, short)).join('')}</span></div>`).join('');
   }
   const seats = s => {
     const pct = Math.min(100, s.capacity ? 100 * s.registered / s.capacity : 100);
@@ -216,7 +217,7 @@
     return s._slot || (s._slot = s.meetings.map(m => WEEK.indexOf(m.day) + m.start).sort()[0] || '');
   }
   const COLS = [['code', 'رمز المقرر'], ['name', 'اسم المقرر / النشاط'], ['time', 'الوقت'], ['room', 'القاعة / المبنى'], ['', 'الشعبة'],
-    ['fill', 'الحالة / المقاعد'], ['inst', 'اسم المدرس'], ['', 'القسم / الكلية']];
+    ['fill', 'الحالة / المقاعد'], ['inst', 'اسم المدرس'], ['', 'القسم']];
   // empty values in the source ("0" room, "-" building) shown as a clear label; the source value stays in the tooltip
   const roomCell = s => s.room === '0' || !s.room
     ? `<span class="tt-none" title="القاعة 0 في نظام الجامعة: قاعة افتراضية (تعليم إلكتروني أو قاعة لم تُحدَّد بعد)">قاعة افتراضية (0)</span>`
@@ -233,14 +234,14 @@
         return `<tr class="${same ? 'tt-same' : 'tt-first'}">
         <td class="tt-n">${(st.page - 1) * PAGE + i + 1}</td>
         <td class="tt-code"><b dir="ltr" class="${same ? 'dim' : ''}">${esc(s.code)}</b></td>
-        <td class="tt-name"><span class="${same ? 'dim' : ''}">${esc(s.name)}</span>
+        <td class="tt-name"><span class="${same ? 'dim' : ''}" title="${esc(s.name)}">${esc(s.name)}</span>
           <div class="tt-tags"><span class="tt-act ${s.activity === 'عملي' ? 'lab' : ''}">${esc(s.activity)}</span>${s.degree !== 'البكالوريوس' ? `<span class="badge text-bg-warning">${esc(s.degree)}</span>` : ''}</div></td>
-        <td class="tt-whencell">${when(s)}</td>
+        <td class="tt-whencell">${when(s, true)}</td>
         <td class="tt-roomcell">${roomCell(s)}<small>${bldCell(s)}</small></td>
         <td class="text-center"><span class="tt-sec">${esc(s.section)}</span></td>
         <td class="tt-seatcell">${seats(s)}</td>
         <td class="tt-instcell">${instLink(s)}</td>
-        <td class="tt-unit"><b>${esc(s.department)}</b><small>${esc(s.faculty)}</small></td></tr>`;
+        <td class="tt-unit" title="${esc(s.department + ' – ' + s.faculty)}"><b>${esc(s.department)}</b><small>${esc(s.faculty)}</small></td></tr>`;
       }).join('')}</tbody></table></div>
       ${pager(list.length, st)}</div>`;
   }
