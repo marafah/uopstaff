@@ -1362,7 +1362,6 @@
       <button type="button" class="btn btn-sm btn-outline-secondary d-none d-lg-inline-flex align-items-center gap-1 tt-widebtn" data-wide title="${WIDE ? 'إظهار لوحة التصفية' : 'إخفاء لوحة التصفية لتوسيع الجدول'}" aria-label="${WIDE ? 'إظهار لوحة التصفية' : 'توسيع العرض'}"><i class="bi ${WIDE ? 'bi-funnel' : 'bi-arrows-angle-expand'}"></i>${WIDE && active.length ? ` <span class="badge text-bg-secondary">${active.length}</span>` : ''}</button>
       <b class="text-nowrap">${list.length} شعبة</b><span class="tt-chips">${chips}</span>
       ${st.inst && (st.fac || st.dept) ? '<span class="small text-muted w-100"><i class="bi bi-info-circle"></i> تُعرض كل شعب المدرس، بما فيها شعبه خارج الكلية أو القسم المختار.</span>' : ''}
-      ${missed ? `<span class="small text-muted w-100"><i class="bi bi-info-circle"></i> لمدرسي القسم ${missed} شعبة تضعها البوابة تحت أقسام أخرى (مثل مشروع التخرج والتدريب الميداني). <a href="#" data-mine>إظهارها</a></span>` : ''}
       <div class="ms-auto d-flex flex-wrap gap-2">
         ${['grid', 'free', 'mx', 'dash', 'inst', 'college'].includes(st.view) ? '' : `<select class="form-select form-select-sm w-auto" id="tt-sort">${[['code', 'رمز المقرر'], ['name', 'اسم المقرر'], ['time', 'اليوم والوقت'], ['inst', 'المدرس'], ['room', 'القاعة'], ['seats', 'المقاعد المتاحة'], ['fill', 'نسبة الامتلاء']].map(([k, t]) =>
           `<option value="${k}" ${st.sort === k ? 'selected' : ''}>ترتيب: ${t}</option>`).join('')}</select>`}
@@ -1374,7 +1373,8 @@
             <li><a class="dropdown-item" href="#" data-export="json"><i class="bi bi-filetype-json"></i> JSON</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="#" data-export="print"><i class="bi bi-printer"></i> طباعة / PDF</a></li></ul></div>
-      </div></div></div>`;
+      </div></div>
+      ${missed ? `<div class="tt-missed"><i class="bi bi-info-circle"></i> ${missed === 1 ? 'شعبة واحدة' : missed + ' شعب'} لمدرسي القسم تضعها البوابة تحت أقسام أخرى (مثل مشروع التخرج والتدريب الميداني). <a href="#" data-mine>إظهارها</a></div>` : ''}</div>`;
     $('#tt-results').innerHTML = st.view === 'dash' ? dashView(list, st) : st.view === 'free' ? freeView(st) : st.view === 'mx' ? matrixView(list, st) : !list.length ? '<div class="card"><div class="card-body text-center text-muted py-5"><i class="bi bi-search fs-2 d-block mb-2"></i>لا توجد شعب تطابق التصفية الحالية.</div></div>'
       : st.view === 'cards' ? cardsView(list, st) : st.view === 'courses' ? coursesView(list, st) : st.view === 'grid' ? gridView(list, st) : st.view === 'inst' ? instView(list, st) : st.view === 'college' ? collegeView(list, st) : tableView(list, st);
     bind(list, st);
