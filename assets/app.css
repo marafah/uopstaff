@@ -673,6 +673,26 @@ a.tt-chip:hover { border-color: var(--uop-maroon); }
 .db-sgroup h4 { color: #2e8540; }
 .db-pill.over { background: #c0392b; color: #fff; } .db-pill.near { background: #f2a33a; color: #3d2600; }
 .db-empty.ok { background: #eef8f0; border-radius: 12px; color: #1f6b30; font-weight: 700; }
+/* tabs: the KPI band stays, the panels are in four one-screen tabs */
+.db-tabs { display: flex; gap: .5rem; margin: 0 0 .9rem; padding: .35rem; background: #fff; border: 1px solid var(--db-line); border-radius: 14px; overflow-x: auto; scrollbar-width: none; }
+.db-tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 0; border-radius: 10px; padding: .6rem 1rem; background: transparent; color: #4b5560; font-weight: 700; font-size: .92rem; white-space: nowrap; transition: background .15s, color .15s; }
+.db-tab i { line-height: 1; display: block; color: var(--c); font-size: 1.05rem; }
+.db-tab em { font-style: normal; font-size: .72rem; font-weight: 800; border-radius: 99px; padding: .05rem .5rem; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+.db-tab:hover { background: color-mix(in srgb, var(--c) 7%, #fff); color: var(--c); }
+.db-tab.on { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 72%, #000)); color: #fff; box-shadow: 0 6px 14px color-mix(in srgb, var(--c) 30%, transparent); }
+.db-tab.on i { color: #fff; } .db-tab.on em { background: rgba(255,255,255,.22); color: #fff; }
+.db-pane { display: grid; gap: .9rem; align-items: start; }
+.db-pane[hidden] { display: none !important; }
+.db-pane.g21 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.db-pane.g11 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.db-pane.g111 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.db-weekp .db-cell { height: 40px; font-size: .8rem; }
+.db-ht i.near { background: linear-gradient(270deg, #c7821a, #f2b45a); }
+.db-ht i.full { background: linear-gradient(270deg, #b42318, #e0665a); }
+.db-more { margin: .5rem 0 0; font-size: .76rem; color: var(--db-mute); text-align: center; }
+@media print { .db-tabs { display: none; } .db-pane[hidden] { display: grid !important; margin-bottom: .9rem; } }
+@container (max-width: 1150px) { .db-pane.g21, .db-pane.g111 { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 760px) { .db-pane.g11 { grid-template-columns: minmax(0, 1fr); } .db-tab span { display: none; } .db-tab { padding: .6rem .8rem; } }
 /* the layout follows the dashboard's own width (the filter panel can be shown or hidden), not the window's */
 .db { container-type: inline-size; }
 @container (max-width: 1150px) { .db-grid { grid-template-columns: minmax(0, 1fr); } .db-side { display: grid; grid-template-columns: 1fr 1fr; align-items: start; } }

@@ -40,7 +40,7 @@
       // free-time view: chosen instructors, working window, Saturday, asynchronous meetings
       ppl: p.has('ppl') ? p.get('ppl').split('|').filter(Boolean) : null, ftab: p.get('ftab') || 'best', from: p.get('from') || '08:00', to: p.get('to') || '16:00',
       sat: p.get('sat') || '', async: p.get('async') || '',
-      mx: p.get('mx') || 'load', mxday: p.get('mxday') || '', grp: p.get('grp') || '', lv: p.get('lv') || 'tdhc' };
+      dtab: p.get('dtab') || '', mx: p.get('mx') || 'load', mxday: p.get('mxday') || '', grp: p.get('grp') || '', lv: p.get('lv') || 'tdhc' };
     FK.forEach(k => st[k] = p.get(k) || '');
     // with a department chosen: more departments to add (xdept) and the department's own instructors' sections that the
     // portal lists under other departments, such as the college-wide graduation project and field training (mine)
@@ -69,6 +69,7 @@
     if (st.to !== '16:00') p.set('to', st.to);
     if (st.sat) p.set('sat', st.sat);
     if (st.async) p.set('async', st.async);
+    if (st.dtab) p.set('dtab', st.dtab);
     if (st.mx !== 'load') p.set('mx', st.mx);
     if (st.mxday) p.set('mxday', st.mxday);
     if (st.grp) p.set('grp', st.grp);
@@ -1151,7 +1152,7 @@
   }
   // each panel has its own colour (header chip, top edge and its bars); colour = identity of the panel, not a value
   const PANEL_C = { 'bi-calendar3': '#901d23', 'bi-bank2': '#4a5bd4', 'bi-door-open': '#e07a1f', 'bi-broadcast': '#2f6fbf',
-    'bi-person-workspace': '#7b4bb0', 'bi-toggle-on': '#2e8540', 'bi-exclamation-triangle': '#c0392b' };
+    'bi-person-workspace': '#7b4bb0', 'bi-toggle-on': '#2e8540', 'bi-exclamation-triangle': '#c0392b', 'bi-hourglass-split': '#e07a1f', 'bi-speedometer2': '#901d23' };
   const panel = (icon, title, sub, body, cls, extra) => `<section class="db-panel ${cls || ''}" style="--c:${PANEL_C[icon] || '#901d23'}"><header><span class="db-ic"><i class="bi ${icon}"></i></span>
       <div><h3>${title}</h3>${sub ? `<small>${sub}</small>` : ''}</div>${extra || ''}</header><div class="db-body">${body}</div></section>`;
 
@@ -1271,29 +1272,40 @@
     const roomBody = roomItems.length ? hbars(roomItems, { fmt: x => `${num(x.value)} <small>س</small>` }) : '<p class="db-empty"><i class="bi bi-door-closed"></i> لا قاعات بلقاءات مجدولة ضمن التصفية.</p>';
 
     // ---- capacity watch: over capacity first, then nearly full
-    const watch = over.slice().sort((a, b) => (b.registered - b.capacity) - (a.registered - a.capacity)).map(s => [s, 'over'])
-      .concat(near.slice().sort((a, b) => b.registered / b.capacity - a.registered / a.capacity).map(s => [s, 'near'])).slice(0, 8);
-    const watchBody = watch.length ? `<div class="db-watchl">${watch.map(([s, k]) => `<a href="#" class="db-watch" data-open="${S.indexOf(s)}" data-tip="${esc(`${s.code} ${s.name} – ش${s.section}\n${s.instructor}`)}">
+    const watchList = (arr, k) => `<div class="db-watchl">${arr.map(s => `<a href="#" class="db-watch" data-open="${S.indexOf(s)}" data-tip="${esc(`${s.code} ${s.name} – ش${s.section}\n${s.instructor}\n${s.department}`)}">
         <span class="db-wn"><b dir="ltr">${esc(s.code)}</b> ${esc(s.name)} <small>ش${esc(s.section)}</small></span>
         <bdi dir="ltr" class="db-wr">${s.registered}/${s.capacity}</bdi>
-        <span class="db-pill ${k}">${k === 'over' ? '+' + (s.registered - s.capacity) : pct(s.registered, s.capacity) + '%'}</span></a>`).join('')}</div>`
-      : `<p class="db-empty ok"><i class="bi bi-check-circle-fill"></i> ${noReg ? 'لم يبدأ التسجيل بعد: لا شعب ممتلئة.' : 'كل الشعب ضمن سعتها، ولا شعب قاربت الامتلاء.'}</p>`;
+        <span class="db-pill ${k}">${k === 'over' ? '+' + (s.registered - s.capacity) : pct(s.registered, s.capacity) + '%'}</span></a>`).join('')}</div>`;
+    const okEmpty = t => `<p class="db-empty ok"><i class="bi bi-check-circle-fill"></i> ${noReg ? 'لم يبدأ التسجيل بعد.' : t}</p>`;
+    const WL = 14;
+    const overBody = over.length ? watchList(over.slice().sort((a, b) => (b.registered - b.capacity) - (a.registered - a.capacity)).slice(0, WL), 'over')
+      + (over.length > WL ? `<p class="db-more">و${fmtN(over.length - WL)} شعبة أخرى · الأعلى تجاوزاً أولاً</p>` : '') : okEmpty('لا شعب تجاوزت سعتها.');
+    const nearBody = near.length ? watchList(near.slice().sort((a, b) => b.registered / b.capacity - a.registered / a.capacity).slice(0, WL), 'near')
+      + (near.length > WL ? `<p class="db-more">و${fmtN(near.length - WL)} شعبة أخرى · الأقرب إلى الامتلاء أولاً</p>` : '') : okEmpty('لا شعب قاربت الامتلاء.');
+    const fillItems = units.map(u => ({ label: u.k, value: pct(u.r, u.c), pick: [byDept ? 'dept' : 'fac', u.k], cls: u.r >= u.c ? 'full' : pct(u.r, u.c) >= 90 ? 'near' : '',
+      tip: `${u.k}\n${fmtN(u.r)} مسجلاً من ${fmtN(u.c)} مقعداً` })).sort((a, b) => b.value - a.value);
+    const fillBody = noReg ? '<p class="db-empty"><i class="bi bi-hourglass-split"></i> لم يبدأ التسجيل بعد.</p>' : hbars(fillItems, { fmt: x => x.value + '%' });
 
     const peakTxt = peak && peak.n ? `الذروة: ${DAYS[peak.d]} ${String(peak.h).padStart(2, '0')}:00 (${peak.n} شعبة)` : '';
+    // the panels in four tabs, each one screen; the KPI band stays above them. All tabs are in the page (print shows all).
+    let tab = st.dtab;
+    if (!tab) { try { tab = localStorage.getItem('tt-dtab') || ''; } catch (e) { /* not kept */ } }
+    if (!['week', 'units', 'people', 'cap'].includes(tab)) tab = 'week';
+    const TABS = [['week', 'bi-calendar3', 'الأسبوع', '#901d23', ''], ['units', 'bi-bank2', byDept ? 'الأقسام' : 'الكليات', '#4a5bd4', fmtN(units.length)],
+      ['people', 'bi-person-workspace', 'المدرسون والقاعات', '#7b4bb0', fmtN(loads.length)], ['cap', 'bi-exclamation-triangle', 'السعة', '#c0392b', over.length ? fmtN(over.length) : '']];
+    const pane = (k, cls, html) => `<div class="db-pane ${cls}" data-dpane="${k}" ${k === tab ? '' : 'hidden'}>${html}</div>`;
     return `<div class="db">${kpis}
-      <div class="db-grid">
-        <div class="db-main">
-          ${panel('bi-calendar3', 'الأسبوع ساعةً بساعة', 'عدد الشعب في كل ساعة من كل يوم · انقر اليوم لعرض شعبه', heat, 'db-weekp', peakTxt ? `<span class="db-tag">${peakTxt}</span>` : '')}
-          ${panel('bi-bank2', byDept ? 'الأقسام' : 'الكليات', `الشعب والمدرسون والمقاعد${byDept && st.fac ? ' · ' + esc(st.fac) : ''} · انقر الاسم لعرض شعبه`, unitBody)}
-          ${panel('bi-door-open', 'القاعات الأكثر إشغالاً', 'ساعات الإشغال الأسبوعية · أعلى 10', roomBody)}
-        </div>
-        <div class="db-side">
-          ${panel('bi-broadcast', 'أنماط التدريس', `${fmtN(allM.length)} لقاءً أسبوعياً`, modeBody)}
-          ${panel('bi-person-workspace', 'عبء التدريس', 'عدد المدرسين حسب ساعاتهم الأسبوعية المجدولة', loadBody)}
-          ${panel('bi-toggle-on', 'المفتوحة والمغلقة', `${fmtN(list.filter(s => s.status === 'مفتوحة').length)} مفتوحة من ${fmtN(list.length)}`, statusBody)}
-          ${panel('bi-exclamation-triangle', 'متابعة السعة', over.length || near.length ? `${fmtN(over.length)} تجاوزت · ${fmtN(near.length)} قاربت · انقر للتفاصيل` : 'الشعب التي تجاوزت سعتها أو قاربتها', watchBody)}
-        </div>
-      </div>
+      <div class="db-tabs" role="tablist">${TABS.map(([k, icon, t, c, n]) => `<button type="button" role="tab" class="db-tab${k === tab ? ' on' : ''}" data-dtab="${k}" aria-selected="${k === tab}" style="--c:${c}">
+        <i class="bi ${icon}"></i><span>${t}</span>${n ? `<em>${n}</em>` : ''}</button>`).join('')}</div>
+      ${pane('week', 'g21', panel('bi-calendar3', 'الأسبوع ساعةً بساعة', 'عدد الشعب في كل ساعة من كل يوم · انقر اليوم لعرض شعبه', heat, 'db-weekp', peakTxt ? `<span class="db-tag">${peakTxt}</span>` : '')
+        + panel('bi-broadcast', 'أنماط التدريس', `${fmtN(allM.length)} لقاءً أسبوعياً`, modeBody))}
+      ${pane('units', 'g21', panel('bi-bank2', byDept ? 'الأقسام' : 'الكليات', `الشعب والمدرسون والمقاعد${byDept && st.fac ? ' · ' + esc(st.fac) : ''} · انقر الاسم لعرض شعبه`, unitBody)
+        + panel('bi-toggle-on', 'المفتوحة والمغلقة', `${fmtN(list.filter(s => s.status === 'مفتوحة').length)} مفتوحة من ${fmtN(list.length)}`, statusBody))}
+      ${pane('people', 'g11', panel('bi-person-workspace', 'عبء التدريس', 'عدد المدرسين حسب ساعاتهم الأسبوعية المجدولة', loadBody)
+        + panel('bi-door-open', 'القاعات الأكثر إشغالاً', 'ساعات الإشغال الأسبوعية · أعلى 10', roomBody))}
+      ${pane('cap', 'g111', panel('bi-exclamation-triangle', 'تجاوزت السعة', over.length ? `${fmtN(over.length)} شعبة · انقر للتفاصيل` : 'المسجلون أكثر من السعة', overBody)
+        + panel('bi-hourglass-split', 'ممتلئة أو قاربت', near.length ? `${fmtN(near.length)} شعبة (90% فأكثر)` : 'امتلأ 90% منها فأكثر', nearBody)
+        + panel('bi-speedometer2', `الامتلاء حسب ${byDept ? 'القسم' : 'الكلية'}`, 'المسجلون ÷ السعة · انقر الاسم لعرض شعبه', fillBody))}
       <p class="db-note"><i class="bi bi-info-circle"></i> كل الأرقام من ${fmtN(list.length)} شعبة تطابق التصفية الحالية. ساعات المدرسين والقاعات من كل شعبهم (بلا تكرار للشعب المدرَّسة معاً)، والمحاضرات غير المتزامنة لا تُحسب في الأوقات لأنه لا وقت حضور ثابت لها.</p>
     </div>`;
   }
@@ -1522,6 +1534,13 @@
     document.querySelectorAll('[data-export]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); exportAs(a.dataset.export, list); }));
     if (st.view === 'free') bindFree(st);
     if (st.view === 'dash') bindTips();
+    document.querySelectorAll('[data-dtab]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.dtab;
+      document.querySelectorAll('[data-dtab]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+      document.querySelectorAll('[data-dpane]').forEach(p => { p.hidden = p.dataset.dpane !== k; });
+      try { localStorage.setItem('tt-dtab', k); } catch (e) { /* not kept */ }
+      writeState(Object.assign(readState(), { dtab: k }));
+    }));
     document.querySelectorAll('[data-mx]').forEach(b => b.addEventListener('click', () => set({ mx: b.dataset.mx })));
     document.querySelectorAll('[data-mxday]').forEach(b => b.addEventListener('click', () => set({ mxday: b.dataset.mxday })));
     const mxc = $('#mx-csv');
