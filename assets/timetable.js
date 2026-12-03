@@ -144,11 +144,14 @@
     const n = d => S.filter(s => s.department === d).length;
     const tip = [...new Set(away.map(s => `${s.code} ${s.name} (${s.department})`))].join('\n');
     return `<div class="tt-dx">
-      ${away.length ? `<div class="form-check form-switch small mb-0"><input class="form-check-input" type="checkbox" id="f-mine" ${st.mine ? 'checked' : ''}>
-        <label class="form-check-label" for="f-mine" title="${esc(tip)}">شعب مدرسي القسم المسجّلة بأقسام أخرى <span class="text-muted">(${away.length})</span>
-        <small class="d-block text-muted">مثل مشروع التخرج والتدريب الميداني</small></label></div>` : ''}
-      ${others.length ? `<div class="small fw-bold mt-1 mb-1">أضف أقساماً أخرى</div><div class="tt-dx-list">${others.map(d => `<label class="tt-dx-cb${st.xdept.includes(d) ? ' on' : ''}">
-        <input type="checkbox" data-xdept="${esc(d)}" ${st.xdept.includes(d) ? 'checked' : ''}><span>${esc(d)} <em>${n(d)}</em></span></label>`).join('')}</div>` : ''}
+      ${away.length ? `<label class="tt-dx-row tt-dx-mine${st.mine ? ' on' : ''}" title="${esc(tip)}">
+        <span class="form-check form-switch m-0"><input class="form-check-input m-0" type="checkbox" role="switch" id="f-mine" ${st.mine ? 'checked' : ''}></span>
+        <span class="tt-dx-t"><b>شعب مدرسي القسم في أقسام أخرى</b><small>مثل مشروع التخرج والتدريب الميداني</small></span>
+        <span class="tt-dx-n">${away.length}</span></label>` : ''}
+      ${others.length ? `<div class="tt-dx-h">أضف أقساماً أخرى</div>
+      <div class="tt-dx-list">${others.map(d => `<label class="tt-dx-row${st.xdept.includes(d) ? ' on' : ''}">
+        <input class="form-check-input m-0" type="checkbox" data-xdept="${esc(d)}" ${st.xdept.includes(d) ? 'checked' : ''}>
+        <span class="tt-dx-t">${esc(d)}</span><span class="tt-dx-n">${n(d)}</span></label>`).join('')}</div>` : ''}
     </div>`;
   }
 

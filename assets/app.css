@@ -2248,12 +2248,20 @@ html[data-theme="dark"] .modal-backdrop.show { opacity: .25; }
 [data-theme="dark"] .fn-inbar-h small { color: #c9d3da; }
 
 /* timetable: under the department filter, its instructors' sections elsewhere and other departments to add */
-.tt-dx { margin-top: -.15rem; padding: .45rem .55rem; border: 1px dashed #d8d0bf; border-radius: 8px; background: #fcfaf6; }
-.tt-dx .form-check-label small { font-size: .7rem; }
-.tt-dx-list { display: flex; flex-wrap: wrap; gap: .3rem; }
-.tt-dx-cb { display: inline-flex; align-items: center; gap: .25rem; margin: 0; padding: .1rem .45rem; border: 1px solid #d8d0bf; border-radius: 5px; background: #fff; cursor: pointer; font-size: .74rem; font-weight: 600; color: #3c474c; user-select: none; }
-.tt-dx-cb input { margin: 0; }
-.tt-dx-cb em { font-style: normal; font-weight: 400; color: #8a8f93; }
-.tt-dx-cb.on { border-color: var(--uop-maroon); background: #fbeff0; color: var(--uop-maroon); }
+.tt-dx { margin-top: -.15rem; border: 1px solid #e6dfd1; border-radius: 8px; background: #fcfaf6; overflow: hidden; }
+.tt-dx-row { display: flex; align-items: center; gap: .55rem; margin: 0; padding: .4rem .65rem; cursor: pointer; font-size: .8rem; color: #3c474c; user-select: none; }
+.tt-dx-row:hover { background: #f6f1e7; }
+.tt-dx-row.on { background: #fbeff0; color: var(--uop-maroon); }
+.tt-dx-row .form-switch { padding: 0; min-height: 0; }
+.tt-dx-row .form-switch .form-check-input { margin: 0; width: 2em; }
+.tt-dx-t { flex: 1; min-width: 0; line-height: 1.3; }
+.tt-dx-t b { font-weight: 700; }
+.tt-dx-t small { display: block; font-size: .7rem; color: #8a8f93; }
+.tt-dx-n { min-width: 2rem; padding: .05rem .4rem; border-radius: 999px; background: #efe9dc; color: #5f5a4f; font-size: .7rem; font-weight: 700; text-align: center; }
+.tt-dx-row.on .tt-dx-n { background: var(--uop-maroon); color: #fff; }
+.tt-dx-mine { padding-top: .55rem; padding-bottom: .55rem; }
+.tt-dx-h { padding: .4rem .65rem .2rem; border-top: 1px solid #e6dfd1; font-size: .72rem; font-weight: 700; color: #8a8f93; }
+.tt-dx-list { padding-bottom: .25rem; }
+.tt-dx-list .tt-dx-row { padding-top: .3rem; padding-bottom: .3rem; }
 .tt-chip.tt-ext { border-style: dashed; border-color: #b08a3e; }
 .tt-missed { padding: .35rem .9rem .5rem; border-top: 1px solid #eee; font-size: .8rem; color: #6c757d; }
