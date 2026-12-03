@@ -1128,78 +1128,111 @@
   // Single-series bars in one hue; status keeps its reserved green/red and always has a text label.
   const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
   const fmtN = n => n.toLocaleString('en-US');
+  // ------------------------------------------------------------------ dashboard
+  // A 12-column grid of panels: KPI band, the week as an hour-by-day heat map, delivery modes, the units table, teaching
+  // load, busiest rooms, capacity watch and open/closed status. Every count links to the filtered table.
+  const MODE_C = { 'وجاهي': '#2e8540', 'الكتروني كامل': '#2f6fbf', 'غير متزامن': '#d8a227', 'مدمج': '#7b4bb0' };
+  const HEAT = ['#f8eeef', '#eed2d4', '#dca2a6', '#c2646b', '#901d23'];   // one hue, light → dark
+  const linkAttrs = x => x.pick ? `href="#" data-pick="${x.pick[0]}" data-v="${esc(x.pick[1])}"` : '';
   function hbars(items, opts) {
-    // items: [{label, value, sub?, pick?: [key, value], tip}] — horizontal bars, value label at the end
+    // ranked bars: label (with an optional second line), bar on a full-width track, value at the end
     const max = Math.max(1, ...items.map(x => x.value));
-    return `<div class="db-hbars">${items.map(x => `<${x.pick ? 'a href="#"' : 'div'} class="db-hbar ${x.pick ? 'click' : ''}" ${x.pick ? `data-pick="${x.pick[0]}" data-v="${esc(x.pick[1])}"` : ''} data-tip="${esc(x.tip || '')}">
-        <span class="db-hl">${esc(x.label)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span>
+    return `<div class="db-hbars">${items.map(x => `<${x.pick ? 'a' : 'div'} class="db-hbar${x.pick ? ' click' : ''}" ${linkAttrs(x)} data-tip="${esc(x.tip || '')}">
+        <span class="db-hl" title="${esc(x.label)}">${esc(x.label)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span>
         <span class="db-ht"><i style="width:${(100 * x.value / max).toFixed(1)}%" class="${x.cls || ''}"></i></span>
         <b class="db-hv">${opts && opts.fmt ? opts.fmt(x) : fmtN(x.value)}</b></${x.pick ? 'a' : 'div'}>`).join('')}</div>`;
   }
-  function cols(items, opts) {
-    // vertical columns on a shared baseline; the tallest gets a direct label, the others show on hover
+  function histo(items) {
+    // a few columns on one baseline, each with its value on top (bars are capped in width so a short list stays slim)
     const max = Math.max(1, ...items.map(x => x.value));
-    const top = items.reduce((a, x) => x.value > a.value ? x : a, items[0] || { value: 0 });
-    return `<div class="db-cols ${opts && opts.dense ? 'dense' : ''}">${items.map(x => `<a href="#" class="db-col" ${x.pick ? `data-pick="${x.pick[0]}" data-v="${esc(x.pick[1])}"` : ''} data-tip="${esc(x.tip)}">
-        <span class="db-cb"><i style="height:${(100 * x.value / max).toFixed(1)}%">${x === top && x.value ? `<em>${fmtN(x.value)}</em>` : ''}</i></span>
-        <span class="db-cl">${x.html || esc(x.label)}</span></a>`).join('')}</div>`;
+    return `<div class="db-histo">${items.map(x => `<div class="db-hc" data-tip="${esc(x.tip)}">
+        <span class="db-hb"><em>${x.value ? fmtN(x.value) : ''}</em><i style="height:${(100 * x.value / max).toFixed(1)}%"></i></span>
+        <span class="db-hx">${x.html || esc(x.label)}</span></div>`).join('')}</div>`;
   }
-  const panel = (icon, title, sub, body, cls) => `<section class="db-panel ${cls || ''}"><header><h3><i class="bi ${icon}"></i> ${title}</h3>${sub ? `<small>${sub}</small>` : ''}</header>${body}</section>`;
+  const panel = (icon, title, sub, body, cls, extra) => `<section class="db-panel ${cls || ''}"><header><span class="db-ic"><i class="bi ${icon}"></i></span>
+      <div><h3>${title}</h3>${sub ? `<small>${sub}</small>` : ''}</div>${extra || ''}</header><div class="db-body">${body}</div></section>`;
 
   function dashView(list, st) {
     if (!list.length) return '<div class="card"><div class="card-body text-center text-muted py-5">لا توجد شعب في نطاق التصفية.</div></div>';
     const liveM = list.flatMap(s => s.meetings.filter(live).map(m => ({ s, m })));
     const reg = list.reduce((a, s) => a + s.registered, 0), cap = list.reduce((a, s) => a + s.capacity, 0);
-    const open = list.filter(s => s.status === 'مفتوحة').length;
     const over = list.filter(s => s.registered > s.capacity);
-    const near = list.filter(s => s.capacity && s.registered < s.capacity && s.registered / s.capacity >= 0.9);
+    const near = list.filter(s => s.capacity && s.registered <= s.capacity && s.registered / s.capacity >= 0.9);
     const allM = list.flatMap(s => s.meetings);
     const onlineShare = pct(allM.filter(m => m.mode !== 'وجاهي').length, allM.length);
     const fullyOnline = list.filter(s => s.meetings.length && s.meetings.every(m => m.mode !== 'وجاهي' && m.mode !== 'مدمج')).length;
-    const avgClass = list.length ? Math.round(reg / list.length) : 0;
     const count = (arr, f) => arr.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});
+    const noReg = cap > 0 && reg === 0;   // registration has not started for this semester yet
 
-    // KPI band
-    const kpi = (v, l, sub, icon, tone) => `<div class="db-kpi ${tone || ''}"><i class="bi ${icon}"></i><div><b>${v}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ''}</div></div>`;
+    // ---- KPI band
+    const kpi = (tone, icon, value, label, sub, meter) => `<div class="db-kpi ${tone}"><span class="db-kic"><i class="bi ${icon}"></i></span>
+      <div class="db-kt"><span class="db-kl">${label}</span><b>${value}</b>${meter != null ? `<span class="db-km"><i style="width:${Math.min(100, meter)}%"></i></span>` : ''}<small>${sub}</small></div></div>`;
     const kpis = `<div class="db-kpis">
-      ${kpi(pct(reg, cap) + '%', 'نسبة الامتلاء', `متوسط الشعبة ${avgClass} طالباً`, 'bi-speedometer2')}
-      ${kpi(fmtN(over.length), 'تجاوزت السعة', `${fmtN(near.length)} قاربت الامتلاء (≥90%)`, 'bi-exclamation-triangle-fill', over.length ? 'bad' : '')}
-      ${kpi(onlineShare + '%', 'لقاءات غير وجاهية', 'إلكتروني كامل وغير متزامن ومدمج', 'bi-camera-video-fill')}
-      ${kpi(fmtN(fullyOnline), 'تعليم إلكتروني بالكامل', 'شعب ليس لها أي لقاء وجاهي', 'bi-laptop')}
+      ${noReg ? kpi('', 'bi-speedometer2', '—', 'نسبة الامتلاء', `لم يبدأ التسجيل بعد · السعة ${fmtN(cap)} مقعداً`)
+        : kpi(pct(reg, cap) >= 90 ? 'warn' : '', 'bi-speedometer2', pct(reg, cap) + '%', 'نسبة الامتلاء', `${fmtN(reg)} مسجلاً من ${fmtN(cap)} مقعداً`, pct(reg, cap))}
+      ${kpi(over.length ? 'bad' : 'good', over.length ? 'bi-exclamation-triangle-fill' : 'bi-check-circle-fill', fmtN(over.length), 'شعب تجاوزت السعة',
+        near.length ? `${fmtN(near.length)} شعبة قاربت الامتلاء (90% فأكثر)` : 'لا شعب قاربت الامتلاء')}
+      ${kpi('', 'bi-camera-video-fill', onlineShare + '%', 'لقاءات غير وجاهية', 'إلكتروني كامل وغير متزامن ومدمج', onlineShare)}
+      ${kpi('', 'bi-laptop', fmtN(fullyOnline), 'شعب إلكترونية بالكامل', `${pct(fullyOnline, list.length)}% من الشعب · بلا أي لقاء وجاهي`)}
     </div>`;
 
-    // faculties (or departments when one faculty is chosen)
-    const byDept = !!st.fac;
-    const g = count(list, s => byDept ? s.department : s.faculty);
-    const unitItems = Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
-      const ss = list.filter(s => (byDept ? s.department : s.faculty) === k);
-      const r = ss.reduce((a, s) => a + s.registered, 0), c = ss.reduce((a, s) => a + s.capacity, 0);
-      return { label: k, value: v, pick: [byDept ? 'dept' : 'fac', k], tip: `${k}\n${v} شعبة · ${r} مسجلاً من ${c} (${pct(r, c)}%)` };
-    });
+    // ---- the week: sections in class at each hour of each day
+    const days = WEEK.filter(d => liveM.some(x => x.m.day === d));
+    let heat = '<p class="db-empty"><i class="bi bi-calendar-x"></i> لا لقاءات بأوقات محددة ضمن التصفية.</p>', peak = null;
+    if (days.length) {
+      const h0 = Math.floor(Math.min(...liveM.map(x => toMin(x.m.start))) / 60), h1 = Math.ceil(Math.max(...liveM.map(x => toMin(x.m.end))) / 60);
+      const hours = []; for (let h = h0; h < h1; h++) hours.push(h);
+      const grid = days.map(d => hours.map(h => new Set(liveM.filter(x => x.m.day === d && toMin(x.m.start) < (h + 1) * 60 && toMin(x.m.end) > h * 60).map(x => x.s)).size));
+      const max = Math.max(1, ...grid.flat());
+      grid.forEach((r, i) => r.forEach((n, j) => { if (!peak || n > peak.n) peak = { n, d: days[i], h: hours[j] }; }));
+      const lvl = n => Math.min(4, Math.floor(5 * n / max - 1e-9));   // five equal bands of the busiest hour
+      const hh = h => String(h).padStart(2, '0');
+      heat = `<div class="db-heat" style="--cols:${hours.length}">
+        <span></span>${hours.map(h => `<span class="db-hh"><bdi dir="ltr">${hh(h)}</bdi></span>`).join('')}<span class="db-hh db-tot">الشعب</span>
+        ${days.map((d, i) => {
+          const tot = new Set(liveM.filter(x => x.m.day === d).map(x => x.s)).size;
+          return `<a href="#" class="db-hd" data-pick="day" data-v="${d}" title="عرض شعب ${DAYS[d]}">${DAYS[d]}</a>${grid[i].map((n, j) => `<span class="db-cell${n && lvl(n) >= 3 ? ' dk' : ''}${n ? '' : ' z'}" style="${n ? `background:${HEAT[lvl(n)]}` : ''}"
+            data-tip="${esc(`${DAYS[d]} ${hh(hours[j])}:00–${hh(hours[j] + 1)}:00\n${n} شعبة في قاعة الدرس أو على الشاشة`)}">${n || ''}</span>`).join('')}<b class="db-tot">${fmtN(tot)}</b>`;
+        }).join('')}
+      </div>
+      <div class="db-legend"><span>أقل</span>${HEAT.map(c => `<i style="background:${c}"></i>`).join('')}<span>أكثر</span>
+        <span class="ms-auto">الأرقام: عدد الشعب في كل ساعة · غير المتزامن لا يُحسب</span></div>`;
+    }
 
-    // days and start times
-    const dayItems = WEEK.filter(d => liveM.some(x => x.m.day === d)).map(d => {
-      const n = new Set(liveM.filter(x => x.m.day === d).map(x => x.s)).size;
-      return { label: DAYS[d], value: n, pick: ['day', d], tip: `${DAYS[d]}: ${n} شعبة لها لقاء مجدول` };
-    });
-    const starts = [...new Set(liveM.map(x => x.m.start))].sort();
-    const timeItems = starts.map(t => {
-      const n = new Set(liveM.filter(x => x.m.start === t).map(x => x.s)).size;
-      return { label: t, html: `<bdi dir="ltr">${t}</bdi>`, value: n, pick: ['time', t], tip: `تبدأ ${t}: ${n} شعبة` };
-    });
-
-    // delivery modes (meetings)
+    // ---- delivery modes: one 100% bar and a legend table
     const modeN = count(allM, m => m.mode);
-    const modeItems = Object.keys(MODE).filter(k => modeN[k]).map(k => ({ label: k, value: modeN[k], pick: ['mode', k],
-      tip: `${k}: ${modeN[k]} لقاء (${pct(modeN[k], allM.length)}%)` }));
+    const modes = Object.keys(MODE).filter(k => modeN[k]);
+    const modeBody = `<div class="db-comp">${modes.map(k => `<i style="width:${100 * modeN[k] / allM.length}%;background:${MODE_C[k]}" data-tip="${esc(`${k}: ${modeN[k]} لقاء أسبوعياً (${pct(modeN[k], allM.length)}%)`)}"></i>`).join('')}</div>
+      <div class="db-ltab">${modes.map(k => `<a href="#" class="db-lrow" data-pick="mode" data-v="${esc(k)}"><span class="db-sw" style="background:${MODE_C[k]}"></span>
+        <span>${esc(k)}</span><b>${fmtN(modeN[k])}</b><em>${pct(modeN[k], allM.length)}%</em></a>`).join('')}</div>`;
 
-    // fill rate by department
-    const dg = {};
-    list.forEach(s => { const r = dg[s.department] || (dg[s.department] = { r: 0, c: 0, n: 0, f: s.faculty }); r.r += s.registered; r.c += s.capacity; r.n++; });
-    const fillItems = Object.entries(dg).map(([k, v]) => ({ label: k, sub: byDept ? '' : v.f, value: pct(v.r, v.c), pick: ['dept', k],
-      cls: v.r >= v.c ? 'full' : '', tip: `${k}\n${v.r} مسجلاً من ${v.c} في ${v.n} شعبة` })).sort((a, b) => b.value - a.value).slice(0, 12);
+    // ---- open / closed
+    const split = (f, name) => Object.entries(count(list, f)).sort((a, b) => b[1] - a[1]).map(([k, n]) => {
+      const o = list.filter(s => f(s) === k && s.status === 'مفتوحة').length;
+      return `<div class="db-srow" data-tip="${esc(`${name}: ${k}\n${o} مفتوحة · ${n - o} مغلقة`)}"><span class="db-sl">${esc(k)}</span>
+        <span class="db-sbar">${o ? `<i class="ok" style="width:${100 * o / n}%"></i>` : ''}${n - o ? `<i class="no" style="width:${100 * (n - o) / n}%"></i>` : ''}</span>
+        <span class="db-sn"><b class="ok">${o}</b> / <b class="no">${n - o}</b></span></div>`;
+    }).join('');
+    const statusBody = `<div class="db-legend mb-2 mt-0"><i class="ok"></i><span>مفتوحة</span><i class="no"></i><span>مغلقة</span></div>
+      <div class="db-sgroup"><h4>الدرجة العلمية</h4>${split(s => s.degree, 'الدرجة')}</div>
+      <div class="db-sgroup"><h4>النشاط</h4>${split(s => s.activity, 'النشاط')}</div>
+      <div class="db-sgroup"><h4>نوع الدراسة</h4>${split(s => s.study_type, 'نوع الدراسة')}</div>`;
 
-    // busiest instructors / rooms (all their sections, union of half hours)
+    // ---- faculties (or departments) as a table: sections, instructors, seats, fill
+    const byDept = !!(st.fac || st.dept);
+    const unitOf = s => byDept ? s.department : s.faculty;
+    const units = Object.entries(count(list, unitOf)).sort((a, b) => b[1] - a[1]).map(([k, n]) => {
+      const ss = list.filter(s => unitOf(s) === k);
+      return { k, n, inst: new Set(ss.map(s => s.instructor)).size, r: ss.reduce((a, s) => a + s.registered, 0), c: ss.reduce((a, s) => a + s.capacity, 0), f: ss[0].faculty };
+    });
+    const maxN = Math.max(1, ...units.map(u => u.n));
+    const unitBody = `<table class="db-table"><thead><tr><th>${byDept ? 'القسم' : 'الكلية'}</th><th class="n">الشعب</th><th class="n">المدرسون</th><th class="n">المسجلون / السعة</th><th class="f">الامتلاء</th></tr></thead>
+      <tbody>${units.map(u => { const f = pct(u.r, u.c); return `<tr><td><a href="#" data-pick="${byDept ? 'dept' : 'fac'}" data-v="${esc(u.k)}">${esc(u.k)}</a>${byDept && !st.fac ? `<small>${esc(u.f)}</small>` : ''}</td>
+        <td class="n"><span class="db-nc"><span class="db-nbar"><i style="width:${100 * u.n / maxN}%"></i></span><b>${fmtN(u.n)}</b></span></td><td class="n">${fmtN(u.inst)}</td>
+        <td class="n"><bdi dir="ltr">${fmtN(u.r)} / ${fmtN(u.c)}</bdi></td>
+        <td class="f">${noReg ? '<span class="db-muted">—</span>' : `<span class="db-fill"><i class="${f >= 100 ? 'full' : f >= 90 ? 'near' : ''}" style="width:${Math.min(100, f)}%"></i></span><b>${f}%</b>`}</td></tr>`; }).join('')}</tbody></table>`;
+
+    // ---- busiest instructors / rooms (all their sections, union of half hours)
     const hoursOf = (key, keep) => {
       const keys = new Set(list.map(key).filter(keep));
       const o = {};
@@ -1210,56 +1243,51 @@
       });
       return Object.entries(o).map(([k, d]) => [k, Object.values(d).reduce((a, x) => a + x.size, 0) / 2]).sort((a, b) => b[1] - a[1]);
     };
-    // teaching load as a distribution (how many instructors per band of weekly hours) — no names
-    // (instructors with only asynchronous sections have 0 scheduled hours and still count)
+    // teaching load as a distribution (instructors per band of weekly scheduled hours) — no names
     const hmap = new Map(hoursOf(s => s.instructor, Boolean));
     const loads = [...new Set(list.map(s => s.instructor))].map(k => hmap.get(k) || 0);
     const BANDS = [[0, 3], [3, 6], [6, 9], [9, 12], [12, 15], [15, 18], [18, Infinity]];
     const loadItems = BANDS.map(([a, b]) => {
-      const n = loads.filter(h => h >= a && h < b).length;
-      const label = b === Infinity ? `${a}+` : `${a}–${b}`;
+      const n = loads.filter(h => h >= a && h < b).length, label = b === Infinity ? `${a}+` : `${a}–${b}`;
       return { label, html: `<bdi dir="ltr">${label}</bdi>`, value: n, tip: `${n} مدرس بين ${a} و${b === Infinity ? 'أكثر' : b} ساعة أسبوعياً` };
     });
     const sorted = loads.slice().sort((a, b) => a - b);
     const median = sorted.length ? (sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2) : 0;
     const avg = loads.length ? loads.reduce((a, h) => a + h, 0) / loads.length : 0;
+    const num = v => String(+v.toFixed(1));
+    const loadBody = histo(loadItems) + `<div class="db-figs">
+        <div><b>${fmtN(loads.length)}</b><span>مدرساً</span></div><div><b>${num(median)}</b><span>الوسيط (س)</span></div>
+        <div><b>${num(avg)}</b><span>المتوسط (س)</span></div><div><b>${num(sorted.length ? sorted[sorted.length - 1] : 0)}</b><span>الأعلى (س)</span></div></div>`;
     const roomH = hoursOf(s => s.room, r => r && r !== '0');
     const roomItems = roomH.slice(0, 10).map(([k, h]) => ({ label: k, sub: (S.find(s => s.room === k) || {}).building, value: h, pick: ['room', k],
       tip: `القاعة ${k}: ${h} ساعة إشغال أسبوعياً` }));
+    const roomBody = roomItems.length ? hbars(roomItems, { fmt: x => `${num(x.value)} <small>س</small>` }) : '<p class="db-empty"><i class="bi bi-door-closed"></i> لا قاعات بلقاءات مجدولة ضمن التصفية.</p>';
 
-    // capacity watch: sections over capacity / nearly full
-    const watch = over.slice().sort((a, b) => (b.registered - b.capacity) - (a.registered - a.capacity)).slice(0, 8);
-    const watchRows = watch.map(s => `<a href="#" class="db-watch" data-open="${S.indexOf(s)}" data-tip="${esc(`${s.code} ${s.name} – ش${s.section}\n${s.instructor}`)}">
-        <span><b dir="ltr">${esc(s.code)}</b> ${esc(s.name)} <small>ش${esc(s.section)}</small></span>
-        <span class="db-over">+${s.registered - s.capacity}</span><bdi dir="ltr" class="small">${s.registered}/${s.capacity}</bdi></a>`).join('');
+    // ---- capacity watch: over capacity first, then nearly full
+    const watch = over.slice().sort((a, b) => (b.registered - b.capacity) - (a.registered - a.capacity)).map(s => [s, 'over'])
+      .concat(near.slice().sort((a, b) => b.registered / b.capacity - a.registered / a.capacity).map(s => [s, 'near'])).slice(0, 8);
+    const watchBody = watch.length ? `<div class="db-watchl">${watch.map(([s, k]) => `<a href="#" class="db-watch" data-open="${S.indexOf(s)}" data-tip="${esc(`${s.code} ${s.name} – ش${s.section}\n${s.instructor}`)}">
+        <span class="db-wn"><b dir="ltr">${esc(s.code)}</b> ${esc(s.name)} <small>ش${esc(s.section)}</small></span>
+        <bdi dir="ltr" class="db-wr">${s.registered}/${s.capacity}</bdi>
+        <span class="db-pill ${k}">${k === 'over' ? '+' + (s.registered - s.capacity) : pct(s.registered, s.capacity) + '%'}</span></a>`).join('')}</div>`
+      : `<p class="db-empty ok"><i class="bi bi-check-circle-fill"></i> ${noReg ? 'لم يبدأ التسجيل بعد: لا شعب ممتلئة.' : 'كل الشعب ضمن سعتها، ولا شعب قاربت الامتلاء.'}</p>`;
 
-    // open vs closed by degree/activity
-    const split = (f, label) => {
-      const c = count(list, f);
-      return Object.entries(c).map(([k, n]) => {
-        const o = list.filter(s => f(s) === k && s.status === 'مفتوحة').length;
-        return `<div class="db-split" data-tip="${esc(`${label} ${k}: ${o} مفتوحة، ${n - o} مغلقة`)}"><span class="db-hl">${esc(k)}</span>
-          <span class="db-stack"><i class="ok" style="width:${100 * o / n}%"></i><i class="no" style="width:${100 * (n - o) / n}%"></i></span>
-          <small><b class="text-success">${o}</b> / <b class="text-danger">${n - o}</b></small></div>`;
-      }).join('');
-    };
-
+    const peakTxt = peak && peak.n ? `الذروة: ${DAYS[peak.d]} ${String(peak.h).padStart(2, '0')}:00 (${peak.n} شعبة)` : '';
     return `<div class="db">${kpis}
       <div class="db-grid">
-        ${panel('bi-bank2', byDept ? `الشعب حسب القسم – ${esc(st.fac)}` : 'الشعب حسب الكلية', 'انقر شريطاً لعرض شعبه', hbars(unitItems), 'w2')}
-        ${panel('bi-calendar-week', 'الشعب حسب اليوم', 'شعب لها لقاء مجدول في اليوم', cols(dayItems))}
-        ${panel('bi-clock', 'أوقات البداية', 'عدد الشعب التي تبدأ في كل وقت', cols(timeItems, { dense: true }), 'w2')}
-        ${panel('bi-broadcast', 'أنماط التدريس', 'عدد اللقاءات الأسبوعية', hbars(modeItems, { fmt: x => `${fmtN(x.value)} <small>(${pct(x.value, allM.length)}%)</small>` }))}
-        ${panel('bi-speedometer2', 'الامتلاء حسب القسم', 'المسجلون ÷ السعة · الأحمر = ممتلئ أو أكثر', hbars(fillItems, { fmt: x => x.value + '%' }), 'w2')}
-        ${panel('bi-toggle-on', 'المفتوحة والمغلقة', '<span class="text-success">■ مفتوحة</span> <span class="text-danger">■ مغلقة</span>',
-          split(s => s.degree, 'الدرجة') + '<hr class="my-2">' + split(s => s.activity, 'النشاط') + '<hr class="my-2">' + split(s => s.study_type, 'نوع الدراسة'))}
-        ${panel('bi-person-workspace', 'توزيع عبء التدريس', 'عدد المدرسين حسب ساعاتهم الأسبوعية المجدولة',
-          cols(loadItems) + `<div class="db-stats"><span>الوسيط <b>${median.toFixed(1).replace(/\.0$/, '')}</b> س</span><span>المتوسط <b>${avg.toFixed(1)}</b> س</span>
-            <span>الأعلى <b>${sorted.length ? sorted[sorted.length - 1] : 0}</b> س</span><span><b>${loads.length}</b> مدرس</span></div>`)}
-        ${panel('bi-door-open', 'القاعات الأكثر إشغالاً', 'أعلى 10 · ساعات أسبوعية', hbars(roomItems, { fmt: x => x.value + ' س' }))}
-        ${panel('bi-exclamation-triangle', 'شعب تجاوزت السعة', over.length ? `${over.length} شعبة · الأعلى تجاوزاً أولاً · انقر للتفاصيل` : '', watchRows || '<p class="text-muted small mb-0">لا توجد شعب تجاوزت سعتها.</p>')}
+        <div class="db-main">
+          ${panel('bi-calendar3', 'الأسبوع ساعةً بساعة', 'عدد الشعب في كل ساعة من كل يوم · انقر اليوم لعرض شعبه', heat, 'db-weekp', peakTxt ? `<span class="db-tag">${peakTxt}</span>` : '')}
+          ${panel('bi-bank2', byDept ? 'الأقسام' : 'الكليات', `الشعب والمدرسون والمقاعد${byDept && st.fac ? ' · ' + esc(st.fac) : ''} · انقر الاسم لعرض شعبه`, unitBody)}
+          ${panel('bi-door-open', 'القاعات الأكثر إشغالاً', 'ساعات الإشغال الأسبوعية · أعلى 10', roomBody, 'grow')}
+        </div>
+        <div class="db-side">
+          ${panel('bi-broadcast', 'أنماط التدريس', `${fmtN(allM.length)} لقاءً أسبوعياً`, modeBody)}
+          ${panel('bi-person-workspace', 'عبء التدريس', 'عدد المدرسين حسب ساعاتهم الأسبوعية المجدولة', loadBody)}
+          ${panel('bi-toggle-on', 'المفتوحة والمغلقة', `${fmtN(list.filter(s => s.status === 'مفتوحة').length)} مفتوحة من ${fmtN(list.length)}`, statusBody)}
+          ${panel('bi-exclamation-triangle', 'متابعة السعة', over.length || near.length ? `${fmtN(over.length)} تجاوزت · ${fmtN(near.length)} قاربت · انقر للتفاصيل` : 'الشعب التي تجاوزت سعتها أو قاربتها', watchBody, 'grow')}
+        </div>
       </div>
-      <p class="small text-muted mt-2 mb-0"><i class="bi bi-info-circle"></i> كل الأرقام من ${fmtN(list.length)} شعبة تطابق التصفية الحالية. ساعات المدرسين والقاعات من كل شعبهم (بلا تكرار للشعب المدرَّسة معاً)، والمحاضرات غير المتزامنة لا تُحسب في الأوقات لأنه لا وقت حضور ثابت لها.</p>
+      <p class="db-note"><i class="bi bi-info-circle"></i> كل الأرقام من ${fmtN(list.length)} شعبة تطابق التصفية الحالية. ساعات المدرسين والقاعات من كل شعبهم (بلا تكرار للشعب المدرَّسة معاً)، والمحاضرات غير المتزامنة لا تُحسب في الأوقات لأنه لا وقت حضور ثابت لها.</p>
     </div>`;
   }
   // one floating tooltip for every [data-tip] on the dashboard
