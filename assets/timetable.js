@@ -1149,7 +1149,10 @@
         <span class="db-hb"><em>${x.value ? fmtN(x.value) : ''}</em><i style="height:${(100 * x.value / max).toFixed(1)}%"></i></span>
         <span class="db-hx">${x.html || esc(x.label)}</span></div>`).join('')}</div>`;
   }
-  const panel = (icon, title, sub, body, cls, extra) => `<section class="db-panel ${cls || ''}"><header><span class="db-ic"><i class="bi ${icon}"></i></span>
+  // each panel has its own colour (header chip, top edge and its bars); colour = identity of the panel, not a value
+  const PANEL_C = { 'bi-calendar3': '#901d23', 'bi-bank2': '#4a5bd4', 'bi-door-open': '#e07a1f', 'bi-broadcast': '#2f6fbf',
+    'bi-person-workspace': '#7b4bb0', 'bi-toggle-on': '#2e8540', 'bi-exclamation-triangle': '#c0392b' };
+  const panel = (icon, title, sub, body, cls, extra) => `<section class="db-panel ${cls || ''}" style="--c:${PANEL_C[icon] || '#901d23'}"><header><span class="db-ic"><i class="bi ${icon}"></i></span>
       <div><h3>${title}</h3>${sub ? `<small>${sub}</small>` : ''}</div>${extra || ''}</header><div class="db-body">${body}</div></section>`;
 
   function dashView(list, st) {
@@ -1165,15 +1168,15 @@
     const noReg = cap > 0 && reg === 0;   // registration has not started for this semester yet
 
     // ---- KPI band
-    const kpi = (tone, icon, value, label, sub, meter) => `<div class="db-kpi ${tone}"><span class="db-kic"><i class="bi ${icon}"></i></span>
+    const kpi = (tone, icon, value, label, sub, meter, c) => `<div class="db-kpi ${tone}" style="--c:${c}"><span class="db-kic"><i class="bi ${icon}"></i></span>
       <div class="db-kt"><span class="db-kl">${label}</span><b>${value}</b>${meter != null ? `<span class="db-km"><i style="width:${Math.min(100, meter)}%"></i></span>` : ''}<small>${sub}</small></div></div>`;
     const kpis = `<div class="db-kpis">
-      ${noReg ? kpi('', 'bi-speedometer2', '—', 'نسبة الامتلاء', `لم يبدأ التسجيل بعد · السعة ${fmtN(cap)} مقعداً`)
-        : kpi(pct(reg, cap) >= 90 ? 'warn' : '', 'bi-speedometer2', pct(reg, cap) + '%', 'نسبة الامتلاء', `${fmtN(reg)} مسجلاً من ${fmtN(cap)} مقعداً`, pct(reg, cap))}
+      ${noReg ? kpi('', 'bi-speedometer2', '—', 'نسبة الامتلاء', `لم يبدأ التسجيل بعد · السعة ${fmtN(cap)} مقعداً`, null, '#901d23')
+        : kpi(pct(reg, cap) >= 90 ? 'warn' : '', 'bi-speedometer2', pct(reg, cap) + '%', 'نسبة الامتلاء', `${fmtN(reg)} مسجلاً من ${fmtN(cap)} مقعداً`, pct(reg, cap), '#901d23')}
       ${kpi(over.length ? 'bad' : 'good', over.length ? 'bi-exclamation-triangle-fill' : 'bi-check-circle-fill', fmtN(over.length), 'شعب تجاوزت السعة',
-        near.length ? `${fmtN(near.length)} شعبة قاربت الامتلاء (90% فأكثر)` : 'لا شعب قاربت الامتلاء')}
-      ${kpi('', 'bi-camera-video-fill', onlineShare + '%', 'لقاءات غير وجاهية', 'إلكتروني كامل وغير متزامن ومدمج', onlineShare)}
-      ${kpi('', 'bi-laptop', fmtN(fullyOnline), 'شعب إلكترونية بالكامل', `${pct(fullyOnline, list.length)}% من الشعب · بلا أي لقاء وجاهي`)}
+        near.length ? `${fmtN(near.length)} شعبة قاربت الامتلاء (90% فأكثر)` : 'لا شعب قاربت الامتلاء', null, over.length ? '#c0392b' : '#2e8540')}
+      ${kpi('', 'bi-camera-video-fill', onlineShare + '%', 'لقاءات غير وجاهية', 'إلكتروني كامل وغير متزامن ومدمج', onlineShare, '#2f6fbf')}
+      ${kpi('', 'bi-laptop', fmtN(fullyOnline), 'شعب إلكترونية بالكامل', `${pct(fullyOnline, list.length)}% من الشعب · بلا أي لقاء وجاهي`, null, '#7b4bb0')}
     </div>`;
 
     // ---- the week: sections in class at each hour of each day
@@ -1226,8 +1229,12 @@
       return { k, n, inst: new Set(ss.map(s => s.instructor)).size, r: ss.reduce((a, s) => a + s.registered, 0), c: ss.reduce((a, s) => a + s.capacity, 0), f: ss[0].faculty };
     });
     const maxN = Math.max(1, ...units.map(u => u.n));
+    // a colour per faculty/department that follows the unit itself (its place in the whole list), never its rank here
+    const UNIT_C = ['#4a5bd4', '#e07a1f', '#009490', '#7b4bb0', '#c0392b', '#2f6fbf', '#d14d8a', '#2e8540'];
+    const allUnits = [...new Set(S.map(unitOf))].sort((a, b) => a.localeCompare(b, 'ar'));
+    const ucol = k => UNIT_C[Math.max(0, allUnits.indexOf(k)) % UNIT_C.length];
     const unitBody = `<table class="db-table"><thead><tr><th>${byDept ? 'القسم' : 'الكلية'}</th><th class="n">الشعب</th><th class="n">المدرسون</th><th class="n">المسجلون / السعة</th><th class="f">الامتلاء</th></tr></thead>
-      <tbody>${units.map(u => { const f = pct(u.r, u.c); return `<tr><td><a href="#" data-pick="${byDept ? 'dept' : 'fac'}" data-v="${esc(u.k)}">${esc(u.k)}</a>${byDept && !st.fac ? `<small>${esc(u.f)}</small>` : ''}</td>
+      <tbody>${units.map(u => { const f = pct(u.r, u.c); return `<tr style="--u:${ucol(u.k)}"><td><span class="db-udot"></span><a href="#" data-pick="${byDept ? 'dept' : 'fac'}" data-v="${esc(u.k)}">${esc(u.k)}</a>${byDept && !st.fac ? `<small>${esc(u.f)}</small>` : ''}</td>
         <td class="n"><span class="db-nc"><span class="db-nbar"><i style="width:${100 * u.n / maxN}%"></i></span><b>${fmtN(u.n)}</b></span></td><td class="n">${fmtN(u.inst)}</td>
         <td class="n"><bdi dir="ltr">${fmtN(u.r)} / ${fmtN(u.c)}</bdi></td>
         <td class="f">${noReg ? '<span class="db-muted">—</span>' : `<span class="db-fill"><i class="${f >= 100 ? 'full' : f >= 90 ? 'near' : ''}" style="width:${Math.min(100, f)}%"></i></span><b>${f}%</b>`}</td></tr>`; }).join('')}</tbody></table>`;
@@ -1278,13 +1285,13 @@
         <div class="db-main">
           ${panel('bi-calendar3', 'الأسبوع ساعةً بساعة', 'عدد الشعب في كل ساعة من كل يوم · انقر اليوم لعرض شعبه', heat, 'db-weekp', peakTxt ? `<span class="db-tag">${peakTxt}</span>` : '')}
           ${panel('bi-bank2', byDept ? 'الأقسام' : 'الكليات', `الشعب والمدرسون والمقاعد${byDept && st.fac ? ' · ' + esc(st.fac) : ''} · انقر الاسم لعرض شعبه`, unitBody)}
-          ${panel('bi-door-open', 'القاعات الأكثر إشغالاً', 'ساعات الإشغال الأسبوعية · أعلى 10', roomBody, 'grow')}
+          ${panel('bi-door-open', 'القاعات الأكثر إشغالاً', 'ساعات الإشغال الأسبوعية · أعلى 10', roomBody)}
         </div>
         <div class="db-side">
           ${panel('bi-broadcast', 'أنماط التدريس', `${fmtN(allM.length)} لقاءً أسبوعياً`, modeBody)}
           ${panel('bi-person-workspace', 'عبء التدريس', 'عدد المدرسين حسب ساعاتهم الأسبوعية المجدولة', loadBody)}
           ${panel('bi-toggle-on', 'المفتوحة والمغلقة', `${fmtN(list.filter(s => s.status === 'مفتوحة').length)} مفتوحة من ${fmtN(list.length)}`, statusBody)}
-          ${panel('bi-exclamation-triangle', 'متابعة السعة', over.length || near.length ? `${fmtN(over.length)} تجاوزت · ${fmtN(near.length)} قاربت · انقر للتفاصيل` : 'الشعب التي تجاوزت سعتها أو قاربتها', watchBody, 'grow')}
+          ${panel('bi-exclamation-triangle', 'متابعة السعة', over.length || near.length ? `${fmtN(over.length)} تجاوزت · ${fmtN(near.length)} قاربت · انقر للتفاصيل` : 'الشعب التي تجاوزت سعتها أو قاربتها', watchBody)}
         </div>
       </div>
       <p class="db-note"><i class="bi bi-info-circle"></i> كل الأرقام من ${fmtN(list.length)} شعبة تطابق التصفية الحالية. ساعات المدرسين والقاعات من كل شعبهم (بلا تكرار للشعب المدرَّسة معاً)، والمحاضرات غير المتزامنة لا تُحسب في الأوقات لأنه لا وقت حضور ثابت لها.</p>

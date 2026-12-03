@@ -638,6 +638,41 @@ a.tt-chip:hover { border-color: var(--uop-maroon); }
 .db-pill.over { background: #fdecec; color: #a11d16; } .db-pill.near { background: #fff4de; color: #8a5a00; }
 #db-tip { position: fixed; z-index: 3000; display: none; pointer-events: none; background: #13232b; color: #fff; font-size: .75rem; line-height: 1.5;
   padding: 6px 10px; border-radius: 8px; white-space: pre-line; max-width: 320px; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+/* colour pass: every KPI and panel carries its own colour (--c) on its chip, top edge, figures and bars */
+.db-grid { align-items: start; }
+.db-kpi { position: relative; overflow: hidden; border-color: color-mix(in srgb, var(--c) 22%, #fff); background: linear-gradient(135deg, color-mix(in srgb, var(--c) 11%, #fff) 0%, #fff 62%); }
+.db-kpi::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 55%, #fff)); }
+.db-kpi .db-kic, .db-kpi.good .db-kic, .db-kpi.bad .db-kic, .db-kpi.warn .db-kic { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 70%, #000)); color: #fff; box-shadow: 0 6px 14px color-mix(in srgb, var(--c) 35%, transparent); }
+.db-kpi .db-kt b, .db-kpi.bad .db-kt b { color: var(--c); }
+.db-km i { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, #fff), var(--c)); }
+.db-panel { position: relative; overflow: hidden; border-top: 0; }
+.db-panel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 45%, #fff)); }
+.db-ic { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 70%, #000)); color: #fff; box-shadow: 0 4px 10px color-mix(in srgb, var(--c) 30%, transparent); }
+.db-panel h3 { color: color-mix(in srgb, var(--c) 35%, var(--db-ink)); }
+.db-tag { background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 25%, #fff); }
+.db-ht i { background: linear-gradient(270deg, var(--c), color-mix(in srgb, var(--c) 55%, #fff)); }
+.db-ht { background: color-mix(in srgb, var(--c) 8%, #fff); }
+.db-hbar.click:hover, .db-lrow:hover, .db-watch:hover { background: color-mix(in srgb, var(--c) 7%, #fff); }
+.db-hb i { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c)); border-radius: 6px 6px 0 0; }
+.db-hc:hover .db-hb i { background: color-mix(in srgb, var(--c) 75%, #000); }
+.db-figs > div { background: color-mix(in srgb, var(--c) 9%, #fff); }
+.db-figs b { color: var(--c); }
+.db-table th { color: color-mix(in srgb, var(--c) 60%, var(--db-mute)); border-bottom-color: color-mix(in srgb, var(--c) 25%, #fff); }
+.db-table tbody tr:hover td { background: color-mix(in srgb, var(--u) 6%, #fff); }
+.db-udot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--u); margin-inline-end: .45rem; vertical-align: middle; }
+.db-table td small { margin-inline-start: 1.05rem; }
+.db-nbar { background: color-mix(in srgb, var(--u) 12%, #fff); }
+.db-nbar i { background: var(--u); }
+.db-table td.n b { color: var(--u); }
+.db-table td.n:nth-child(3) { font-weight: 700; }
+.db-heat .db-hd { color: color-mix(in srgb, var(--c) 45%, var(--db-ink)); }
+.db-comp { height: 18px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.03); }
+.db-lrow b { font-size: .95rem; }
+.db-sbar { height: 12px; }
+.db-sbar i.ok { background: linear-gradient(270deg, #2e8540, #5fb36f); } .db-sbar i.no { background: linear-gradient(270deg, #e0665a, #b42318); }
+.db-sgroup h4 { color: #2e8540; }
+.db-pill.over { background: #c0392b; color: #fff; } .db-pill.near { background: #f2a33a; color: #3d2600; }
+.db-empty.ok { background: #eef8f0; border-radius: 12px; color: #1f6b30; font-weight: 700; }
 /* the layout follows the dashboard's own width (the filter panel can be shown or hidden), not the window's */
 .db { container-type: inline-size; }
 @container (max-width: 1150px) { .db-grid { grid-template-columns: minmax(0, 1fr); } .db-side { display: grid; grid-template-columns: 1fr 1fr; align-items: start; } }
