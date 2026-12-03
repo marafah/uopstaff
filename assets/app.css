@@ -2418,3 +2418,36 @@ html[data-theme="dark"] .modal-backdrop.show { opacity: .25; }
 .tt-tcard .tt-instcell .tt-inst { display: inline-block; max-width: 12.5rem; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
 .tt-tcard .tt-unit small { display: none; }   /* the faculty is in the cell's tooltip; the department names it */
 .tt-tcard .tt-unit b { max-width: 11rem; }
+/* no scroll bars: the table takes the card's width exactly (fixed layout, columns in %), the page scrolls, not the table */
+.tt-tcard .tt-twrap { max-height: none; overflow: visible; }
+.tt-tcard .tt-table { table-layout: fixed; width: 100%; }
+.tt-tcard .tt-table thead th { position: static; overflow: hidden; text-overflow: ellipsis; }
+.tt-tcard .tt-table td { overflow: hidden; text-overflow: ellipsis; }
+.tt-tcard .tt-table th:nth-child(1) { width: 3%; }   .tt-tcard .tt-table th:nth-child(2) { width: 6.5%; }
+.tt-tcard .tt-table th:nth-child(3) { width: 19%; }  .tt-tcard .tt-table th:nth-child(4) { width: 14.5%; }
+.tt-tcard .tt-table th:nth-child(5) { width: 14%; }  .tt-tcard .tt-table th:nth-child(6) { width: 4.5%; }
+.tt-tcard .tt-table th:nth-child(7) { width: 11.5%; } .tt-tcard .tt-table th:nth-child(8) { width: 16%; }
+.tt-tcard .tt-table th:nth-child(9) { width: 11%; }
+.tt-tcard .tt-name > span:first-child { max-width: calc(100% - 3.6rem); }
+.tt-tcard .tt-roomcell small { max-width: calc(100% - 5rem); }
+.tt-tcard .tt-instcell .tt-inst, .tt-tcard .tt-unit b { max-width: 100%; }
+.tt-tcard .tt-seatcell .tt-bar { width: 36px; flex: 0 1 36px; }
+/* the values that matter whole (course name, instructor, department) get the width; the building is in the room's tooltip */
+.tt-tcard .tt-roomcell small { display: none; }
+.tt-tcard .tt-table th:nth-child(1) { width: 2.5%; } .tt-tcard .tt-table th:nth-child(2) { width: 6%; }
+.tt-tcard .tt-table th:nth-child(3) { width: 23%; }  .tt-tcard .tt-table th:nth-child(4) { width: 14%; }
+.tt-tcard .tt-table th:nth-child(5) { width: 7.5%; } .tt-tcard .tt-table th:nth-child(6) { width: 4.5%; }
+.tt-tcard .tt-table th:nth-child(7) { width: 11%; }  .tt-tcard .tt-table th:nth-child(8) { width: 19.5%; }
+.tt-tcard .tt-table th:nth-child(9) { width: 12%; }
+/* the toolbar never makes the page wider: sort, views and export take their own full row, and the views wrap if needed */
+.tt-tbar { min-width: 0; }
+.tt-tbar > .ms-auto { flex: 1 1 100% !important; min-width: 0; max-width: 100%; margin-inline-start: 0 !important; justify-content: flex-start; align-items: center; }
+.tt-tbar > .ms-auto > .btn-group { flex: 0 1 auto; flex-wrap: wrap; min-width: 0; }
+.tt-tbar > .ms-auto > .dropdown { margin-inline-start: auto; }
+/* comfortable reading: course name, instructor and department wrap onto a second line when needed instead of being cut */
+.tt-tcard .tt-table td.tt-name, .tt-tcard .tt-table td.tt-instcell, .tt-tcard .tt-table td.tt-unit { white-space: normal; line-height: 1.4; }
+.tt-tcard .tt-name > span:first-child, .tt-tcard .tt-instcell .tt-inst, .tt-tcard .tt-unit b { display: inline; max-width: none; overflow: visible; text-overflow: clip; }
+.tt-tcard .tt-name > span:first-child { margin-inline-end: .35rem; }
+.tt-tcard .tt-table tbody td { padding-top: .5rem; padding-bottom: .5rem; }
+.tt-tcard .tt-table th:nth-child(2) { width: 7%; } .tt-tcard .tt-table th:nth-child(3) { width: 21.5%; }
+.tt-tcard .tt-table th:nth-child(7) { width: 12.5%; } .tt-tcard .tt-table th:nth-child(8) { width: 19%; } .tt-tcard .tt-table th:nth-child(9) { width: 11.5%; }

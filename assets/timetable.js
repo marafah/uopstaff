@@ -216,7 +216,7 @@
   function firstSlot(s) {
     return s._slot || (s._slot = s.meetings.map(m => WEEK.indexOf(m.day) + m.start).sort()[0] || '');
   }
-  const COLS = [['code', 'رمز المقرر'], ['name', 'اسم المقرر / النشاط'], ['time', 'الوقت'], ['room', 'القاعة / المبنى'], ['', 'الشعبة'],
+  const COLS = [['code', 'رمز المقرر'], ['name', 'اسم المقرر / النشاط'], ['time', 'الوقت'], ['room', 'القاعة'], ['', 'الشعبة'],
     ['fill', 'الحالة / المقاعد'], ['inst', 'اسم المدرس'], ['', 'القسم']];
   // empty values in the source ("0" room, "-" building) shown as a clear label; the source value stays in the tooltip
   const roomCell = s => s.room === '0' || !s.room
@@ -237,7 +237,7 @@
         <td class="tt-name"><span class="${same ? 'dim' : ''}" title="${esc(s.name)}">${esc(s.name)}</span>
           <div class="tt-tags"><span class="tt-act ${s.activity === 'عملي' ? 'lab' : ''}">${esc(s.activity)}</span>${s.degree !== 'البكالوريوس' ? `<span class="badge text-bg-warning">${esc(s.degree)}</span>` : ''}</div></td>
         <td class="tt-whencell">${when(s, true)}</td>
-        <td class="tt-roomcell">${roomCell(s)}<small>${bldCell(s)}</small></td>
+        <td class="tt-roomcell" title="${esc(/^-+$/.test(s.building) || !s.building ? '' : s.building)}">${roomCell(s)}<small>${bldCell(s)}</small></td>
         <td class="text-center"><span class="tt-sec">${esc(s.section)}</span></td>
         <td class="tt-seatcell">${seats(s)}</td>
         <td class="tt-instcell">${instLink(s)}</td>
@@ -1708,8 +1708,8 @@
     @media (min-width: 992px) { #tt-layout.tt-wide > aside { display: none; } #tt-layout.tt-wide > section { flex: 0 0 100%; width: 100%; max-width: 100%; } }
     .tt-tbar .btn-group .btn { padding: .25rem .55rem; font-size: .8rem; white-space: nowrap; } .tt-tbar .dropdown > .btn { white-space: nowrap; }
     .tt-chips { display: inline-flex; gap: .3rem; min-width: 0; overflow: hidden; }
-    @media (min-width: 1200px) { .tt-tbar { flex-wrap: nowrap !important; } .tt-tbar > .ms-auto { flex: none; flex-wrap: nowrap !important; } .tt-tbar .btn-group { flex-wrap: nowrap !important; } .tt-chips { flex: 1 1 auto; } .tt-chips .filter-chip { white-space: nowrap; flex: none; } }
-    @media (min-width: 1200px) and (max-width: 1599px) { .tt-tbar .btn-group .btn { padding: .25rem .4rem; font-size: .76rem; } .tt-tbar .btn-group .btn i { display: none; } }
+    .tt-chips { flex: 1 1 auto; } .tt-chips .filter-chip { white-space: nowrap; flex: none; }
+    /* row 1: count and filter chips; row 2 (app.css): sort, the views and export — the views wrap rather than widen the page */
     .tt-widebtn.btn-outline-secondary, .fc-widebtn { border-color: #d5cdbd; color: #3c474c; } .tt-widebtn:hover, .fc-widebtn:hover { background: #fbf0f0; color: #7a1a1f; border-color: #c98f92; }
     .fc-find { width: 15rem; }
     .fc-table { font-size: .78rem; border-collapse: separate; border-spacing: 0; margin: 0; }
