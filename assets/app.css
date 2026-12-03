@@ -2393,3 +2393,4 @@ html[data-theme="dark"] .modal-backdrop.show { opacity: .25; }
 .tt-dx-list .tt-dx-row { padding-top: .3rem; padding-bottom: .3rem; }
 .tt-chip.tt-ext { border-style: dashed; border-color: #b08a3e; }
 .tt-missed { padding: .35rem .9rem .5rem; border-top: 1px solid #eee; font-size: .8rem; color: #6c757d; }
+.tt-live { color: #1f6b30; font-weight: 700; } .tt-live .spinner-grow { width: .6rem; height: .6rem; vertical-align: middle; }

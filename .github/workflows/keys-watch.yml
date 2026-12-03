@@ -1,0 +1,60 @@
+name: Publishing keys – expiry reminder
+
+# The scheduled updates use GitHub's own key (github.token), made fresh for every run: it never expires.
+# Two pages start workflows from the browser with a fine-grained GitHub key the site owner made:
+#   exams page («نشر جدول الامتحانات»)  -> data/exams/key.json       (at = when it was set up)
+#   screen posts («إعلانات الشاشات»)    -> data/screens/accounts.json tok (at = when it was set up)
+# Both are made with GitHub's page prefilled to 366 days. The keys are encrypted, so their real end date cannot be
+# read here: this check counts from the set-up date and opens an issue 30 days before day 366 (GitHub also emails
+# the owner a week before). Setting the key up again on the page resets the date and the issue can be closed.
+on:
+  schedule:
+    - cron: '37 5 * * 1'         # Mondays, 08:37 Amman time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Age of each key
+        id: age
+        run: |
+          python3 - <<'PY'
+          import json, datetime, os
+          now = datetime.datetime.now(datetime.timezone.utc)
+          keys = [("نشر جدول الامتحانات (صفحة الامتحانات ← إعداد النشر)", "data/exams/key.json", lambda d: d),
+                  ("إعلانات الشاشات (صفحة الإعلانات ← المفتاح وكلمة المرور)", "data/screens/accounts.json", lambda d: d.get("tok") or {})]
+          lines = []
+          for name, path, get in keys:
+              try:
+                  at = get(json.load(open(path, encoding="utf-8"))).get("at")
+              except FileNotFoundError:
+                  continue
+              if not at:
+                  continue
+              start = datetime.datetime.fromisoformat(at.replace("Z", "+00:00"))
+              left = 366 - (now - start).days
+              print(f"::notice::{name}: set up {start.date()}, about {left} days left", flush=True)
+              if left <= 30:
+                  end = (start + datetime.timedelta(days=366)).date()
+                  lines.append(f"- {name}: أُعدّ في {start.date()}، وينتهي نحو {end} (بقي {max(left, 0)} يوماً)")
+          if lines:
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("due<<EOF\n" + "\n".join(lines) + "\nEOF\n")
+          PY
+      - name: Open a reminder issue
+        if: steps.age.outputs.due != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DUE: ${{ steps.age.outputs.due }}
+        run: |
+          title="تجديد مفتاح النشر قبل انتهاء صلاحيته"
+          if [ -z "$(gh issue list --state open --search "$title in:title" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$title" --body "$(printf 'مفتاح GitHub الذي تستعمله الصفحة يقترب من نهاية صلاحيته (366 يوماً من إعداده):\n\n%s\n\nللتجديد: افتح الصفحة المذكورة وأعد إعداد المفتاح (دقيقتان). التحديث الساعي وبقية سير العمل لا تتأثر، فهي تستعمل مفتاح GitHub الخاص بكل تشغيل.' "$DUE")"
+          fi

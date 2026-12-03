@@ -2129,7 +2129,10 @@
   }
   function showUpdated(d) {
     const upd = new Date(d.updated).toLocaleDateString('ar-JO-u-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric' });
-    $('#tt-updated').innerHTML = `آخر تغيير ${ago(d.updated)} (${upd}) · يُراجَع كل ساعة`;
+    // two different times: when the site last read the portal (the last run of the update workflow, from GitHub's public
+    // API) and when the timetable last changed (data.updated). The schedule is GitHub's: it runs several times a day.
+    $('#tt-updated').innerHTML = `آخر تغيير في الجدول ${ago(d.updated)} (${upd})<span id="tt-checked"></span>`;
+    runInfo().then(showChecked);
     // a semester the portal no longer shows is a saved copy (data/terms/, see assets/term.js), not re-read every hour
     if (window.UOP_TERM) window.UOP_TERM.index.then(ix => {
       const t = ix && ix.portal && ix.terms.find(x => x.updated === d.updated && x.id !== ix.portal), now = t && ix.terms.find(x => x.id === ix.portal);
@@ -2138,7 +2141,28 @@
     $('#foot-count').textContent = `${d.count} شعبة · ${d.term}`;
     $('#foot-updated').textContent = 'آخر تغيير ' + ago(d.updated);
   }
+  // the last run of the update workflow (public API, no key; kept 5 minutes so a visitor makes few calls)
+  const RUNS = 'https://api.github.com/repos/marafah/uopstaff/actions/workflows/update-data.yml/runs?per_page=1&exclude_pull_requests=true';
+  async function runInfo(fresh) {
+    try {
+      const c = JSON.parse(sessionStorage.getItem('tt-run') || 'null');
+      if (!fresh && c && Date.now() - c.at < 300000) return c.run;
+    } catch (e) { /* not kept */ }
+    try {
+      const r = (await fetch(RUNS, { cache: 'no-store' }).then(x => x.ok ? x.json() : null) || {}).workflow_runs || [];
+      const run = r[0] ? { status: r[0].status, started: r[0].run_started_at || r[0].created_at, ended: r[0].updated_at, ok: r[0].conclusion } : null;
+      try { sessionStorage.setItem('tt-run', JSON.stringify({ at: Date.now(), run })); } catch (e) { /* not kept */ }
+      return run;
+    } catch (e) { return null; }
+  }
+  const running = run => run && run.status !== 'completed';
+  function showChecked(run) {
+    const el = $('#tt-checked'); if (!el) return;
+    el.innerHTML = !run ? '' : running(run) ? ' · <b class="tt-live"><span class="spinner-grow spinner-grow-sm"></span> مراجعة البوابة جارية الآن</b>'
+      : ` · آخر مراجعة للبوابة ${ago(run.ended)}`;
+  }
   // the button reloads the latest verified copy (the portal itself cannot be read from a browser: no CORS, session-bound)
+  let WATCHING = false;
   async function refresh(btn) {
     const old = btn.innerHTML;
     btn.disabled = true;
@@ -2147,9 +2171,24 @@
       const d = await fetch('data/timetable.json?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
       const changed = d.updated !== DATA.updated;
       load(d);
+      const run = await runInfo(true);
+      showChecked(run);
       btn.classList.add('done');
-      btn.innerHTML = `<i class="bi bi-check2-circle"></i> ${changed ? 'تم تحميل نسخة أحدث' : 'الجدول محدَّث'}`;
+      btn.innerHTML = `<i class="bi bi-check2-circle"></i> ${changed ? 'تم تحميل نسخة أحدث' : running(run) ? 'مراجعة جارية…' : 'هذه أحدث نسخة'}`;
       setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = old; btn.disabled = false; }, 3500);
+      // a review of the portal is under way: wait for it and load its result as soon as it is published
+      if (running(run) && !WATCHING) {
+        WATCHING = true;
+        const tick = async () => {
+          const r = await runInfo(true); showChecked(r);
+          if (running(r)) return setTimeout(tick, 60000);
+          await new Promise(ok => setTimeout(ok, 90000));   // the site is rebuilt about a minute after the run
+          const n = await fetch('data/timetable.json?t=' + Date.now(), { cache: 'no-store' }).then(x => x.json()).catch(() => null);
+          WATCHING = false;
+          if (n && n.updated !== DATA.updated) load(n);
+        };
+        setTimeout(tick, 60000);
+      }
     } catch (e) {
       btn.innerHTML = old;
       btn.disabled = false;
