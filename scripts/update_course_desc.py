@@ -31,8 +31,8 @@ IMG = os.path.join(ROOT, "data", "coursedesc")
 AI = os.path.join(ROOT, "data", "course_desc_ai.json")   # Claude's transcriptions, kept per file and course
 KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
 MODEL = os.environ.get("COURSE_DESC_MODEL", "claude-sonnet-4-5")
-AI_MAX = int(os.environ.get("COURSE_DESC_AI_MAX", "600"))
-AI_CACHE, AI_USED, AI_ERR = {}, [0], []
+AI_MAX = int(os.environ.get("COURSE_DESC_AI_MAX", "60"))   # calls per run: a first reading is spread over a few hours
+AI_CACHE, AI_OLD, AI_USED, AI_ERR = {}, {}, [0], []
 PROMPT = ("This image is part of a page of a University of Petra course description file («وصف المواد»). Transcribe the course "
           "description paragraph exactly as printed, letter for letter, in its own language (Arabic or English), keeping every English "
           "term and punctuation mark as printed. Leave out the title line (course number, name, credit hours) and the prerequisite line "
@@ -269,6 +269,7 @@ def crops(pdf_bytes, sha, got):
 
 def main():
     AI_CACHE.update(load(AI, {}))
+    AI_OLD.update(AI_CACHE)
     old = load(OUT, {})
     same_reader = old.get("parser") == VERSION
     known = known_codes()
@@ -341,6 +342,9 @@ def main():
             "docs": docs, "courses": dict(sorted(courses.items())),
             "ai": {"key": bool(KEY), "model": MODEL, "calls": AI_USED[0] if not AI_ERR else None, "error": AI_ERR[:1]}}
     if json.dumps({k: v for k, v in data.items() if k != "updated"}, sort_keys=True) == json.dumps({k: v for k, v in old.items() if k != "updated"}, sort_keys=True):
+        if AI_CACHE != AI_OLD:   # Claude's replies (an empty one too) are kept, so no course is sent twice
+            with open(AI, "w", encoding="utf-8") as fh:
+                json.dump(AI_CACHE, fh, ensure_ascii=False, indent=0, sort_keys=True)
         print("course descriptions: no change")
         return
     with open(OUT, "w", encoding="utf-8") as fh:
