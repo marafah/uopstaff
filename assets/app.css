@@ -2498,3 +2498,8 @@ html[data-theme="dark"] .modal-backdrop.show { opacity: .25; }
 @container (max-width: 1250px) { .tr-g111 { grid-template-columns: 1fr 1fr; } }
 @container (max-width: 1000px) { .tr-fresh { justify-content: flex-start; } .tr-g21, .tr-g11 { grid-template-columns: minmax(0, 1fr); } }
 @container (max-width: 700px) { .tr-g111 { grid-template-columns: 1fr; } .tr-units th:nth-child(7), .tr-units td:nth-child(7) { display: none; } }
+.tr-fresh.kept .tr-dot { background: #9aa3ab; box-shadow: 0 0 0 4px rgba(154,163,171,.2); }
+.tr-dot.live { animation: trPulse 1.4s ease-in-out infinite; }
+@keyframes trPulse { 50% { box-shadow: 0 0 0 7px rgba(46,133,64,.08); } }
+.tr-go { flex: 0 0 auto; background: #fbeff0; color: var(--uop-maroon); border: 1px solid #ecc9cc; font-weight: 700; white-space: nowrap; }
+.tr-go:hover { background: var(--uop-maroon); color: #fff; }

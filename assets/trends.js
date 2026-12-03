@@ -108,6 +108,24 @@
   const panel = (c, icon, title, sub, body, extra) => `<section class="db-panel" style="--c:${c}"><header><span class="db-ic"><i class="bi ${icon}"></i></span>
       <div><h3>${title}</h3>${sub ? `<small>${sub}</small>` : ''}</div>${extra || ''}</header><div class="db-body">${body}</div></section>`;
 
+  // ------------------------------------------------------------------ freshness
+  // A snapshot is saved when a review of the portal finds the timetable changed (scripts/build_extras.py), so its time is
+  // the last change, not the last check. The last check is the last run of the update workflow (GitHub's public API).
+  // A semester the portal no longer shows is a kept copy: its tracking stopped at its last snapshot.
+  let IXT = null, RUN = null;
+  const RUNS = 'https://api.github.com/repos/marafah/uopstaff/actions/workflows/update-data.yml/runs?per_page=1&exclude_pull_requests=true';
+  function freshness(lastT, T) {
+    const cur = window.UOP_TERM && UOP_TERM.current, kept = IXT && IXT.portal && cur && cur !== IXT.portal;
+    const portal = kept && IXT.terms.find(t => t.id === IXT.portal);
+    const n = U.count(T, 'لقطة واحدة', 'لقطتان', 'لقطات', 'لقطة');
+    if (kept) return `<div class="tr-fresh kept"><span class="tr-dot"></span><span><b>نسخة محفوظة</b> · توقّف التتبع عند آخر لقطة ${esc(dLong(lastT))}
+        <br><small>بوابة الجامعة لم تعد تعرض هذا الفصل، فلا تصل تغيّراته · ${n} منذ ${esc(dShort(H.times[0]))}</small></span>
+        ${portal ? `<a class="btn btn-sm tr-go" href="?term=${esc(portal.id)}"><i class="bi bi-arrow-left-circle"></i> ${esc(portal.term)}</a>` : ''}</div>`;
+    const running = RUN && RUN.status !== 'completed';
+    return `<div class="tr-fresh"><span class="tr-dot${running ? ' live' : ''}"></span><span>آخر تغيّر في المسجلين <b>${esc(U.ago(lastT))}</b> · ${esc(dLong(lastT))}
+        <br><small>${running ? 'مراجعة البوابة جارية الآن' : RUN ? `آخر مراجعة للبوابة ${esc(U.ago(RUN.ended))}` : 'تُراجَع البوابة عدة مرات يومياً'} · ${n} منذ ${esc(dShort(H.times[0]))} (لقطة عند كل تغيّر)</small></span></div>`;
+  }
+
   // ------------------------------------------------------------------ page
   function render() {
     writeURL();
@@ -180,7 +198,7 @@
           <select class="form-select form-select-sm" id="tr-fac"><option value="">كل الكليات</option>${facs.map(f => `<option ${f === st.fac ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select>
           <select class="form-select form-select-sm" id="tr-dept"><option value="">كل الأقسام</option>${depts.map(d => `<option ${d === st.dept ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></div>
         <div class="tr-seg" role="group" aria-label="فترة المقارنة">${Object.entries(WIN).map(([k, [t]]) => `<button type="button" class="${k === st.win ? 'on' : ''}" data-win="${k}">${t}</button>`).join('')}</div>
-        <div class="tr-fresh"><span class="tr-dot"></span><span>آخر لقطة <b>${esc(U.ago(lastT))}</b> · ${esc(dLong(lastT))}<br><small>${U.count(T, 'لقطة واحدة', 'لقطتان', 'لقطات', 'لقطة')} منذ ${esc(dShort(H.times[0]))} · لقطة جديدة مع كل مراجعة لبوابة الجامعة</small></span></div>
+        ${freshness(lastT, T)}
       </div>`;
 
     // ---- KPI band
@@ -344,8 +362,13 @@
     TT = tt; S = tt.sections; H = h;
     U.setDays(tt.days);
     buildValues();
+    if (window.UOP_TERM) UOP_TERM.index.then(ix => { IXT = ix; render(); }).catch(() => {});
+    fetch(RUNS, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+      const r = d && d.workflow_runs && d.workflow_runs[0];
+      if (r) { RUN = { status: r.status, ended: r.updated_at }; render(); }
+    }).catch(() => {});
     $('#foot-count').textContent = `${U.count(H.times.length, 'لقطة واحدة', 'لقطتان', 'لقطات', 'لقطة')} · ${tt.term}`;
-    U.updatedLine(tt.updated, 'لقطة جديدة مع كل مراجعة للبوابة');
+    U.updatedLine(tt.updated, 'لقطة عند كل تغيّر في البوابة');
     render();
     let t;
     $('#pg-q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { st.q = norm(e.target.value.trim()); render(); }, 250); });
