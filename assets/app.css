@@ -2246,3 +2246,13 @@ html[data-theme="dark"] .modal-backdrop.show { opacity: .25; }
 .fn-out > .fn-total { margin-bottom: 0; }
 @media (max-width: 575.98px) { .fn-inbar-g > .row { grid-column: auto; } }
 [data-theme="dark"] .fn-inbar-h small { color: #c9d3da; }
+
+/* timetable: under the department filter, its instructors' sections elsewhere and other departments to add */
+.tt-dx { margin-top: -.15rem; padding: .45rem .55rem; border: 1px dashed #d8d0bf; border-radius: 8px; background: #fcfaf6; }
+.tt-dx .form-check-label small { font-size: .7rem; }
+.tt-dx-list { display: flex; flex-wrap: wrap; gap: .3rem; }
+.tt-dx-cb { display: inline-flex; align-items: center; gap: .25rem; margin: 0; padding: .1rem .45rem; border: 1px solid #d8d0bf; border-radius: 5px; background: #fff; cursor: pointer; font-size: .74rem; font-weight: 600; color: #3c474c; user-select: none; }
+.tt-dx-cb input { margin: 0; }
+.tt-dx-cb em { font-style: normal; font-weight: 400; color: #8a8f93; }
+.tt-dx-cb.on { border-color: var(--uop-maroon); background: #fbeff0; color: var(--uop-maroon); }
+.tt-chip.tt-ext { border-style: dashed; border-color: #b08a3e; }

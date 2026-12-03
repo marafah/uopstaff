@@ -42,11 +42,17 @@
       sat: p.get('sat') || '', async: p.get('async') || '',
       mx: p.get('mx') || 'load', mxday: p.get('mxday') || '', grp: p.get('grp') || '', lv: p.get('lv') || 'tdhc' };
     FK.forEach(k => st[k] = p.get(k) || '');
+    // with a department chosen: more departments to add (xdept) and the department's own instructors' sections that the
+    // portal lists under other departments, such as the college-wide graduation project and field training (mine)
+    st.xdept = st.dept && p.get('xdept') ? p.get('xdept').split('|').filter(d => d && d !== st.dept) : [];
+    st.mine = st.dept ? p.get('mine') || '' : '';
     return st;
   }
   function writeState(st) {
     const p = new URLSearchParams();
     ['q', ...FK, 'seats'].forEach(k => { if (st[k]) p.set(k, st[k]); });
+    if (st.dept && st.xdept && st.xdept.length) p.set('xdept', st.xdept.join('|'));
+    if (st.dept && st.mine) p.set('mine', st.mine);
     if (st.view !== 'table') p.set('view', st.view);
     if (st.sort !== 'code') p.set('sort', st.sort);
     if (st.rows !== 'time') p.set('rows', st.rows);
@@ -80,13 +86,27 @@
     // once an instructor is chosen, all of their sections count, also those outside the chosen faculty/department
     // (faculty and department only narrow the instructor list)
     const byInst = st.inst && skip !== 'inst';
+    if (!byInst && !unitOk(s, st, skip)) return false;
     for (const [k, , get] of F) {
-      if (byInst && (k === 'fac' || k === 'dept')) continue;
+      if (k === 'fac' || k === 'dept') continue;
       if (st[k] && k !== skip && !get(s).includes(st[k])) return false;
     }
     if (st.seats === 'free' && skip !== 'seats' && !(s.registered < s.capacity)) return false;
     return true;
   }
+  // the chosen faculty/department; with a department also the added departments and, when asked, the sections its own
+  // instructors (staff directory) teach under other departments
+  const ownInst = (inst, dept) => ((DATA.homes || {})[inst] || { departments: [] }).departments.includes(dept);
+  function unitOk(s, st, skip) {
+    const facOk = !st.fac || skip === 'fac' || s.faculty === st.fac;
+    const deptOk = !st.dept || skip === 'dept' || s.department === st.dept;
+    if (facOk && deptOk) return true;
+    if (!st.dept || skip === 'dept') return false;
+    return (st.xdept || []).includes(s.department) || (!!st.mine && ownInst(s.instructor, st.dept));
+  }
+  // sections of the department's own instructors listed under other departments (what the "mine" switch adds)
+  const elsewhere = st => !st.dept ? [] : S.filter(s => s.department !== st.dept && ownInst(s.instructor, st.dept));
+  const extUnit = (s, st) => !!st.dept && s.department !== st.dept;
   function counts(st, k, get) {
     const c = {};
     // choosing a faculty clears the department, so the faculty counts ignore the department filter
@@ -112,6 +132,25 @@
     <select class="form-select form-select-sm" name="${k}" id="f-${k}"><option value="">${all}</option>${options(k, st)
       .filter(([v, n]) => n > 0 || v === st[k])  // each list follows the other choices: a department shows only its instructors, rooms, days...
       .map(([v, n]) => `<option value="${esc(v)}" ${v === st[k] ? 'selected' : ''}>${esc(label(k, v))} (${n})</option>`).join('')}</select>`;
+
+  // under the department: the switch for its instructors' sections in other departments, and other departments to add
+  function deptExtras(st) {
+    if (!st.dept) return '';
+    const away = elsewhere(st);
+    const fac = st.fac || (S.find(s => s.department === st.dept) || {}).faculty || '';
+    const others = [...new Set(S.filter(s => s.faculty === fac && s.department !== st.dept).map(s => s.department))]
+      .concat(st.xdept.filter(d => !S.some(s => s.faculty === fac && s.department === d)))
+      .sort((a, b) => a.localeCompare(b, 'ar'));
+    const n = d => S.filter(s => s.department === d).length;
+    const tip = [...new Set(away.map(s => `${s.code} ${s.name} (${s.department})`))].join('\n');
+    return `<div class="tt-dx">
+      ${away.length ? `<div class="form-check form-switch small mb-0"><input class="form-check-input" type="checkbox" id="f-mine" ${st.mine ? 'checked' : ''}>
+        <label class="form-check-label" for="f-mine" title="${esc(tip)}">شعب مدرسي القسم المسجّلة بأقسام أخرى <span class="text-muted">(${away.length})</span>
+        <small class="d-block text-muted">مثل مشروع التخرج والتدريب الميداني</small></label></div>` : ''}
+      ${others.length ? `<div class="small fw-bold mt-1 mb-1">أضف أقساماً أخرى</div><div class="tt-dx-list">${others.map(d => `<label class="tt-dx-cb${st.xdept.includes(d) ? ' on' : ''}">
+        <input type="checkbox" data-xdept="${esc(d)}" ${st.xdept.includes(d) ? 'checked' : ''}><span>${esc(d)} <em>${n(d)}</em></span></label>`).join('')}</div>` : ''}
+    </div>`;
+  }
 
   // the instructor list, split into the unit's own instructors / from other units / unknown when a unit is chosen
   function instSelect(st) {
@@ -253,8 +292,8 @@
     }));
     const cols = [...times].sort();
     const names = !!st.names && st.names !== '0', LIMIT = names ? 8 : 6;
-    const chip = ({ s, m }) => `<a href="#" class="tt-chip ${(MODE[m.mode] || {}).cls || ''} ${s.activity === 'عملي' ? 'lab' : ''}" data-open="${S.indexOf(s)}"
-        title="${esc(`${s.code} ${s.name} – شعبة ${s.section}\n${DAYS[m.day]} ${m.start}–${m.end} · ${m.mode}\n${s.room} · ${s.instructor}`)}">
+    const chip = ({ s, m }) => `<a href="#" class="tt-chip ${(MODE[m.mode] || {}).cls || ''} ${s.activity === 'عملي' ? 'lab' : ''}${extUnit(s, st) ? ' tt-ext' : ''}" data-open="${S.indexOf(s)}"
+        title="${esc(`${s.code} ${s.name} – شعبة ${s.section}\n${DAYS[m.day]} ${m.start}–${m.end} · ${m.mode}\n${s.room} · ${s.instructor}` + (extUnit(s, st) ? '\nتضعها البوابة تحت قسم ' + s.department : ''))}">
         <span class="tt-chip-c"><b dir="ltr">${esc(s.code)}</b><span class="tt-chip-s">ش${esc(s.section)}</span></span>${names ? `<span class="tt-chip-n">${esc(s.name)}</span>` : ''}
         <small>${esc(s.room)}${names ? ` · ${esc(s.instructor)}` : ''}</small></a>`;
     return `<div class="card"><div class="card-body py-2 d-flex flex-wrap gap-2 align-items-center small">
@@ -291,8 +330,8 @@
     const LIMIT = names ? 8 : 6;
     const many = rowsAll.length > 120;
     const rowsShown = many ? rowsAll.slice(0, 120) : rowsAll;
-    const chip = ({ s, m }) => `<a href="#" class="tt-chip ${(MODE[m.mode] || {}).cls || ''} ${s.activity === 'عملي' ? 'lab' : ''}" data-open="${S.indexOf(s)}"
-        title="${esc(`${s.code} ${s.name} – شعبة ${s.section}\n${DAYS[m.day]} ${m.start}–${m.end} · ${m.mode}\n${s.room} · ${s.instructor}`)}">
+    const chip = ({ s, m }) => `<a href="#" class="tt-chip ${(MODE[m.mode] || {}).cls || ''} ${s.activity === 'عملي' ? 'lab' : ''}${extUnit(s, st) ? ' tt-ext' : ''}" data-open="${S.indexOf(s)}"
+        title="${esc(`${s.code} ${s.name} – شعبة ${s.section}\n${DAYS[m.day]} ${m.start}–${m.end} · ${m.mode}\n${s.room} · ${s.instructor}` + (extUnit(s, st) ? '\nتضعها البوابة تحت قسم ' + s.department : ''))}">
         <span class="tt-chip-c"><b dir="ltr">${esc(s.code)}</b><span class="tt-chip-s">ش${esc(s.section)}</span></span>${names ? `<span class="tt-chip-n">${esc(s.name)}</span>` : ''}
         <small>${rowsBy === 'time' ? esc(s.room) : `<bdi dir="ltr">${m.start}–${m.end}</bdi>`}${names && rowsBy !== 'inst' ? ` · ${esc(s.instructor)}` : ''}</small></a>`;
     return `<div class="card"><div class="card-body py-2 d-flex flex-wrap gap-2 align-items-center small">
@@ -1303,6 +1342,7 @@
         <div class="form-check form-switch small"><input class="form-check-input" type="checkbox" id="f-seats" ${st.seats ? 'checked' : ''}><label class="form-check-label" for="f-seats">فيها مقاعد متاحة فقط</label></div>
         ${select('fac', 'الكلية', st, 'كل الكليات')}
         ${select('dept', 'القسم', st, st.fac ? 'كل أقسام الكلية' : 'كل الأقسام')}
+        ${deptExtras(st)}
         <div class="row g-2"><div class="col-6">${select('deg', 'الدرجة العلمية', st, 'الكل')}</div><div class="col-6">${select('type', 'نوع الدراسة', st, 'الكل')}</div></div>
         <div class="row g-2"><div class="col-6">${select('act', 'النشاط', st, 'الكل')}</div><div class="col-6">${select('status', 'الحالة', st, 'الكل')}</div></div>
         <div class="row g-2"><div class="col-6">${select('day', 'اليوم', st, 'كل الأيام')}</div><div class="col-6">${select('time', 'وقت البداية', st, 'كل الأوقات')}</div></div>
@@ -1311,13 +1351,18 @@
         <div class="row g-2"><div class="col-7">${select('room', 'القاعة', st, 'كل القاعات')}</div><div class="col-5">${select('sec', 'الشعبة', st, 'الكل')}</div></div>
         ${instSelect(st)}
       </div></form>`;
-    const chips = active.map(k => `<a href="#" data-clear="${k}" class="badge rounded-pill text-bg-light border text-decoration-none filter-chip">${k === 'seats' ? 'مقاعد متاحة' : F.find(f => f[0] === k)[1] + ': ' + esc(label(k, st[k]))} <i class="bi bi-x-circle-fill"></i></a>`).join(' ');
+    const chips = active.map(k => `<a href="#" data-clear="${k}" class="badge rounded-pill text-bg-light border text-decoration-none filter-chip">${k === 'seats' ? 'مقاعد متاحة' : F.find(f => f[0] === k)[1] + ': ' + esc(label(k, st[k]))} <i class="bi bi-x-circle-fill"></i></a>`).join(' ')
+      + st.xdept.map(d => ` <a href="#" data-unx="${esc(d)}" class="badge rounded-pill text-bg-light border text-decoration-none filter-chip">+ ${esc(d)} <i class="bi bi-x-circle-fill"></i></a>`).join('')
+      + (st.mine ? ' <a href="#" data-clear="mine" class="badge rounded-pill text-bg-light border text-decoration-none filter-chip">+ شعب مدرسي القسم بأقسام أخرى <i class="bi bi-x-circle-fill"></i></a>' : '');
+    // the department's own instructors' sections that the other filters would show but the department hides
+    const missed = st.dept && !st.mine && !st.inst ? elsewhere(st).filter(s => !matches(s, st) && matches(s, Object.assign({}, st, { mine: '1' }))).length : 0;
     const views = [['dash', 'bi-speedometer', 'لوحة المؤشرات'], ['table', 'bi-table', 'جدول'], ['cards', 'bi-grid-3x2-gap-fill', 'بطاقات'], ['courses', 'bi-journal-bookmark', 'حسب المقرر'], ['grid', 'bi-calendar-week', 'مصفوفة أسبوعية'], ['inst', 'bi-person-lines-fill', 'جدول المدرسين'], ['college', 'bi-building', 'جدول الكلية'], ['free', 'bi-hourglass-split', 'أوقات الفراغ'], ['mx', 'bi-grid-3x3', 'مصفوفات جاهزة']];
     $('#tt-toolbar').innerHTML = `<div class="card mb-3 no-print"><div class="card-body py-2 d-flex flex-wrap gap-2 align-items-center tt-tbar">
       <button type="button" class="btn btn-sm btn-outline-primary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#fpanel" aria-controls="fpanel"><i class="bi bi-funnel-fill"></i> التصفية${active.length ? ` <span class="badge text-bg-primary">${active.length}</span>` : ''}</button>
       <button type="button" class="btn btn-sm btn-outline-secondary d-none d-lg-inline-flex align-items-center gap-1 tt-widebtn" data-wide title="${WIDE ? 'إظهار لوحة التصفية' : 'إخفاء لوحة التصفية لتوسيع الجدول'}" aria-label="${WIDE ? 'إظهار لوحة التصفية' : 'توسيع العرض'}"><i class="bi ${WIDE ? 'bi-funnel' : 'bi-arrows-angle-expand'}"></i>${WIDE && active.length ? ` <span class="badge text-bg-secondary">${active.length}</span>` : ''}</button>
       <b class="text-nowrap">${list.length} شعبة</b><span class="tt-chips">${chips}</span>
       ${st.inst && (st.fac || st.dept) ? '<span class="small text-muted w-100"><i class="bi bi-info-circle"></i> تُعرض كل شعب المدرس، بما فيها شعبه خارج الكلية أو القسم المختار.</span>' : ''}
+      ${missed ? `<span class="small text-muted w-100"><i class="bi bi-info-circle"></i> لمدرسي القسم ${missed} شعبة تضعها البوابة تحت أقسام أخرى (مثل مشروع التخرج والتدريب الميداني). <a href="#" data-mine>إظهارها</a></span>` : ''}
       <div class="ms-auto d-flex flex-wrap gap-2">
         ${['grid', 'free', 'mx', 'dash', 'inst', 'college'].includes(st.view) ? '' : `<select class="form-select form-select-sm w-auto" id="tt-sort">${[['code', 'رمز المقرر'], ['name', 'اسم المقرر'], ['time', 'اليوم والوقت'], ['inst', 'المدرس'], ['room', 'القاعة'], ['seats', 'المقاعد المتاحة'], ['fill', 'نسبة الامتلاء']].map(([k, t]) =>
           `<option value="${k}" ${st.sort === k ? 'selected' : ''}>ترتيب: ${t}</option>`).join('')}</select>`}
@@ -1347,6 +1392,9 @@
   function set(changes) {
     const st = Object.assign(readState(), changes);
     if ('fac' in changes) st.dept = '';
+    if (('fac' in changes || 'dept' in changes) && !('xdept' in changes)) st.xdept = [];
+    if (!st.dept) { st.xdept = []; st.mine = ''; }
+    else st.xdept = (st.xdept || []).filter(d => d !== st.dept);
     if (!('page' in changes)) st.page = 1;
     writeState(st);
     render();
@@ -1356,12 +1404,20 @@
     const f = $('#tt-filters');
     f.querySelectorAll('select').forEach(el => el.addEventListener('change', () => set({ [el.name]: el.value })));
     $('#f-seats').addEventListener('change', e => set({ seats: e.target.checked ? 'free' : '' }));
+    const mine = $('#f-mine');
+    if (mine) mine.addEventListener('change', e => set({ mine: e.target.checked ? '1' : '' }));
+    document.querySelectorAll('[data-mine]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); set({ mine: '1' }); }));
+    f.querySelectorAll('[data-xdept]').forEach(b => b.addEventListener('change', () => {
+      const d = b.dataset.xdept, cur = st.xdept.filter(x => x !== d);
+      set({ xdept: b.checked ? cur.concat(d) : cur });
+    }));
+    document.querySelectorAll('[data-unx]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); set({ xdept: st.xdept.filter(x => x !== a.dataset.unx) }); }));
     const q = f.querySelector('input[name=q]');
     q.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => set({ q: q.value }), 250); });
     $('#tt-top-q').value = st.q;
     document.querySelectorAll('[data-clear]').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
-      set(a.dataset.clear === 'all' ? Object.assign(Object.fromEntries(['q', ...FK, 'seats'].map(k => [k, ''])), { ppl: null }) : { [a.dataset.clear]: '' });
+      set(a.dataset.clear === 'all' ? Object.assign(Object.fromEntries(['q', ...FK, 'seats'].map(k => [k, ''])), { ppl: null, xdept: [], mine: '' }) : { [a.dataset.clear]: '' });
     }));
     document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => set({ view: b.dataset.view })));
     document.querySelectorAll('[data-rows]').forEach(b => b.addEventListener('click', () => set({ rows: b.dataset.rows })));
