@@ -1276,7 +1276,7 @@
     const watchList = (arr, k) => `<div class="db-watchl">${arr.map(s => `<a href="#" class="db-watch" data-open="${S.indexOf(s)}" data-tip="${esc(`${s.code} ${s.name} – ش${s.section}\n${s.instructor}\n${s.department}`)}">
         <span class="db-wn"><b dir="ltr">${esc(s.code)}</b> ${esc(s.name)} <small>ش${esc(s.section)}</small></span>
         <bdi dir="ltr" class="db-wr">${s.registered}/${s.capacity}</bdi>
-        <span class="db-pill ${k}">${k === 'over' ? '+' + (s.registered - s.capacity) : pct(s.registered, s.capacity) + '%'}</span></a>`).join('')}</div>`;
+        <span class="db-pill ${k}">${k === 'over' ? `<bdi dir="ltr">+${s.registered - s.capacity}</bdi>` : pct(s.registered, s.capacity) + '%'}</span></a>`).join('')}</div>`;
     const okEmpty = t => `<p class="db-empty ok"><i class="bi bi-check-circle-fill"></i> ${noReg ? 'لم يبدأ التسجيل بعد.' : t}</p>`;
     const WL = 14;
     const overBody = over.length ? watchList(over.slice().sort((a, b) => (b.registered - b.capacity) - (a.registered - a.capacity)).slice(0, WL), 'over')
