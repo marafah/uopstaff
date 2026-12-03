@@ -164,7 +164,7 @@ DTEND;TZID=Asia/Amman:20270314T160000
 RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270516T130000,20270606T130000
 SUMMARY:501214 مختبر كيمياء عضوية صيدلانية – ش1
-LOCATION:إلكتروني
+LOCATION:L32A – مبنى كلية الصيدلة
 DESCRIPTION:نظري · وجاهي · الصيدلة – الصيدلة و
  العلوم الطبية
 END:VEVENT
@@ -176,7 +176,7 @@ DTEND;TZID=Asia/Amman:20270316T160000
 RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270518T130000,20270525T130000
 SUMMARY:501214 مختبر كيمياء عضوية صيدلانية – ش2
-LOCATION:إلكتروني
+LOCATION:L32A – مبنى كلية الصيدلة
 DESCRIPTION:نظري · وجاهي · الصيدلة – الصيدلة و
  العلوم الطبية
 END:VEVENT
@@ -188,7 +188,7 @@ DTEND;TZID=Asia/Amman:20270315T160000
 RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270517T130000
 SUMMARY:501214 مختبر كيمياء عضوية صيدلانية – ش3
-LOCATION:إلكتروني
+LOCATION:L32A – مبنى كلية الصيدلة
 DESCRIPTION:نظري · وجاهي · الصيدلة – الصيدلة و
  العلوم الطبية
 END:VEVENT
