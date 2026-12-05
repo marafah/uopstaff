@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-03T18:22:32Z",
-"checked": "2026-12-03T18:22:32Z",
+"updated": "2026-12-05T23:35:31Z",
+"checked": "2026-12-05T23:35:31Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1524,
@@ -31328,7 +31328,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 25,
 "meetings": [
 {
@@ -31402,7 +31402,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 9,
 "meetings": [
 {
@@ -31564,7 +31564,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -31595,7 +31595,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -31781,7 +31781,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -46391,7 +46391,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 60,
 "meetings": [
 {
