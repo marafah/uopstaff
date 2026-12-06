@@ -126,7 +126,7 @@ RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270517T083000,20270519T083000
 SUMMARY:205339 الرسوم المتحركة ثنائية الأبعاد ا
  لمتقدمة – ش1
-LOCATION:إلكتروني
+LOCATION:4210 – مبنى كلية العمارة والتصميم
 DESCRIPTION:نظري · وجاهي · التحريك والوسائط ال
  متعددة – العمارة و التصميم
 END:VEVENT

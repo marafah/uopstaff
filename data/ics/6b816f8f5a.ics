@@ -75,7 +75,7 @@ DESCRIPTION:نظري · وجاهي · ادارة الأعمال – الع
  لوم الادارية والمالية
 END:VEVENT
 BEGIN:VEVENT
-UID:8cca513f9809e7cd@uopstaff
+UID:ba3a7acdc944f6ec@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270314T110000
 DTEND;TZID=Asia/Amman:20270314T120000
@@ -88,7 +88,7 @@ DESCRIPTION:نظري · وجاهي · ادارة الأعمال – الع
  لوم الادارية والمالية
 END:VEVENT
 BEGIN:VEVENT
-UID:ba3a7acdc944f6ec@uopstaff
+UID:8cca513f9809e7cd@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270314T110000
 DTEND;TZID=Asia/Amman:20270314T120000

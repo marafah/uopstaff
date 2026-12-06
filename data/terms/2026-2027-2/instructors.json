@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-12-06T10:35:30Z",
+"updated": "2026-12-06T14:03:08Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -1433,7 +1433,7 @@
 {
 "id": "4e6c703351",
 "name": "د. جهاد حامد محمد قزاعر",
-"sections": 5,
+"sections": 6,
 "department": "التصميم الجرافيكي",
 "faculty": "العمارة و التصميم",
 "email": "jehad.qazaer@uop.edu.jo",
@@ -5656,7 +5656,7 @@
 {
 "id": "5c9a3c6221",
 "name": "هيئه تدريسيه",
-"sections": 100,
+"sections": 101,
 "department": "",
 "faculty": "",
 "ics": "data/ics/5c9a3c6221.ics"
