@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-12-06T01:51:31Z",
+"updated": "2026-12-06T10:35:30Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -996,7 +996,7 @@
 {
 "id": "c2c1223f4e",
 "name": "د. احمد قاسم محمد دراوشه",
-"sections": 6,
+"sections": 8,
 "department": "الكيمياء",
 "faculty": "الآداب والعلوم",
 "email": "adaraosheh@uop.edu.jo",
@@ -2923,7 +2923,7 @@
 {
 "id": "345d44bce7",
 "name": "د. لؤي فوزي محمد ابوقطوسه",
-"sections": 4,
+"sections": 3,
 "department": "التحاليل الطبية",
 "faculty": "الصيدلة والعلوم الطبية",
 "email": "labuqatouseh@uop.edu.jo",
@@ -4204,7 +4204,7 @@
 {
 "id": "61a01a4165",
 "name": "د. نهى اسماعيل حمودة سويدان",
-"sections": 5,
+"sections": 6,
 "department": "الكيمياء",
 "faculty": "الآداب والعلوم",
 "email": "nswweidan@uop.edu.jo",
@@ -5656,7 +5656,7 @@
 {
 "id": "5c9a3c6221",
 "name": "هيئه تدريسيه",
-"sections": 101,
+"sections": 100,
 "department": "",
 "faculty": "",
 "ics": "data/ics/5c9a3c6221.ics"
