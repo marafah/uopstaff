@@ -103,14 +103,14 @@ DESCRIPTION:نظري · وجاهي · تكنولوجيا تصميم الف
  يلم الرقمي – العمارة و التصميم
 END:VEVENT
 BEGIN:VEVENT
-UID:4df128cf34a3a001@uopstaff
+UID:aaadc3c0878ca34b@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270315T120000
 DTEND;TZID=Asia/Amman:20270315T140000
 RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270517T120000,20270519T120000
-SUMMARY:208491 بحث مشروع التخرج – ش1
-LOCATION:3117 – مبنى كلية الإعلام
+SUMMARY:208492 مشروع التخرج – ش2
+LOCATION:إلكتروني
 DESCRIPTION:نظري · وجاهي · تكنولوجيا تصميم الف
  يلم الرقمي – العمارة و التصميم
 END:VEVENT
