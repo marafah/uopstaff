@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-12-09T00:52:58Z",
+"updated": "2026-12-09T12:58:01Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -2771,7 +2771,7 @@
 {
 "id": "9985ee5697",
 "name": "د. فاطمة يس عبدالمتجلى مليجي",
-"sections": 9,
+"sections": 10,
 "department": "المعالجة الترميمية والعلوم الطبية الأساسية",
 "faculty": "طب الأسنان",
 "email": "fatma.meligy@uop.edu.jo",
@@ -3710,7 +3710,7 @@
 {
 "id": "9feab17497",
 "name": "د. مصطفى رزق فتحي محمد مجر",
-"sections": 9,
+"sections": 11,
 "department": "المعالجة الترميمية والعلوم الطبية الأساسية",
 "faculty": "طب الأسنان",
 "email": "moustafa.magar@uop.edu.jo",
@@ -5656,7 +5656,7 @@
 {
 "id": "5c9a3c6221",
 "name": "هيئه تدريسيه",
-"sections": 101,
+"sections": 98,
 "department": "",
 "faculty": "",
 "ics": "data/ics/5c9a3c6221.ics"

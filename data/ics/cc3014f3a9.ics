@@ -112,14 +112,14 @@ DESCRIPTION:نظري · وجاهي · هندسة العمارة – الع
  مارة و التصميم
 END:VEVENT
 BEGIN:VEVENT
-UID:26f47f9377a19ee3@uopstaff
+UID:89a6deb48e41577c@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270315T123000
 DTEND;TZID=Asia/Amman:20270315T160000
 RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270517T123000,20270519T123000
-SUMMARY:201314 تصميم معماري ( 4 ) – ش1
-LOCATION:4426 – مبنى كلية العمارة والتصميم
+SUMMARY:201314 تصميم معماري ( 4 ) – ش2
+LOCATION:4423 – مبنى كلية العمارة والتصميم
 DESCRIPTION:نظري · وجاهي · هندسة العمارة – الع
  مارة و التصميم
 END:VEVENT

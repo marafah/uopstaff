@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-09T00:52:58Z",
-"checked": "2026-12-09T00:52:58Z",
+"updated": "2026-12-09T12:58:01Z",
+"checked": "2026-12-09T12:58:01Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1531,
@@ -83,7 +83,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -157,7 +157,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -188,7 +188,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -287,7 +287,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -349,7 +349,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -423,7 +423,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -485,7 +485,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -560,7 +560,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -610,7 +610,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -672,7 +672,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -759,7 +759,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -821,7 +821,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -871,7 +871,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -933,7 +933,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -3038,7 +3038,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 40,
 "meetings": [
 {
@@ -3100,7 +3100,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 40,
 "meetings": [
 {
@@ -3175,7 +3175,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 20,
 "meetings": [
 {
@@ -3431,7 +3431,7 @@
 "room": "A24222",
 "section": "1",
 "status": "مفتوحة",
-"instructor": "هيئه تدريسيه",
+"instructor": "د. مصطفى رزق فتحي محمد مجر",
 "building": "مبنى طب الأسنان",
 "faculty": "طب الأسنان",
 "department": "تكنولوجيا صناعة الأسنان",
@@ -3456,7 +3456,7 @@
 "room": "0",
 "section": "2",
 "status": "مفتوحة",
-"instructor": "هيئه تدريسيه",
+"instructor": "د. فاطمة يس عبدالمتجلى مليجي",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "تكنولوجيا صناعة الأسنان",
@@ -3481,7 +3481,7 @@
 "room": "0",
 "section": "1",
 "status": "مفتوحة",
-"instructor": "هيئه تدريسيه",
+"instructor": "د. مصطفى رزق فتحي محمد مجر",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "تكنولوجيا صناعة الأسنان",
@@ -4417,7 +4417,7 @@
 "department": "الكيمياء",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -4491,7 +4491,7 @@
 "department": "الكيمياء",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -4639,7 +4639,7 @@
 "department": "الكيمياء",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 4,
+"registered": 5,
 "capacity": 60,
 "meetings": [
 {
@@ -4701,7 +4701,7 @@
 "department": "الكيمياء",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -4776,7 +4776,7 @@
 "department": "الكيمياء",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -4901,7 +4901,7 @@
 "department": "الكيمياء",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -5881,7 +5881,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -6233,7 +6233,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -6301,7 +6301,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -6976,7 +6976,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 18,
 "meetings": [
 {
@@ -7051,7 +7051,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -7598,7 +7598,7 @@
 "code": "201275",
 "name": "تصميم معماري بالحاسوب (2)",
 "activity": "نظري",
-"time": "[ 08:30_10:00 ] ح وجاهي ث وجاهي[ 08:00_10:00 ] خ غير متزامن",
+"time": "[ 16:00_18:00 ] خ غير متزامن[ 08:30_10:00 ] ح وجاهي ث وجاهي",
 "room": "4210",
 "section": "1",
 "status": "مفتوحة",
@@ -7612,6 +7612,12 @@
 "capacity": 15,
 "meetings": [
 {
+"day": "خ",
+"start": "16:00",
+"end": "18:00",
+"mode": "غير متزامن"
+},
+{
 "day": "ح",
 "start": "08:30",
 "end": "10:00",
@@ -7622,12 +7628,6 @@
 "start": "08:30",
 "end": "10:00",
 "mode": "وجاهي"
-},
-{
-"day": "خ",
-"start": "08:00",
-"end": "10:00",
-"mode": "غير متزامن"
 }
 ]
 },
@@ -7635,7 +7635,7 @@
 "code": "201275",
 "name": "تصميم معماري بالحاسوب (2)",
 "activity": "نظري",
-"time": "[ 10:00_12:00 ] خ غير متزامن[ 10:00_11:30 ] ح وجاهي ث وجاهي",
+"time": "[ 18:00_20:00 ] خ غير متزامن[ 10:00_11:30 ] ح وجاهي ث وجاهي",
 "room": "4210",
 "section": "2",
 "status": "مفتوحة",
@@ -7650,8 +7650,8 @@
 "meetings": [
 {
 "day": "خ",
-"start": "10:00",
-"end": "12:00",
+"start": "18:00",
+"end": "20:00",
 "mode": "غير متزامن"
 },
 {
@@ -7676,7 +7676,7 @@
 "room": "4426",
 "section": "1",
 "status": "مفتوحة",
-"instructor": "م.رعد وجيه هلال عيسوه",
+"instructor": "د. خالد كمال الياس طرزي",
 "building": "مبنى كلية العمارة والتصميم",
 "faculty": "العمارة و التصميم",
 "department": "هندسة العمارة",
@@ -7707,7 +7707,7 @@
 "room": "4423",
 "section": "2",
 "status": "مفتوحة",
-"instructor": "د. خالد كمال الياس طرزي",
+"instructor": "م.رعد وجيه هلال عيسوه",
 "building": "مبنى كلية العمارة والتصميم",
 "faculty": "العمارة و التصميم",
 "department": "هندسة العمارة",
@@ -7933,11 +7933,11 @@
 "name": "نمذجة معلومات المباني",
 "activity": "نظري",
 "time": "[ 10:30_12:30 ] ن وجاهي ر وجاهي",
-"room": "4219",
+"room": "2309",
 "section": "1",
 "status": "مفتوحة",
 "instructor": "هيئه تدريسيه",
-"building": "مبنى كلية العمارة والتصميم",
+"building": "مبنى كلية الهندسة",
 "faculty": "العمارة و التصميم",
 "department": "هندسة العمارة",
 "degree": "البكالوريوس",
@@ -8261,11 +8261,11 @@
 "name": "مشروع التخرج (2)",
 "activity": "نظري",
 "time": "[ 13:00_15:00 ] خ غير متزامن[ 13:00_16:00 ] ح وجاهي ث وجاهي",
-"room": "0",
+"room": "4428",
 "section": "4",
 "status": "مفتوحة",
 "instructor": "د. سلام أسيد عزت مرعي",
-"building": "-",
+"building": "مبنى كلية العمارة والتصميم",
 "faculty": "العمارة و التصميم",
 "department": "هندسة العمارة",
 "degree": "البكالوريوس",
@@ -9133,7 +9133,7 @@
 "code": "202317",
 "name": "سوسيولوجيا وسيكولوجيا التصميم الداخلي",
 "activity": "نظري",
-"time": "[ 08:00_10:00 ] خ وجاهي",
+"time": "[ 13:00_15:00 ] خ وجاهي",
 "room": "4226",
 "section": "1",
 "status": "مفتوحة",
@@ -9143,13 +9143,13 @@
 "department": "التصميم الداخلي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
 "day": "خ",
-"start": "08:00",
-"end": "10:00",
+"start": "13:00",
+"end": "15:00",
 "mode": "وجاهي"
 }
 ]
@@ -10692,11 +10692,11 @@
 "name": "التحريك والموشن جرافيك",
 "activity": "نظري",
 "time": "[ 10:00_12:00 ] س غير متزامن[ 10:30_12:00 ] ن وجاهي ر وجاهي",
-"room": "0",
+"room": "0-4315",
 "section": "1",
 "status": "مفتوحة",
 "instructor": "د. محمد خيري عبد الصادق عمر",
-"building": "-",
+"building": "--",
 "faculty": "العمارة و التصميم",
 "department": "التصميم الجرافيكي",
 "degree": "البكالوريوس",
@@ -11099,12 +11099,12 @@
 "code": "205231",
 "name": "الرسوم المتحركة ثنائية الأبعاد",
 "activity": "نظري",
-"time": "[ 08:30_11:00 ] ن وجاهي ر وجاهي",
-"room": "4315",
+"time": "[ 11:00_13:00 ] س غير متزامن[ 08:30_10:00 ] ن وجاهي ر وجاهي",
+"room": "0-4315",
 "section": "1",
 "status": "مفتوحة",
 "instructor": "د. منصور محمد محمد منصور",
-"building": "مبنى كلية العمارة والتصميم",
+"building": "--",
 "faculty": "العمارة و التصميم",
 "department": "التحريك والوسائط المتعددة",
 "degree": "البكالوريوس",
@@ -11113,15 +11113,21 @@
 "capacity": 15,
 "meetings": [
 {
+"day": "س",
+"start": "11:00",
+"end": "13:00",
+"mode": "غير متزامن"
+},
+{
 "day": "ن",
 "start": "08:30",
-"end": "11:00",
+"end": "10:00",
 "mode": "وجاهي"
 },
 {
 "day": "ر",
 "start": "08:30",
-"end": "11:00",
+"end": "10:00",
 "mode": "وجاهي"
 }
 ]
@@ -13561,7 +13567,7 @@
 "department": "العلوم المالية والمصرفية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -15895,7 +15901,7 @@
 "department": "الأعمال والتجارة الالكترونية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 20,
 "meetings": [
 {
@@ -16179,7 +16185,7 @@
 "department": "الأعمال والتجارة الالكترونية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -16469,7 +16475,7 @@
 "department": "ذكاء الأعمال وتحليل البيانات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -17123,7 +17129,7 @@
 "department": "ذكاء الأعمال وتحليل البيانات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 0,
 "capacity": 20,
 "meetings": [
 {
@@ -18265,7 +18271,7 @@
 "department": "التسويق الرقمي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -20882,7 +20888,7 @@
 "department": "اللغة العربية وآدابها",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -21030,7 +21036,7 @@
 "department": "اللغة العربية وآدابها",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -21203,7 +21209,7 @@
 "department": "اللغة العربية وآدابها",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -21314,7 +21320,7 @@
 "department": "اللغة العربية وآدابها",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -21351,7 +21357,7 @@
 "department": "اللغة العربية وآدابها",
 "degree": "الماجستير",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -21642,7 +21648,7 @@
 "department": "اللغة الانجليزية وآدابها",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -26278,7 +26284,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -26371,7 +26377,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 40,
 "meetings": [
 {
@@ -26464,7 +26470,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -26582,7 +26588,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -27658,7 +27664,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -27689,7 +27695,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -27882,7 +27888,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -28006,7 +28012,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -28248,7 +28254,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -28360,7 +28366,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -28460,7 +28466,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 9,
 "meetings": [
 {
@@ -29131,7 +29137,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -29193,7 +29199,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -29386,7 +29392,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -30056,7 +30062,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -30291,7 +30297,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 9,
 "meetings": [
 {
@@ -31104,7 +31110,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 25,
 "meetings": [
 {
@@ -31135,7 +31141,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 25,
 "meetings": [
 {
@@ -31409,7 +31415,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 6,
+"registered": 8,
 "capacity": 25,
 "meetings": [
 {
@@ -31476,14 +31482,14 @@
 "time": "[ 19:00_21:00 ] ح غير متزامن",
 "room": "0",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. لينا محمد احمد احمد",
 "building": "-",
 "faculty": "الصيدلة والعلوم الطبية",
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 9,
 "meetings": [
 {
@@ -31533,7 +31539,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 9,
 "meetings": [
 {
@@ -31620,7 +31626,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -31645,7 +31651,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 10,
 "capacity": 40,
 "meetings": [
 {
@@ -31676,7 +31682,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 6,
+"registered": 8,
 "capacity": 20,
 "meetings": [
 {
@@ -33140,7 +33146,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -33264,7 +33270,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -33326,7 +33332,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -33401,7 +33407,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -38723,7 +38729,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -39167,7 +39173,7 @@
 "department": "القانون الخاص",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -39204,7 +39210,7 @@
 "department": "القانون الخاص",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 0,
 "capacity": 20,
 "meetings": [
 {
@@ -40935,7 +40941,7 @@
 "department": "الإذاعة والتلفزيون",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -44879,7 +44885,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 80,
 "meetings": [
 {
@@ -45515,7 +45521,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 80,
 "meetings": [
 {
@@ -45546,7 +45552,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 80,
 "meetings": [
 {
@@ -45639,7 +45645,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 80,
 "meetings": [
 {
@@ -47422,7 +47428,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -48539,7 +48545,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 40,
 "meetings": [
 {
@@ -48614,7 +48620,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 20,
 "meetings": [
 {
@@ -48739,7 +48745,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 20,
 "meetings": [
 {
@@ -48864,7 +48870,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 20,
 "meetings": [
 {
@@ -48939,7 +48945,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 20,
 "meetings": [
 {
@@ -49064,7 +49070,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 20,
 "meetings": [
 {
@@ -49189,7 +49195,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 40,
 "meetings": [
 {
@@ -49264,7 +49270,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 20,
 "meetings": [
 {
@@ -49389,7 +49395,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 40,
 "meetings": [
 {
@@ -49464,7 +49470,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 20,
 "meetings": [
 {
@@ -49589,7 +49595,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 40,
 "meetings": [
 {
@@ -49664,7 +49670,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 20,
 "meetings": [
 {
@@ -49789,7 +49795,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 15,
 "capacity": 40,
 "meetings": [
 {
