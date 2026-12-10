@@ -346,7 +346,8 @@
     const ghost = `<main class="scr-main pp-ghost">${['جارية الآن', 'تبدأ قريباً', 'قاعات شاغرة'].map(t => `<div><b>${t}</b><i></i><i></i><i></i></div>`).join('')}</main>`;
     const foot = `<footer class="scr-foot"><div class="scr-tick" style="color:#9fb0b8">مواعيد قريبة…</div></footer>`;
     let mid = ghost, strip = '', urg = '';
-    if (p.type === 'ticker') strip = tickerHTML([p]);
+    if (p.type === 'exams' && p.show === 'lectures') { /* the usual screen: the board is not shown */ }
+    else if (p.type === 'ticker') strip = tickerHTML([p]);
     else if (p.type === 'urgent') urg = urgentHTML([p]);
     else if (p.type === 'alert') mid = `<div class="pp-ov on" style="--pp-secs:9999s">${alertHTML(p)}</div>`;
     else mid = `<div class="pp-ov on" style="--pp-secs:9999s">${slideHTML(p.type === 'notice' ? { kind: 'notices', items: [p] } : { kind: p.type, p }, now, img)}</div>`;
