@@ -438,6 +438,17 @@ def do(action, d, user, acc, posts, accs):
             notify({"op": "close", "id": p["id"], "note": "حُذف"})
         return {"id": p["id"]}
 
+    if action == "exmode":   # what the screen shows while an exam timetable post is live: its owner or an admin decides
+        p = find(posts, d.get("id"))
+        if p.get("type") != "exams":
+            raise Refused("ليس جدول امتحانات")
+        if p.get("owner") != user and not admin:
+            raise Refused("ليس إعلانك")
+        if d.get("show") not in ("exams", "both", "lectures"):
+            raise Refused("خيار غير معروف")
+        p["show"], p["updated"] = d["show"], iso_now()
+        return {"id": p["id"], "note": {"exams": "الشاشة: الامتحانات", "both": "الشاشة: الامتحانات والمحاضرات بالتناوب", "lectures": "الشاشة: المحاضرات"}[d["show"]]}
+
     if action == "settings":
         need_admin(acc)
         known = buildings()

@@ -102,6 +102,7 @@
     if (a === 'review') { if (!admin) return adminOnly(); d.ids.forEach(id => { const p = find(id); if (p) { p.status = d.ok ? 'live' : 'rejected'; p.review = { by: u, ok: d.ok, note: d.note }; } }); return { ok: true, note: d.ok ? 'موافقة' : 'رفض' }; }
     if (a === 'stop' || a === 'resume' || a === 'pin') { const p = find(d.id); if (!p) return no('غير موجود'); if (!((a === 'stop' || (a === 'resume' && p.review && p.review.by === u)) && p.owner === u) && !admin) return adminOnly();
       if (a === 'stop') { p.status = 'stopped'; p.review = { by: u, ok: false, note: 'أوقف' }; } else if (a === 'resume') p.status = 'live'; else p.pin = !!d.on; return { ok: true }; }
+    if (a === 'exmode') { const p = find(d.id); if (!p || p.type !== 'exams') return no('غير موجود'); if (p.owner !== u && !admin) return no('ليس إعلانك'); p.show = d.show; return { ok: true }; }
     if (a === 'settings') { if (!admin) return adminOnly(); DATA.settings = { default: d.default, screens: d.screens }; return { ok: true }; }
     if (a === 'alert') { if (!admin) return adminOnly(); DATA.alert = d.on ? { title: d.title, text: d.text, screens: d.screens, until: new Date(Date.now() + d.hours * 3600e3).toISOString() } : null; return { ok: true }; }
     if (a === 'account') { if (!admin) return adminOnly(); if (d.remove) delete ACC.users[d.user]; else ACC.users[d.user] = Object.assign({}, ACC.users[d.user] || {}, pick(d)); return { ok: true, note: 'لا يُنشأ حساب حقيقي في التجربة' }; }
@@ -445,13 +446,16 @@
     if (own && !A) btns.push(`<button class="btn btn-sm btn-outline-danger" data-do="withdraw"><i class="bi bi-trash"></i> سحب</button>`);
     if (A && mode !== 'queue') btns.push(`<button class="btn btn-sm btn-outline-danger" data-do="delete"><i class="bi bi-trash"></i> حذف</button>`);
     const T = PP.TYPES[p.type] || { t: p.type, ic: 'bi-megaphone' };
+    // an exam timetable: what the screen shows, chosen by its account
+    const sh = p.show || 'exams', exm = p.type === 'exams' && (own || A) && k !== 'ended' ? `<div class="pp-exm"><small class="fw-bold">ماذا تعرض الشاشة؟</small>${[['exams', 'bi-clipboard-check', 'الامتحانات'], ['both', 'bi-arrow-left-right', 'كلاهما بالتناوب (دقيقة لكل منهما)'], ['lectures', 'bi-easel', 'الجدول الدراسي (المحاضرات)']]
+      .map(([v, ic, t]) => `<button class="btn btn-sm ${sh === v ? 'btn-maroon' : 'btn-outline-secondary'}" data-do="exm" data-v="${v}" ${sh === v ? 'disabled' : ''}><i class="bi ${ic}"></i> ${t}</button>`).join('')}</div>` : '';
     return `<div class="pp-item ${k}" data-id="${esc(p.id)}"><div class="pp-ii"><i class="bi ${T.ic}"></i><small>${T.t}</small></div>
       <div class="pp-ib"><b>${p.pin ? '<i class="bi bi-pin-angle-fill text-maroon"></i> ' : ''}${esc(p.title || p.text)}</b>
         ${p.title && p.text ? `<div class="small text-muted pp-clip">${esc(p.text)}</div>` : ''}
         <div class="small"><span class="pp-st ${k}"><i class="bi ${ic}"></i> ${st}</span> · ${esc(p.ownerName || p.owner)} · ${U.numDate(p.start)} – ${U.numDate(p.end)}${p.days && p.days.length ? ' · ' + p.days.map(x => U.DAYS[x] || x).join('، ') : ''}${p.from || p.to ? ` · <bdi dir="ltr">${esc(p.from || '…')}–${esc(p.to || '…')}</bdi>` : ''}</div>
         <div class="small text-muted"><i class="bi bi-display"></i> ${p.screens.map(label).map(esc).join('، ')}</div>
         ${p.review && p.review.note ? `<div class="small ${p.review.ok ? 'text-success' : 'text-danger'}"><i class="bi bi-chat-left-text"></i> ${esc(p.review.note)}</div>` : ''}
-        <div class="pp-acts">${btns.join('')}<button class="btn btn-sm btn-link" data-do="prev"><i class="bi bi-eye"></i> معاينة</button></div><div class="pp-iprev"></div></div></div>`;
+        ${exm}<div class="pp-acts">${btns.join('')}<button class="btn btn-sm btn-link" data-do="prev"><i class="bi bi-eye"></i> معاينة</button></div><div class="pp-iprev"></div></div></div>`;
   }
   function list(mode) {
     const P = DATA.posts || [], f = list.f || 'active';
@@ -471,6 +475,7 @@
       if (x === 'prev') { const pv = it.querySelector('.pp-iprev'); pv.innerHTML = pv.innerHTML ? '' : PP.mock({ title: label(p.screens.find(k => !k.startsWith('g:') && k !== '*') || BLDS[0]), p: Object.assign({}, p, { status: 'live' }), img: p.image, now: U.amman() }); return; }
       if (x === 'edit') { edit = p.id; draft = JSON.parse(JSON.stringify(Object.assign(blank(p.type), p))); img = null; tab = 'new'; render(); return; }
       if ((x === 'delete' || x === 'withdraw') && !b.dataset.sure) { b.dataset.sure = 1; b.innerHTML = '<i class="bi bi-exclamation-triangle"></i> تأكيد؟'; return; }
+      if (x === 'exm') { const t = { exams: 'الامتحانات', both: 'الامتحانات والمحاضرات بالتناوب', lectures: 'المحاضرات' }[b.dataset.v]; return act(b, 'exmode', { id: p.id, show: b.dataset.v }, 'عرض ' + t + ' على ' + nm); }
       const map = { ok: ['review', { ids: [p.id], ok: true, note }, 'موافقة على ' + nm], no: ['review', { ids: [p.id], ok: false, note }, 'رفض ' + nm], stop: ['stop', { id: p.id }, 'إيقاف ' + nm],
         resume: ['resume', { id: p.id }, 'استئناف ' + nm], pin: ['pin', { id: p.id, on: !p.pin }, (p.pin ? 'إلغاء تثبيت ' : 'تثبيت ') + nm], withdraw: ['withdraw', { id: p.id }, 'سحب ' + nm], delete: ['delete', { id: p.id }, 'حذف ' + nm] }[x];
       act(b, ...map);
@@ -653,6 +658,7 @@
     .pp-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .75rem; flex-wrap: wrap; }
     .pp-tabs { gap: .25rem; flex-wrap: wrap; } .pp-tabs .nav-link { padding: .35rem .7rem; font-size: .92rem; } .pp-tabs .nav-link.active { background: #901d23; }
     .pp-waitbar { background: #fff8e6; border: 1px solid #f5d38a; border-radius: 10px; padding: .45rem .75rem; margin-bottom: .6rem; font-size: .9rem; }
+    .pp-exm { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .4rem 0; padding: .45rem .6rem; background: #fbf0f0; border-radius: 10px; } .pp-exm small { margin-inline-end: .3rem; }
     .pp-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; }
     .pp-types label { border: 1.5px solid var(--bs-border-color); border-radius: 12px; padding: .5rem .6rem; cursor: pointer; display: grid; gap: .1rem; }
     .pp-types label.on { border-color: #901d23; background: #fbf0f0; } .pp-types input { display: none; } .pp-types i { font-size: 1.3rem; color: #901d23; }
