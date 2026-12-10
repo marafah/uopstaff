@@ -448,7 +448,7 @@
     const T = PP.TYPES[p.type] || { t: p.type, ic: 'bi-megaphone' };
     // an exam timetable: what the screen shows, chosen by its account
     const sh = p.show || 'exams', exm = p.type === 'exams' && (own || A) && k !== 'ended' ? `<div class="pp-exm"><small class="fw-bold">ماذا تعرض الشاشة؟</small>${[['exams', 'bi-clipboard-check', 'الامتحانات'], ['both', 'bi-arrow-left-right', 'كلاهما بالتناوب (دقيقة لكل منهما)'], ['lectures', 'bi-easel', 'الجدول الدراسي (المحاضرات)']]
-      .map(([v, ic, t]) => `<button class="btn btn-sm ${sh === v ? 'btn-maroon' : 'btn-outline-secondary'}" data-do="exm" data-v="${v}" ${sh === v ? 'disabled' : ''}><i class="bi ${ic}"></i> ${t}</button>`).join('')}</div>` : '';
+      .map(([v, ic, t]) => `<button class="btn btn-sm ${sh === v ? 'on' : ''}" data-do="exm" data-v="${v}" aria-pressed="${sh === v}">${sh === v ? '<i class="bi bi-check-circle-fill"></i>' : `<i class="bi ${ic}"></i>`} ${t}${sh === v ? ' <small>(المعروض الآن)</small>' : ''}</button>`).join('')}</div>` : '';
     return `<div class="pp-item ${k}" data-id="${esc(p.id)}"><div class="pp-ii"><i class="bi ${T.ic}"></i><small>${T.t}</small></div>
       <div class="pp-ib"><b>${p.pin ? '<i class="bi bi-pin-angle-fill text-maroon"></i> ' : ''}${esc(p.title || p.text)}</b>
         ${p.title && p.text ? `<div class="small text-muted pp-clip">${esc(p.text)}</div>` : ''}
@@ -475,6 +475,7 @@
       if (x === 'prev') { const pv = it.querySelector('.pp-iprev'); pv.innerHTML = pv.innerHTML ? '' : PP.mock({ title: label(p.screens.find(k => !k.startsWith('g:') && k !== '*') || BLDS[0]), p: Object.assign({}, p, { status: 'live' }), img: p.image, now: U.amman() }); return; }
       if (x === 'edit') { edit = p.id; draft = JSON.parse(JSON.stringify(Object.assign(blank(p.type), p))); img = null; tab = 'new'; render(); return; }
       if ((x === 'delete' || x === 'withdraw') && !b.dataset.sure) { b.dataset.sure = 1; b.innerHTML = '<i class="bi bi-exclamation-triangle"></i> تأكيد؟'; return; }
+      if (x === 'exm' && b.classList.contains('on')) return;
       if (x === 'exm') { const t = { exams: 'الامتحانات', both: 'الامتحانات والمحاضرات بالتناوب', lectures: 'المحاضرات' }[b.dataset.v]; return act(b, 'exmode', { id: p.id, show: b.dataset.v }, 'عرض ' + t + ' على ' + nm); }
       const map = { ok: ['review', { ids: [p.id], ok: true, note }, 'موافقة على ' + nm], no: ['review', { ids: [p.id], ok: false, note }, 'رفض ' + nm], stop: ['stop', { id: p.id }, 'إيقاف ' + nm],
         resume: ['resume', { id: p.id }, 'استئناف ' + nm], pin: ['pin', { id: p.id, on: !p.pin }, (p.pin ? 'إلغاء تثبيت ' : 'تثبيت ') + nm], withdraw: ['withdraw', { id: p.id }, 'سحب ' + nm], delete: ['delete', { id: p.id }, 'حذف ' + nm] }[x];
@@ -658,7 +659,9 @@
     .pp-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .75rem; flex-wrap: wrap; }
     .pp-tabs { gap: .25rem; flex-wrap: wrap; } .pp-tabs .nav-link { padding: .35rem .7rem; font-size: .92rem; } .pp-tabs .nav-link.active { background: #901d23; }
     .pp-waitbar { background: #fff8e6; border: 1px solid #f5d38a; border-radius: 10px; padding: .45rem .75rem; margin-bottom: .6rem; font-size: .9rem; }
-    .pp-exm { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .4rem 0; padding: .45rem .6rem; background: #fbf0f0; border-radius: 10px; } .pp-exm small { margin-inline-end: .3rem; }
+    .pp-exm { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .4rem 0; padding: .45rem .6rem; background: #fbf0f0; border-radius: 10px; } .pp-exm > small { margin-inline-end: .3rem; }
+    .pp-exm .btn { border: 1.5px solid #c9ced3; background: #fff; color: #1f2a30; } .pp-exm .btn:hover { border-color: #901d23; color: #901d23; }
+    .pp-exm .btn.on { background: #901d23; border-color: #901d23; color: #fff; font-weight: 700; cursor: default; } .pp-exm .btn.on small { opacity: .85; }
     .pp-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; }
     .pp-types label { border: 1.5px solid var(--bs-border-color); border-radius: 12px; padding: .5rem .6rem; cursor: pointer; display: grid; gap: .1rem; }
     .pp-types label.on { border-color: #901d23; background: #fbf0f0; } .pp-types input { display: none; } .pp-types i { font-size: 1.3rem; color: #901d23; }

@@ -286,6 +286,8 @@ def apply(req, posts, accs, log):
             raise Refused("طلب مكرر")
         if action != "init" and not acc.get("active", True):
             raise Refused("الحساب موقوف")
+        if action == "exmode" and isinstance(d, dict):
+            d = dict(d, _ts=ts)   # when it was clicked: requests can run side by side, the last click wins
         msg = do(action, d, user, acc, posts, accs)
         entry.update(ok=True, **msg)
     except Refused as e:
@@ -446,7 +448,10 @@ def do(action, d, user, acc, posts, accs):
             raise Refused("ليس إعلانك")
         if d.get("show") not in ("exams", "both", "lectures"):
             raise Refused("خيار غير معروف")
-        p["show"], p["updated"] = d["show"], iso_now()
+        ts = int(d.get("_ts") or 0)
+        if ts and ts < int(p.get("showTs") or 0):
+            return {"id": p["id"], "note": "طلب أقدم من آخر اختيار؛ بقي الاختيار الأحدث"}
+        p["show"], p["showTs"], p["updated"] = d["show"], ts, iso_now()
         return {"id": p["id"], "note": {"exams": "الشاشة: الامتحانات", "both": "الشاشة: الامتحانات والمحاضرات بالتناوب", "lectures": "الشاشة: المحاضرات"}[d["show"]]}
 
     if action == "settings":

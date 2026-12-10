@@ -29,7 +29,8 @@
    "status": "live",
    "updated": "2026-12-10T05:11:37Z",
    "created": "2026-12-10T04:34:40Z",
-   "show": "both"
+   "show": "lectures",
+   "showTs": 1796879715504
   }
  ],
  "updated": "2026-12-10T05:11:37Z"
