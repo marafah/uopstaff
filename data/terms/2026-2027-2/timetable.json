@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-10T04:19:05Z",
-"checked": "2026-12-10T04:19:05Z",
+"updated": "2026-12-10T07:16:26Z",
+"checked": "2026-12-10T07:16:26Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1531,
@@ -3175,7 +3175,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 15,
+"registered": 13,
 "capacity": 20,
 "meetings": [
 {
@@ -3200,7 +3200,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -4901,7 +4901,7 @@
 "department": "الكيمياء",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -16617,7 +16617,7 @@
 "department": "ذكاء الأعمال وتحليل البيانات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 20,
 "meetings": [
 {
@@ -16796,7 +16796,7 @@
 "department": "ذكاء الأعمال وتحليل البيانات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -16907,7 +16907,7 @@
 "department": "ذكاء الأعمال وتحليل البيانات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -16981,7 +16981,7 @@
 "department": "ذكاء الأعمال وتحليل البيانات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 20,
 "meetings": [
 {
@@ -17055,7 +17055,7 @@
 "department": "ذكاء الأعمال وتحليل البيانات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 20,
 "meetings": [
 {
@@ -31539,7 +31539,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 9,
 "meetings": [
 {
@@ -48620,7 +48620,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 15,
+"registered": 13,
 "capacity": 20,
 "meetings": [
 {
@@ -48645,7 +48645,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -48745,7 +48745,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 15,
+"registered": 13,
 "capacity": 20,
 "meetings": [
 {
@@ -48770,7 +48770,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -48945,7 +48945,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 15,
+"registered": 13,
 "capacity": 20,
 "meetings": [
 {
@@ -48970,7 +48970,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -49070,7 +49070,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 15,
+"registered": 13,
 "capacity": 20,
 "meetings": [
 {
@@ -49095,7 +49095,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -49270,7 +49270,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 15,
+"registered": 13,
 "capacity": 20,
 "meetings": [
 {
@@ -49295,7 +49295,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -49470,7 +49470,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 15,
+"registered": 13,
 "capacity": 20,
 "meetings": [
 {
@@ -49495,7 +49495,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -49670,7 +49670,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 15,
+"registered": 13,
 "capacity": 20,
 "meetings": [
 {
@@ -49695,7 +49695,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
