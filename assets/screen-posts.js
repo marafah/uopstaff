@@ -1,5 +1,5 @@
 /* Announcements on the building and service screens (screen.html?b=...), posted from «إعلانات الشاشات»
-   (screen-posts.html) and approved there. Read from data/screen_posts.json every 3 minutes:
+   (screen-posts.html) and approved there. Read from data/screen_posts.json every minute:
      - ticker  : one-line news in a strip above the footer (one line at a time, every 8 seconds)
      - notice / event / poster : every few minutes (per screen setting, 3 by default) they cover the screen's middle area
                  for 15 seconds, then the normal screen is back; header, clock and footer always stay
@@ -507,5 +507,5 @@
   setInterval(second, 1000);
   setInterval(draw, 60000);
   load();
-  setInterval(load, DEMO ? 10000 : 3 * 60000);
+  setInterval(load, DEMO ? 10000 : 60000);   // a change from «إعلانات الشاشات» reaches the screen within a minute of being published
 })();

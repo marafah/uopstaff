@@ -22,6 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # only what the request needs (the posts, the accounts, the timetable's buildings, the script): seconds, not the whole site
+          sparse-checkout: |
+            data
+            scripts
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

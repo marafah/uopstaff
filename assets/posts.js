@@ -170,7 +170,7 @@
   }
   function bar() {
     const el = $('#pp-wait'); if (!el) return;
-    el.innerHTML = wait.length ? `<div class="pp-waitbar"><span class="spinner-border spinner-border-sm"></span> قيد التنفيذ على GitHub: ${wait.map(w => esc(w.what)).join('، ')} · عادةً أقل من دقيقتين، ثم تتحدّث الشاشات خلال 3 دقائق</div>` : '';
+    el.innerHTML = wait.length ? `<div class="pp-waitbar"><span class="spinner-border spinner-border-sm"></span> قيد التنفيذ على GitHub: ${wait.map(w => esc(w.what)).join('، ')} · عادةً نحو دقيقة، ثم تتحدّث الشاشات خلال دقيقة</div>` : '';
   }
   async function reload() {
     if (DEMO) { render(); return; }
