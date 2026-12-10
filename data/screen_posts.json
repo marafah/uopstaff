@@ -5,6 +5,31 @@
   "screens": {}
  },
  "alert": null,
- "posts": [],
- "updated": "2026-12-02T17:34:07Z"
+ "posts": [
+  {
+   "type": "exams",
+   "title": "جدول امتحانات منتصف الفصل",
+   "text": "331 امتحاناً · 7/12 – 30/12/2026 · الفصل الأول 2026/2027",
+   "icon": "bi-journal-text",
+   "tone": "gold",
+   "link": "",
+   "screens": [
+    "مبنى المكتبة"
+   ],
+   "start": "2026-12-10",
+   "end": "2026-12-30",
+   "days": [],
+   "from": "",
+   "to": "",
+   "pin": false,
+   "file": "data/screens/exams/p26121007404c03.json",
+   "id": "p26121007404c03",
+   "owner": "cce",
+   "ownerName": "مركز التعلم الإلكتروني",
+   "status": "live",
+   "updated": "2026-12-10T04:34:40Z",
+   "created": "2026-12-10T04:34:40Z"
+  }
+ ],
+ "updated": "2026-12-10T04:34:40Z"
 }

@@ -37,6 +37,7 @@ DIR = os.path.join(ROOT, "data", "screens")
 ACCOUNTS = os.path.join(DIR, "accounts.json")
 LOG = os.path.join(DIR, "log.json")
 MEDIA = os.path.join(DIR, "media")
+EXAMS = os.path.join(DIR, "exams")
 TIMETABLE = os.path.join(ROOT, "data", "timetable.json")
 TMP = os.environ.get("RUNNER_TEMP") or "/tmp"
 NOTIFY = os.path.join(TMP, "screen_notify.json")
@@ -421,6 +422,8 @@ def do(action, d, user, acc, posts, accs):
         p = find(posts, d.get("id"))
         if action == "stop" and p.get("owner") == user:
             pass  # the owner may stop their own post at any time
+        elif action == "resume" and p.get("owner") == user and (p.get("review") or {}).get("by") == user:
+            pass  # ... and put it back when they stopped it themselves (not when the admin did)
         else:
             need_admin(acc)
         if action == "stop":
@@ -522,10 +525,20 @@ def drop_media(path):
             pass
 
 
+def drop_exams(path):
+    if re.match(r"^data/screens/exams/[A-Za-z0-9._-]+\.json$", path or ""):
+        try:
+            os.remove(os.path.join(ROOT, path))
+        except FileNotFoundError:
+            pass
+
+
 def remove(posts, p):
     posts["posts"].remove(p)
     if p.get("image"):
         drop_media(p["image"])
+    if p.get("file"):
+        drop_exams(p["file"])
 
 
 def prune(posts):
@@ -539,6 +552,12 @@ def prune(posts):
         for f in os.listdir(MEDIA):
             if f"data/screens/media/{f}" not in used:
                 os.remove(os.path.join(MEDIA, f))
+    # the timetables of «exams» posts (put up by the site admin; a request can never write one)
+    used = {p.get("file") for p in posts["posts"]}
+    if os.path.isdir(EXAMS):
+        for f in os.listdir(EXAMS):
+            if f"data/screens/exams/{f}" not in used:
+                os.remove(os.path.join(EXAMS, f))
     if posts.get("alert") and posts["alert"].get("until", "9") < iso_now():
         posts["alert"] = None
 

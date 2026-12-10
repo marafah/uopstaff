@@ -100,7 +100,7 @@
     }
     if (a === 'withdraw' || a === 'delete') { const p = find(d.id); if (!p) return no('غير موجود'); if (a === 'delete' && !admin) return adminOnly(); P.splice(P.indexOf(p), 1); return { ok: true }; }
     if (a === 'review') { if (!admin) return adminOnly(); d.ids.forEach(id => { const p = find(id); if (p) { p.status = d.ok ? 'live' : 'rejected'; p.review = { by: u, ok: d.ok, note: d.note }; } }); return { ok: true, note: d.ok ? 'موافقة' : 'رفض' }; }
-    if (a === 'stop' || a === 'resume' || a === 'pin') { const p = find(d.id); if (!p) return no('غير موجود'); if (!(a === 'stop' && p.owner === u) && !admin) return adminOnly();
+    if (a === 'stop' || a === 'resume' || a === 'pin') { const p = find(d.id); if (!p) return no('غير موجود'); if (!((a === 'stop' || (a === 'resume' && p.review && p.review.by === u)) && p.owner === u) && !admin) return adminOnly();
       if (a === 'stop') { p.status = 'stopped'; p.review = { by: u, ok: false, note: 'أوقف' }; } else if (a === 'resume') p.status = 'live'; else p.pin = !!d.on; return { ok: true }; }
     if (a === 'settings') { if (!admin) return adminOnly(); DATA.settings = { default: d.default, screens: d.screens }; return { ok: true }; }
     if (a === 'alert') { if (!admin) return adminOnly(); DATA.alert = d.on ? { title: d.title, text: d.text, screens: d.screens, until: new Date(Date.now() + d.hours * 3600e3).toISOString() } : null; return { ok: true }; }
@@ -188,7 +188,7 @@
     if (PP.SERVICES.includes(t)) return h.includes('g:services');
     return !t.startsWith('g:') && t !== '*' && t !== 'exams' && h.includes('g:buildings');
   }
-  const typesOf = a => a.role === 'admin' ? Object.keys(PP.TYPES) : (a.types || []).filter(t => PP.TYPES[t]);
+  const typesOf = a => (a.role === 'admin' ? Object.keys(PP.TYPES) : (a.types || []).filter(t => PP.TYPES[t])).filter(t => t !== 'exams');   // a timetable is put up by the site admin, not composed here
   function state(p) {
     const t = today();
     if (p.status === 'pending') return ['pending', 'بانتظار الموافقة', 'bi-hourglass-split'];
@@ -438,9 +438,9 @@
     const btns = [];
     if (mode === 'queue') btns.push(`<input class="form-control form-control-sm pp-note" placeholder="ملاحظة / سبب الرفض (اختياري)">`, `<button class="btn btn-sm btn-success" data-do="ok"><i class="bi bi-check-lg"></i> موافقة</button>`,
       `<button class="btn btn-sm btn-outline-danger" data-do="no"><i class="bi bi-x-lg"></i> رفض</button>`);
-    if ((own || A) && mode !== 'queue' && k !== 'ended') btns.push(`<button class="btn btn-sm btn-outline-secondary" data-do="edit"><i class="bi bi-pencil"></i> تعديل</button>`);
+    if ((own || A) && mode !== 'queue' && k !== 'ended' && p.type !== 'exams') btns.push(`<button class="btn btn-sm btn-outline-secondary" data-do="edit"><i class="bi bi-pencil"></i> تعديل</button>`);
     if (k === 'live' || k === 'soon') btns.push(`<button class="btn btn-sm btn-outline-warning" data-do="stop"><i class="bi bi-pause-fill"></i> إيقاف فوري</button>`);
-    if (A && k === 'stopped') btns.push(`<button class="btn btn-sm btn-outline-success" data-do="resume"><i class="bi bi-play-fill"></i> استئناف</button>`);
+    if ((A || (own && p.review && p.review.by === S.u)) && k === 'stopped') btns.push(`<button class="btn btn-sm btn-outline-success" data-do="resume"><i class="bi bi-play-fill"></i> استئناف</button>`);
     if (A && mode !== 'queue') btns.push(`<button class="btn btn-sm btn-outline-secondary" data-do="pin">${p.pin ? '<i class="bi bi-pin-angle-fill"></i> إلغاء التثبيت' : '<i class="bi bi-pin-angle"></i> تثبيت'}</button>`);
     if (own && !A) btns.push(`<button class="btn btn-sm btn-outline-danger" data-do="withdraw"><i class="bi bi-trash"></i> سحب</button>`);
     if (A && mode !== 'queue') btns.push(`<button class="btn btn-sm btn-outline-danger" data-do="delete"><i class="bi bi-trash"></i> حذف</button>`);
@@ -467,6 +467,7 @@
     body().querySelectorAll('[data-do]').forEach(b => b.onclick = e => {
       const it = b.closest('.pp-item'), p = P.find(x => x.id === it.dataset.id), x = b.dataset.do, note = (it.querySelector('.pp-note') || {}).value || '';
       const nm = '«' + (p.title || p.text).slice(0, 30) + '»';
+      if (x === 'prev' && p.type === 'exams' && !it.querySelector('.pp-iprev').innerHTML) { PP.exLoad(p).then(() => { it.querySelector('.pp-iprev').innerHTML = PP.mock({ title: label(p.screens.find(k => !k.startsWith('g:') && k !== '*') || BLDS[0]), p: Object.assign({}, p, { status: 'live' }), now: U.amman() }); }); return; }
       if (x === 'prev') { const pv = it.querySelector('.pp-iprev'); pv.innerHTML = pv.innerHTML ? '' : PP.mock({ title: label(p.screens.find(k => !k.startsWith('g:') && k !== '*') || BLDS[0]), p: Object.assign({}, p, { status: 'live' }), img: p.image, now: U.amman() }); return; }
       if (x === 'edit') { edit = p.id; draft = JSON.parse(JSON.stringify(Object.assign(blank(p.type), p))); img = null; tab = 'new'; render(); return; }
       if ((x === 'delete' || x === 'withdraw') && !b.dataset.sure) { b.dataset.sure = 1; b.innerHTML = '<i class="bi bi-exclamation-triangle"></i> تأكيد؟'; return; }

@@ -3,6 +3,9 @@
      - ticker  : one-line news in a strip above the footer (one line at a time, every 8 seconds)
      - notice / event / poster : every few minutes (per screen setting, 3 by default) they cover the screen's middle area
                  for 15 seconds, then the normal screen is back; header, clock and footer always stay
+     - exams   : an exam timetable (data/screens/exams/<id>.json, put there by the site admin from the committee's
+                 file): in the same rotation, the exams still to come today (or the next exam day), page after page;
+                 its account stops or withdraws it like any other post
      - urgent  : a red strip under the header while it is active (admin only)
      - alert   : the site admin's emergency message; covers the middle area until it is cleared
    Nothing is added when no announcement is meant for this screen, when the admin set the screen to «كما هي» (no
@@ -20,6 +23,7 @@
     notice: { t: 'إعلان', ic: 'bi-card-text', d: 'بطاقة بعنوان ونص، تظهر دورياً' },
     poster: { t: 'بوستر', ic: 'bi-image', d: 'صورة أو ملصق يملأ وسط الشاشة دورياً' },
     event: { t: 'فعالية', ic: 'bi-calendar-event', d: 'فعالية بموعد وعدّ تنازلي و QR' },
+    exams: { t: 'جدول امتحانات', ic: 'bi-clipboard-check', d: 'امتحانات اليوم واللاحقة، صفحة بعد صفحة (يرفعه مسؤول الموقع)' },
     urgent: { t: 'تنبيه عاجل', ic: 'bi-exclamation-triangle-fill', d: 'شريط أحمر دائم تحت العنوان (للمسؤول)' } };
   const TONES = { info: ['#0e7490', 'أزرق'], gold: ['#b7791f', 'ذهبي'], maroon: ['#9e1f27', 'عنابي'], green: ['#15803d', 'أخضر'], violet: ['#6d28d9', 'بنفسجي'] };
   const ICONS = ['bi-megaphone', 'bi-info-circle', 'bi-calendar-event', 'bi-mortarboard', 'bi-trophy', 'bi-people', 'bi-briefcase', 'bi-journal-text',
@@ -56,6 +60,28 @@
     if (n === 1) return { big: 'غداً', small: at.slice(11), line: '' };
     if (now.min < m) { const left = m - now.min; return left >= 60 ? { big: String(Math.round(left / 60)), small: Math.round(left / 60) <= 10 ? 'ساعات' : 'ساعة', line: 'اليوم · بعد' } : { big: String(left), small: 'دقيقة', line: 'بعد' }; }
     return { big: 'الآن', small: 'جارية', line: '' };
+  }
+  // ---- the exam timetable of an «exams» post: loaded once per file, then the exams still to come today (or the next day)
+  const EXC = {}, EXPER = 7;
+  const safeEx = u => /^data\/screens\/exams\/[A-Za-z0-9._-]+\.json$/.test(u || '') ? u : '';
+  function exLoad(p) {
+    const f = safeEx(p && p.file); if (!f) return Promise.resolve(null);
+    if (!EXC[f]) EXC[f] = fetch(f, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(x => { EXC[f].data = x && Array.isArray(x.exams) ? x : null; return EXC[f].data; }).catch(() => null);
+    return EXC[f];
+  }
+  const exData = p => { const c = EXC[safeEx(p && p.file)]; return c ? c.data : undefined; };
+  function exView(p, now) {
+    const X = exData(p); if (!X) return null;
+    let L = X.exams.filter(e => e.d === now.iso && toMin(e.t) > now.min), day = now.iso;
+    if (!L.length) { day = (X.days || []).find(d => d > now.iso); L = day ? X.exams.filter(e => e.d === day) : []; }
+    if (!L.length) return null;
+    L = L.slice().sort((a, b) => toMin(a.f) - toMin(b.f) || String(a.c).localeCompare(String(b.c)));
+    // pages of two columns; every room is listed, so an exam in many rooms takes more of its column
+    const w = e => 1 + 0.3 * Math.ceil(Math.max(0, (e.r || []).length - 9) / 14), pages = [];
+    let pg = [[], []], col = 0, used = 0;
+    L.forEach(e => { if (used + w(e) > EXPER && used) { if (col) { pages.push(pg); pg = [[], []]; col = 0; } else col = 1; used = 0; } pg[col].push(e); used += w(e); });
+    pages.push(pg);
+    return { X, day, today: day === now.iso, L, pages };
   }
   const when = at => { const d = at.slice(0, 10); return `${WD[new Date(d + 'T12:00:00Z').getUTCDay()]} ${+d.slice(8)}/${+d.slice(5, 7)} · <bdi dir="ltr">${esc(at.slice(11))}</bdi>`; };
   const from = p => p.ownerName ? `<span class="pp-from"><i class="bi bi-person-badge"></i> ${esc(p.ownerName)}</span>` : '';
@@ -111,6 +137,15 @@
       .pp-poster .pp-cap b { font-size: 1.6em; font-weight: 800; } .pp-poster .pp-cap span { display: block; font-size: 1.1em; color: #e2e8ec; }
       .pp-poster .pp-cap .pp-qr { margin-inline-start: auto; }
       .pp-poster .pp-prog { position: absolute; top: 0; inset-inline: 0; border-radius: 0; }
+      .pp-exams .pp-head .pp-from { color: #e2e8ec; font-weight: 700; }
+      .pp-xpg { display: none; flex: 1; min-height: 0; grid-template-columns: 1fr 1fr; gap: 1em; overflow: hidden; } .pp-xc { display: flex; flex-direction: column; gap: .45em; min-height: 0; }
+      .pp-xpg.on { display: grid; }
+      .pp-xr { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); align-items: center; gap: .7em; background: rgba(255,255,255,.06); border-radius: 12px; padding: .3em .8em; border-inline-start: 4px solid #b7791f; min-height: 0; }
+      .pp-xr.now { border-inline-start-color: #f87171; background: rgba(248,113,113,.14); }
+      .pp-xr .tm { font-weight: 800; color: #fde68a; font-size: 1.15em; font-variant-numeric: tabular-nums; text-align: right; } .pp-xr .tm small { display: block; font-size: .62em; color: #c9d4da; font-weight: 600; }
+      .pp-xr .nm { min-width: 0; } .pp-xr .nm b { display: block; font-size: 1.1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pp-xr .nm small { display: block; color: #c9d4da; font-size: .82em; line-height: 1.45; } .pp-xr .nm .r { color: #fff; font-weight: 800; font-variant-numeric: tabular-nums; } .pp-xr .nm em { color: #fca5a5; font-style: normal; font-weight: 800; }
+      .pp-xft { color: #c9d4da; font-size: .8em; }
       .pp-alert { background: linear-gradient(135deg, #991b1b, #450a0a); justify-content: center; align-items: center; text-align: center; gap: .5em; box-shadow: 0 0 0 4px #fca5a5 inset; }
       .pp-alert i { font-size: 5em; color: #fde68a; animation: ppBlink 1.6s steps(2) infinite; }
       .pp-alert h3 { font-size: 3.4em; font-weight: 800; margin: 0; } .pp-alert p { font-size: 1.8em; margin: 0; color: #fee2e2; white-space: pre-line; max-width: 80%; }
@@ -173,6 +208,15 @@
       return `<div class="pp-slide pp-poster">${src ? `<div class="pp-bg" style="background-image:url('${esc(src)}')"></div><img src="${esc(src)}" alt="">` : '<div class="pp-alert" style="flex:1"><i class="bi bi-image"></i><p>اختر صورة</p></div>'}
         ${prog()}${p.title || p.text || q ? `<div class="pp-cap"><div>${p.title ? `<b>${esc(p.title)}</b>` : ''}${p.text ? `<span>${esc(p.text)}</span>` : ''}</div>${q ? `<div class="pp-qr">${q}<span>امسح الرمز</span></div>` : ''}</div>` : ''}</div>`;
     }
+    if (s.kind === 'exams') {
+      const p = s.p, v = exView(p, now), X = exData(p), dd = d => `${WD[new Date(d + 'T12:00:00Z').getUTCDay()]} ${+d.slice(8)}/${+d.slice(5, 7)}`;
+      const head = `<div class="pp-head"><i class="bi bi-clipboard-check"></i> ${esc(p.title || (X && X.title) || 'جدول الامتحانات')}${v ? ` · ${v.today ? 'اليوم' : 'القادم'} ${dd(v.day)}` : ''}${v ? `<span class="pp-from">${v.L.length} امتحاناً${v.pages.length > 1 ? ` · <span class="pp-xn">1</span>/${v.pages.length}` : ''}</span>` : ''}</div>${prog()}`;
+      if (!v) return `<div class="pp-slide">${head}<div class="pp-alert" style="flex:1"><i class="bi bi-clipboard-check"></i><p>${X === undefined ? 'يُحمَّل الجدول…' : X ? 'لا امتحانات قادمة في هذا الجدول' : 'تعذّر تحميل الجدول'}</p></div></div>`;
+      const row = e => { const run = v.today && toMin(e.f) <= now.min; return `<div class="pp-xr${run ? ' now' : ''}"><span class="tm"><bdi dir="ltr">${esc(e.f)}</bdi><small>حتى <bdi dir="ltr">${esc(e.t)}</bdi></small></span>
+        <span class="nm"><b>${esc(e.n)}${run ? ' <em>· جارٍ الآن</em>' : ''}</b><small><bdi dir="ltr">${esc(e.c)}</bdi>${(e.s || []).length ? ` · شعبة ${esc(e.s.join('، '))}` : ''}${e.k ? ` · ${e.k} طالب` : ''} · ${(e.r || []).length > 1 ? 'القاعات' : 'القاعة'}: ${(e.r || []).map(r => `<bdi class="r" dir="ltr">${esc(r)}</bdi>`).join(' ')}</small></span></div>`; };
+      return `<div class="pp-slide pp-exams">${head}${v.pages.map((pg, i) => `<div class="pp-xpg${i ? '' : ' on'}">${pg.map(c => `<div class="pp-xc">${c.map(row).join('')}</div>`).join('')}</div>`).join('')}
+        <div class="pp-xft"><i class="bi bi-info-circle"></i> احضر قبل الامتحان بـ15 دقيقة ومعك الهوية الجامعية${X && X.from ? ` · الامتحانات ${+X.from.slice(8)}/${+X.from.slice(5, 7)} – ${+X.to.slice(8)}/${+X.to.slice(5, 7)}` : ''}</div></div>`;
+    }
     if (s.kind === 'event') {
       const p = s.p, c = countdown(p.at || now.iso + 'T00:00', now), q = qr(p.link);
       return `<div class="pp-slide" style="--c:${tone(p.tone)}"><div class="pp-head"><i class="bi ${icon(p.icon)}"></i> فعالية${from(p)}</div>${prog()}
@@ -200,7 +244,7 @@
   }
   // the rotation: pinned first, notices two by two (one when long), each event and poster alone
   function slides(posts) {
-    const L = posts.filter(p => ['notice', 'event', 'poster'].includes(p.type)).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || String(a.start).localeCompare(String(b.start)));
+    const L = posts.filter(p => ['notice', 'event', 'poster', 'exams'].includes(p.type)).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || String(a.start).localeCompare(String(b.start)));
     const out = []; let pair = [];
     L.forEach(p => {
       if (p.type !== 'notice') { out.push({ kind: p.type, p }); return; }
@@ -225,7 +269,7 @@
     const rows = ['auto', urg && 'auto', 'minmax(0,1fr)', strip && 'auto', 'auto'].filter(Boolean).join(' ');
     return `<div class="pp-mockw"><div class="scr pp-mock" style="grid-template-rows:${rows}">${top}${urg}${mid}${strip}${foot}</div></div>`;
   }
-  window.UOP_PP = { SERVICES, LABEL, TYPES, TONES, ICONS, DEF, DAYL, matches, settingsFor, inTarget, isBuilding, slides, slideHTML, mock, css, safeLink };
+  window.UOP_PP = { SERVICES, LABEL, TYPES, TONES, ICONS, DEF, DAYL, matches, settingsFor, inTarget, isBuilding, slides, slideHTML, mock, css, safeLink, exLoad };
 
   // ---------------------------------------------------------------- on the screen
   if (!document.getElementById('scr-app')) return;   // not screen.html
@@ -267,6 +311,15 @@
     };
     const tm = setInterval(tick, every); tick();
   }
+  function runPages(el, every) {
+    let i = 0;
+    const tm = setInterval(() => {
+      const pg = el.querySelectorAll('.pp-xpg'); if (!document.body.contains(el) || !pg.length) return clearInterval(tm);
+      pg[i % pg.length].classList.remove('on'); i++; pg[i % pg.length].classList.add('on');
+      const n = el.querySelector('.pp-xn'); if (n) n.textContent = (i % pg.length) + 1;
+      if (i >= pg.length - 1) clearInterval(tm);
+    }, every);
+  }
   // free rooms now in this building and the nearest others (for the map slide): rooms with no in-person lecture at this minute
   function freeNear(b, n) {
     if (!TT || !TT.sections || !CAMPUS) return [];
@@ -295,7 +348,8 @@
     const urg = live.filter(p => p.type === 'urgent');
     const al = D && D.alert && D.alert.title && (D.alert.screens || ['*']).some(t => inTarget(t, KEY)) && (!D.alert.until || D.alert.until > new Date().toISOString()) ? D.alert : null;
     tick = ads.filter(p => p.type === 'ticker');
-    show = slides(ads);
+    show = slides(ads).filter(sl => sl.kind !== 'exams' || exData(sl.p) === undefined || exView(sl.p, n));
+    ads.filter(p => p.type === 'exams' && exData(p) === undefined).forEach(p => { const q = exLoad(p); if (!q.seen) { q.seen = 1; q.then(() => draw()); } });
     // «خريطة الحرم» on this screen (set by the admin per screen): one more slide in the rotation
     const wantMap = set.map && set.mode !== 'off' && !(exams && !set.exams), wantLapse = set.lapse && set.mode !== 'off' && !(exams && !set.exams);
     if ((wantMap || wantLapse || (al && al.evac)) && CAMPUS === undefined) { CAMPUS = null; fetch('data/campus.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(c => { CAMPUS = c || false; draw(); }).catch(() => { CAMPUS = false; }); }
@@ -338,9 +392,13 @@
     if (ov && ov.dataset.k === 'al') return;
     if (!ov && show.length && Date.now() >= nextAt) {
       const set = settingsFor(D, KEY), secs = Math.max(5, Math.min(60, +set.secs || 15));
-      const sl = show[si++ % show.length], dur = sl.kind === 'lapse' ? Math.max(secs, 40) : secs;
+      const sl = show[si++ % show.length], xv = sl.kind === 'exams' ? exView(sl.p, now()) : null;
+      if (sl.kind === 'exams' && !xv) { nextAt = Date.now() + 2000; return; }
+      // a timetable keeps each page 12 seconds (at least the screen's time, at most a minute)
+      const dur = sl.kind === 'lapse' ? Math.max(secs, 40) : xv ? Math.max(secs, Math.min(60, xv.pages.length * 12)) : secs;
       cover(slideHTML(sl, now()), dur, 's' + si);
       if (sl.kind === 'lapse' && ov) runLapse(ov, sl.L, sl.C, dur * 1000);
+      if (xv && xv.pages.length > 1 && ov) runPages(ov, dur * 1000 / xv.pages.length);
       nextAt = Date.now() + dur * 1000 + Math.max(1, Math.min(30, +set.every || 3)) * 60000;
     }
   }
