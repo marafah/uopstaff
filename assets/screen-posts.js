@@ -97,10 +97,10 @@
     let hero;
     if (run.length) {
       hero = `<div class="xb-ht"><i class="xb-dot"></i> جارٍ الآن <span>${run.length}</span></div>
-        ${run.slice(0, 2).map(e => { const a = toMin(e.f), b = toMin(e.t); return `<div class="xb-run"><b>${esc(e.n)}</b><small>${meta(e)}</small>
+        ${run.slice(0, run.length > 2 ? 1 : 2).map(e => { const a = toMin(e.f), b = toMin(e.t); return `<div class="xb-run"><b>${esc(e.n)}</b><small>${meta(e)}</small>
           <div class="xb-chips">${chips(e)}</div><div class="xb-bar"><em style="width:${Math.round(100 * (now.min - a) / Math.max(1, b - a))}%"></em></div>
           <div class="xb-left"><bdi dir="ltr">${esc(e.f)} – ${esc(e.t)}</bdi><span>ينتهي بعد ${mn(b - now.min)}</span></div></div>`; }).join('')}
-        ${run.length > 2 ? `<div class="xb-more">${run.length === 3 ? 'وامتحان آخر جارٍ' : run.length === 4 ? 'وامتحانان آخران جاريان' : `و${run.length - 2} امتحانات أخرى جارية`} — في القائمة</div>` : ''}
+        ${run.length > 2 ? `<div class="xb-more">${run.length === 3 ? 'وامتحانان آخران جاريان' : `و${run.length - 1} امتحانات أخرى جارية`} — في القائمة</div>` : ''}
         ${first && v.today ? `<div class="xb-nx"><i class="bi bi-hourglass-split"></i> التالي <bdi dir="ltr">${esc(first.f)}</bdi> بعد ${mn(toMin(first.f) - now.min)}</div>` : ''}`;
     } else {
       const left = v.today ? toMin(first.f) - now.min : null, slot = up.filter(e => e.f === first.f);
@@ -124,6 +124,7 @@
     return `<div class="pp-slide xb"><div class="xb-top"><span class="xb-badge"><i class="bi bi-clipboard-check"></i> ${esc(p.title || X.title || 'الامتحانات')}</span>
         <b>${v.today ? 'امتحانات اليوم' : 'الامتحانات القادمة'} · ${esc(dd(v.day))}</b><span class="xb-cnt">${v.L.length} امتحاناً${pages.length > 1 ? ` · صفحة <span class="xb-pn">1</span>/${pages.length}` : ''}</span></div>
       <div class="xb-body"><section class="xb-hero${run.length ? ' live' : ''}">${hero}</section><section class="xb-list">${list}</section></div>
+      ${p.help ? `<div class="xb-help"><span class="xb-hic"><i class="bi bi-headset"></i></span><span>${esc(p.help)}</span></div>` : ''}
       <div class="xb-foot"><span class="xb-tip"><i class="bi bi-person-vcard"></i> احضر قبل الامتحان بـ15 دقيقة ومعك الهوية الجامعية</span>${more ? `<span class="xb-next"><i class="bi bi-calendar-week"></i> الأيام القادمة:</span>${more}` : ''}</div></div>`;
   }
   const when = at => { const d = at.slice(0, 10); return `${WD[new Date(d + 'T12:00:00Z').getUTCDay()]} ${+d.slice(8)}/${+d.slice(5, 7)} · <bdi dir="ltr">${esc(at.slice(11))}</bdi>`; };
@@ -214,6 +215,8 @@
       .xb-e > div:first-child { min-width: 0; } .xb-e b { display: block; font-size: 1.08em; line-height: 1.3; }
       .xb-e b em { font-style: normal; background: #dc2626; color: #fff; border-radius: 999px; padding: 0 .5em; font-size: .7em; vertical-align: middle; }
       .xb-e small { color: #c9d4da; font-size: .78em; } .xb-e .xb-chips { justify-content: flex-end; max-width: 26em; } .xb-e.run { background: rgba(220,38,38,.2); }
+      .xb-help { display: flex; align-items: center; gap: .7em; margin: 0 1em .5em; padding: .4em .9em; border-radius: 14px; background: linear-gradient(90deg, rgba(14,116,144,.55), rgba(14,116,144,.2)); border: 1.5px solid rgba(103,232,249,.45); font-size: 1.05em; font-weight: 700; color: #ecfeff; }
+      .xb-hic { flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; background: #0e7490; display: grid; place-items: center; color: #fff; }
       .xb-foot { display: flex; align-items: center; gap: .6em; padding: .45em 1em; background: rgba(0,0,0,.3); font-size: .85em; flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
       .xb-tip { color: #fde68a; font-weight: 700; margin-inline-end: auto; } .xb-next { color: #c9d4da; }
       .xb-foot > span:not(.xb-tip):not(.xb-next) { background: rgba(255,255,255,.08); border-radius: 999px; padding: .1em .7em; color: #c9d4da; } .xb-foot > span b { color: #fff; margin-inline-end: .35em; }

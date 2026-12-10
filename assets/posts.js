@@ -102,6 +102,7 @@
     if (a === 'review') { if (!admin) return adminOnly(); d.ids.forEach(id => { const p = find(id); if (p) { p.status = d.ok ? 'live' : 'rejected'; p.review = { by: u, ok: d.ok, note: d.note }; } }); return { ok: true, note: d.ok ? 'موافقة' : 'رفض' }; }
     if (a === 'stop' || a === 'resume' || a === 'pin') { const p = find(d.id); if (!p) return no('غير موجود'); if (!((a === 'stop' || (a === 'resume' && p.review && p.review.by === u)) && p.owner === u) && !admin) return adminOnly();
       if (a === 'stop') { p.status = 'stopped'; p.review = { by: u, ok: false, note: 'أوقف' }; } else if (a === 'resume') p.status = 'live'; else p.pin = !!d.on; return { ok: true }; }
+    if (a === 'exhelp') { const p = find(d.id); if (!p || p.type !== 'exams') return no('غير موجود'); if (p.owner !== u && !admin) return no('ليس إعلانك'); p.help = d.help; return { ok: true }; }
     if (a === 'exmode') { const p = find(d.id); if (!p || p.type !== 'exams') return no('غير موجود'); if (p.owner !== u && !admin) return no('ليس إعلانك'); p.show = d.show; return { ok: true }; }
     if (a === 'settings') { if (!admin) return adminOnly(); DATA.settings = { default: d.default, screens: d.screens }; return { ok: true }; }
     if (a === 'alert') { if (!admin) return adminOnly(); DATA.alert = d.on ? { title: d.title, text: d.text, screens: d.screens, until: new Date(Date.now() + d.hours * 3600e3).toISOString() } : null; return { ok: true }; }
@@ -448,7 +449,10 @@
     const T = PP.TYPES[p.type] || { t: p.type, ic: 'bi-megaphone' };
     // an exam timetable: what the screen shows, chosen by its account
     const sh = p.show || 'exams', exm = p.type === 'exams' && (own || A) && k !== 'ended' ? `<div class="pp-exm"><small class="fw-bold">ماذا تعرض الشاشة؟</small>${[['exams', 'bi-clipboard-check', 'الامتحانات'], ['both', 'bi-arrow-left-right', 'كلاهما بالتناوب (دقيقة لكل منهما)'], ['lectures', 'bi-easel', 'الجدول الدراسي (المحاضرات)']]
-      .map(([v, ic, t]) => `<button class="btn btn-sm ${sh === v ? 'on' : ''}" data-do="exm" data-v="${v}" aria-pressed="${sh === v}">${sh === v ? '<i class="bi bi-check-circle-fill"></i>' : `<i class="bi ${ic}"></i>`} ${t}${sh === v ? ' <small>(المعروض الآن)</small>' : ''}</button>`).join('')}</div>` : '';
+      .map(([v, ic, t]) => `<button class="btn btn-sm ${sh === v ? 'on' : ''}" data-do="exm" data-v="${v}" aria-pressed="${sh === v}">${sh === v ? '<i class="bi bi-check-circle-fill"></i>' : `<i class="bi ${ic}"></i>`} ${t}${sh === v ? ' <small>(المعروض الآن)</small>' : ''}</button>`).join('')}
+      <div class="pp-exh"><label class="small fw-bold" for="exh-${esc(p.id)}"><i class="bi bi-headset"></i> سطر المساعدة أسفل اللوحة</label>
+        <input id="exh-${esc(p.id)}" class="form-control form-control-sm pp-exhv" maxlength="140" value="${esc(p.help || '')}" placeholder="مثال: مركز التعلم الإلكتروني – مبنى المكتبة · هاتف داخلي 1234">
+        <button class="btn btn-sm btn-outline-dark" data-do="exhelp"><i class="bi bi-check2"></i> حفظ</button><small class="text-muted">اتركه فارغاً ليختفي</small></div></div>` : '';
     return `<div class="pp-item ${k}" data-id="${esc(p.id)}"><div class="pp-ii"><i class="bi ${T.ic}"></i><small>${T.t}</small></div>
       <div class="pp-ib"><b>${p.pin ? '<i class="bi bi-pin-angle-fill text-maroon"></i> ' : ''}${esc(p.title || p.text)}</b>
         ${p.title && p.text ? `<div class="small text-muted pp-clip">${esc(p.text)}</div>` : ''}
@@ -476,6 +480,7 @@
       if (x === 'edit') { edit = p.id; draft = JSON.parse(JSON.stringify(Object.assign(blank(p.type), p))); img = null; tab = 'new'; render(); return; }
       if ((x === 'delete' || x === 'withdraw') && !b.dataset.sure) { b.dataset.sure = 1; b.innerHTML = '<i class="bi bi-exclamation-triangle"></i> تأكيد؟'; return; }
       if (x === 'exm' && b.classList.contains('on')) return;
+      if (x === 'exhelp') { const v = it.querySelector('.pp-exhv').value.trim(); return act(b, 'exhelp', { id: p.id, help: v }, 'سطر المساعدة على ' + nm); }
       if (x === 'exm') { const t = { exams: 'الامتحانات', both: 'الامتحانات والمحاضرات بالتناوب', lectures: 'المحاضرات' }[b.dataset.v]; return act(b, 'exmode', { id: p.id, show: b.dataset.v }, 'عرض ' + t + ' على ' + nm); }
       const map = { ok: ['review', { ids: [p.id], ok: true, note }, 'موافقة على ' + nm], no: ['review', { ids: [p.id], ok: false, note }, 'رفض ' + nm], stop: ['stop', { id: p.id }, 'إيقاف ' + nm],
         resume: ['resume', { id: p.id }, 'استئناف ' + nm], pin: ['pin', { id: p.id, on: !p.pin }, (p.pin ? 'إلغاء تثبيت ' : 'تثبيت ') + nm], withdraw: ['withdraw', { id: p.id }, 'سحب ' + nm], delete: ['delete', { id: p.id }, 'حذف ' + nm] }[x];
@@ -660,6 +665,7 @@
     .pp-tabs { gap: .25rem; flex-wrap: wrap; } .pp-tabs .nav-link { padding: .35rem .7rem; font-size: .92rem; } .pp-tabs .nav-link.active { background: #901d23; }
     .pp-waitbar { background: #fff8e6; border: 1px solid #f5d38a; border-radius: 10px; padding: .45rem .75rem; margin-bottom: .6rem; font-size: .9rem; }
     .pp-exm { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .4rem 0; padding: .45rem .6rem; background: #fbf0f0; border-radius: 10px; } .pp-exm > small { margin-inline-end: .3rem; }
+    .pp-exh { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; flex-basis: 100%; margin-top: .3rem; } .pp-exh input { flex: 1 1 18rem; max-width: 34rem; }
     .pp-exm .btn { border: 1.5px solid #c9ced3; background: #fff; color: #1f2a30; } .pp-exm .btn:hover { border-color: #901d23; color: #901d23; }
     .pp-exm .btn.on { background: #901d23; border-color: #901d23; color: #fff; font-weight: 700; cursor: default; } .pp-exm .btn.on small { opacity: .85; }
     .pp-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; }

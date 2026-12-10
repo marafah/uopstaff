@@ -454,6 +454,15 @@ def do(action, d, user, acc, posts, accs):
         p["show"], p["showTs"], p["updated"] = d["show"], ts, iso_now()
         return {"id": p["id"], "note": {"exams": "الشاشة: الامتحانات", "both": "الشاشة: الامتحانات والمحاضرات بالتناوب", "lectures": "الشاشة: المحاضرات"}[d["show"]]}
 
+    if action == "exhelp":   # the help line at the bottom of the exams board (who to ask, where, the phone)
+        p = find(posts, d.get("id"))
+        if p.get("type") != "exams":
+            raise Refused("ليس جدول امتحانات")
+        if p.get("owner") != user and not admin:
+            raise Refused("ليس إعلانك")
+        p["help"], p["updated"] = text(d.get("help"), 140, what="سطر المساعدة"), iso_now()
+        return {"id": p["id"], "note": "سطر المساعدة: " + (p["help"] or "حُذف")}
+
     if action == "settings":
         need_admin(acc)
         known = buildings()
