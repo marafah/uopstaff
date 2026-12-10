@@ -131,14 +131,16 @@
   function fitBoard(el) {
     const hero = el && el.querySelector('.xb-hero'); if (!hero) return;
     hero.classList.remove('tight');
-    const over = x => x.scrollHeight > x.clientHeight + 1, cards = [...hero.querySelectorAll('.xb-run')];
-    while (over(hero) && cards.length > 1) cards.pop().remove();
-    if (over(hero)) hero.classList.add('tight');
-    const more = hero.querySelector('.xb-more');
-    if (more) { const n = +more.dataset.total - hero.querySelectorAll('.xb-run').length, run = more.dataset.kind === 'run';
+    const over = x => x.scrollHeight > x.clientHeight + 1, cards = [...hero.querySelectorAll('.xb-run')], more = hero.querySelector('.xb-more');
+    const say = () => { if (!more) return; const n = +more.dataset.total - hero.querySelectorAll('.xb-run').length, run = more.dataset.kind === 'run';
       more.textContent = n <= 0 ? '' : (n === 1 ? (run ? 'وامتحان آخر جارٍ' : 'وامتحان آخر في الموعد نفسه') : n === 2 ? (run ? 'وامتحانان آخران جاريان' : 'وامتحانان آخران في الموعد نفسه')
         : `و${n} ${n <= 10 ? 'امتحانات' : 'امتحاناً'} ${run ? 'أخرى جارية' : 'أخرى في الموعد نفسه'}`) + (n > 0 ? ' — في القائمة' : '');
-      more.hidden = n <= 0; }
+      more.hidden = n <= 0; };
+    // the line «و… أخرى» is written before measuring (it takes room too), and again after each card taken away
+    say();
+    while (over(hero) && cards.length > 1) { cards.pop().remove(); say(); }
+    if (over(hero)) hero.classList.add('tight');
+    if (over(hero) && more) more.hidden = true;
     const list = el.querySelector('.xb-list'); if (!list) return;
     const pages = () => [...list.querySelectorAll('.xb-pg')], was = Math.max(0, pages().findIndex(x => x.classList.contains('on')));
     for (let i = 0; i < pages().length; i++) {
@@ -576,6 +578,9 @@
       nextAt = Date.now() + dur * 1000 + Math.max(1, Math.min(30, +set.every || 3)) * 60000;
     }
   }
+  // the site's font arrives after the first drawing and makes the text a little larger: measure the board again then
+  const refit = () => { if (ov && ov.dataset.k === 'ex') { const pn = [...ov.querySelectorAll('.xb-pg')].findIndex(x => x.classList.contains('on')); draw(); if (pn > 0) setPage(pn); } };
+  if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', refit); }
   window.addEventListener('resize', () => { if (ov && ov.dataset.k === 'ex' && SCR) { const r = SCR.querySelector('.scr-main').getBoundingClientRect(); Object.assign(ov.style, { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' }); draw(); } });
   setInterval(second, 1000);
   setInterval(draw, 60000);
