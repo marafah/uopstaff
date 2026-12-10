@@ -297,6 +297,14 @@ def apply(req, posts, accs, log):
     return entry
 
 
+def ex_may(p, acc, user):
+    """an exam timetable is run by its owner, the admins, and any account allowed to post on all of its screens"""
+    if p.get("type") != "exams":
+        raise Refused("ليس جدول امتحانات")
+    if not (p.get("owner") == user or acc.get("role") == "admin" or all(allowed(acc, s) for s in p.get("screens") or ["*"])):
+        raise Refused("لا صلاحية لحسابك على هذه الشاشة")
+
+
 def need_admin(acc):
     if acc.get("role") != "admin":
         raise Refused("هذا الإجراء للمسؤول فقط")
@@ -440,12 +448,9 @@ def do(action, d, user, acc, posts, accs):
             notify({"op": "close", "id": p["id"], "note": "حُذف"})
         return {"id": p["id"]}
 
-    if action == "exmode":   # what the screen shows while an exam timetable post is live: its owner or an admin decides
+    if action == "exmode":   # what the screen shows while an exam timetable post is live
         p = find(posts, d.get("id"))
-        if p.get("type") != "exams":
-            raise Refused("ليس جدول امتحانات")
-        if p.get("owner") != user and not admin:
-            raise Refused("ليس إعلانك")
+        ex_may(p, acc, user)
         if d.get("show") not in ("exams", "both", "lectures"):
             raise Refused("خيار غير معروف")
         ts = int(d.get("_ts") or 0)
@@ -454,14 +459,21 @@ def do(action, d, user, acc, posts, accs):
         p["show"], p["showTs"], p["updated"] = d["show"], ts, iso_now()
         return {"id": p["id"], "note": {"exams": "الشاشة: الامتحانات", "both": "الشاشة: الامتحانات والمحاضرات بالتناوب", "lectures": "الشاشة: المحاضرات"}[d["show"]]}
 
-    if action == "exhelp":   # the help line at the bottom of the exams board (who to ask, where, the phone)
+    if action in ("exhelp", "extexts"):   # the board's texts: help line, the alert before an exam and when it starts, the tip line
         p = find(posts, d.get("id"))
-        if p.get("type") != "exams":
-            raise Refused("ليس جدول امتحانات")
-        if p.get("owner") != user and not admin:
-            raise Refused("ليس إعلانك")
-        p["help"], p["updated"] = text(d.get("help"), 140, what="سطر المساعدة"), iso_now()
-        return {"id": p["id"], "note": "سطر المساعدة: " + (p["help"] or "حُذف")}
+        ex_may(p, acc, user)
+        p["help"] = text(d.get("help"), 140, what="سطر المساعدة")
+        if action == "extexts":
+            p["go"] = text(d.get("go"), 40, what="نص التنبيه")
+            tips = d.get("tips") if isinstance(d.get("tips"), list) else str(d.get("tip") or "").split("\n")
+            p["tips"] = [t for t in (text(x, 90, what="التعليمة") for x in tips[:8]) if t]
+            p.pop("tip", None)
+            try:
+                p["soon"] = max(0, min(60, int(d.get("soon") if d.get("soon") not in (None, "") else 15)))
+            except (TypeError, ValueError):
+                raise Refused("دقائق التنبيه: رقم من 0 إلى 60")
+        p["updated"] = iso_now()
+        return {"id": p["id"], "note": "نصوص لوحة الامتحانات"}
 
     if action == "settings":
         need_admin(acc)

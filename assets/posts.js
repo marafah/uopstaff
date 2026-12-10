@@ -102,7 +102,7 @@
     if (a === 'review') { if (!admin) return adminOnly(); d.ids.forEach(id => { const p = find(id); if (p) { p.status = d.ok ? 'live' : 'rejected'; p.review = { by: u, ok: d.ok, note: d.note }; } }); return { ok: true, note: d.ok ? 'موافقة' : 'رفض' }; }
     if (a === 'stop' || a === 'resume' || a === 'pin') { const p = find(d.id); if (!p) return no('غير موجود'); if (!((a === 'stop' || (a === 'resume' && p.review && p.review.by === u)) && p.owner === u) && !admin) return adminOnly();
       if (a === 'stop') { p.status = 'stopped'; p.review = { by: u, ok: false, note: 'أوقف' }; } else if (a === 'resume') p.status = 'live'; else p.pin = !!d.on; return { ok: true }; }
-    if (a === 'exhelp') { const p = find(d.id); if (!p || p.type !== 'exams') return no('غير موجود'); if (p.owner !== u && !admin) return no('ليس إعلانك'); p.help = d.help; return { ok: true }; }
+    if (a === 'extexts') { const p = find(d.id); if (!p || p.type !== 'exams') return no('غير موجود'); Object.assign(p, { help: d.help, go: d.go, tips: d.tips, soon: Math.max(0, Math.min(60, +d.soon || 0)) }); return { ok: true }; }
     if (a === 'exmode') { const p = find(d.id); if (!p || p.type !== 'exams') return no('غير موجود'); if (p.owner !== u && !admin) return no('ليس إعلانك'); p.show = d.show; return { ok: true }; }
     if (a === 'settings') { if (!admin) return adminOnly(); DATA.settings = { default: d.default, screens: d.screens }; return { ok: true }; }
     if (a === 'alert') { if (!admin) return adminOnly(); DATA.alert = d.on ? { title: d.title, text: d.text, screens: d.screens, until: new Date(Date.now() + d.hours * 3600e3).toISOString() } : null; return { ok: true }; }
@@ -184,6 +184,8 @@
   const ALL = () => ['*', 'g:buildings', 'g:services', ...BLDS, 'others', ...PP.SERVICES, 'exams'];
   const CONCRETE = () => [...BLDS, 'others', ...PP.SERVICES, 'exams'];
   const isAdmin = () => S && S.a.role === 'admin';
+  // an exam timetable: its owner, the admins, and any account allowed to post on all its screens choose what it shows and its texts
+  const exMay = p => p.owner === S.u || isAdmin() || (p.screens || []).every(k => may(S.a, k));
   function may(a, t) {
     const h = a.screens || [];
     if (a.role === 'admin' || h.includes('*') || h.includes(t)) return true;
@@ -448,11 +450,14 @@
     if (A && mode !== 'queue') btns.push(`<button class="btn btn-sm btn-outline-danger" data-do="delete"><i class="bi bi-trash"></i> حذف</button>`);
     const T = PP.TYPES[p.type] || { t: p.type, ic: 'bi-megaphone' };
     // an exam timetable: what the screen shows, chosen by its account
-    const sh = p.show || 'exams', exm = p.type === 'exams' && (own || A) && k !== 'ended' ? `<div class="pp-exm"><small class="fw-bold">ماذا تعرض الشاشة؟</small>${[['exams', 'bi-clipboard-check', 'الامتحانات'], ['both', 'bi-arrow-left-right', 'كلاهما بالتناوب (دقيقة لكل منهما)'], ['lectures', 'bi-easel', 'الجدول الدراسي (المحاضرات)']]
+    const sh = p.show || 'exams', exm = p.type === 'exams' && exMay(p) && k !== 'ended' ? `<div class="pp-exm"><small class="fw-bold">ماذا تعرض الشاشة؟</small>${[['exams', 'bi-clipboard-check', 'الامتحانات'], ['both', 'bi-arrow-left-right', 'كلاهما بالتناوب (دقيقة لكل منهما)'], ['lectures', 'bi-easel', 'الجدول الدراسي (المحاضرات)']]
       .map(([v, ic, t]) => `<button class="btn btn-sm ${sh === v ? 'on' : ''}" data-do="exm" data-v="${v}" aria-pressed="${sh === v}">${sh === v ? '<i class="bi bi-check-circle-fill"></i>' : `<i class="bi ${ic}"></i>`} ${t}${sh === v ? ' <small>(المعروض الآن)</small>' : ''}</button>`).join('')}
-      <div class="pp-exh"><label class="small fw-bold" for="exh-${esc(p.id)}"><i class="bi bi-headset"></i> سطر المساعدة أسفل اللوحة</label>
-        <input id="exh-${esc(p.id)}" class="form-control form-control-sm pp-exhv" maxlength="140" value="${esc(p.help || '')}" placeholder="مثال: مركز التعلم الإلكتروني – مبنى المكتبة · هاتف داخلي 1234">
-        <button class="btn btn-sm btn-outline-dark" data-do="exhelp"><i class="bi bi-check2"></i> حفظ</button><small class="text-muted">اتركه فارغاً ليختفي</small></div></div>` : '';
+      <div class="pp-exh"><b class="small"><i class="bi bi-pencil-square"></i> نصوص اللوحة</b>
+        <label class="small">سطر المساعدة (أسفل اللوحة)<input class="form-control form-control-sm" data-x="help" maxlength="140" value="${esc(p.help || '')}" placeholder="مثال: مركز التعلم الإلكتروني – مبنى المكتبة · هاتف داخلي 1234"></label>
+        <label class="small">نص التنبيه قبل الامتحان (أحمر نابض)<input class="form-control form-control-sm" data-x="go" maxlength="40" value="${esc(PP.exGo(p))}"></label>
+        <label class="small pp-exs">يبدأ التنبيه قبل الامتحان بـ <input class="form-control form-control-sm" data-x="soon" type="number" min="0" max="60" value="${PP.exSoon(p)}"> دقيقة <small class="text-muted">(0 = بلا تنبيه)</small></label>
+        <label class="small">تعليمات للطلبة (سطر لكل تعليمة؛ تظهر واحدة بعد الأخرى أسفل اللوحة، حتى 8)<textarea class="form-control form-control-sm" data-x="tip" rows="4">${esc(PP.exTip(p))}</textarea></label>
+        <div><button class="btn btn-sm btn-maroon" data-do="extexts"><i class="bi bi-check2"></i> حفظ النصوص</button> <small class="text-muted">النص الفارغ لا يظهر على الشاشة</small></div></div></div></div>` : '';
     return `<div class="pp-item ${k}" data-id="${esc(p.id)}"><div class="pp-ii"><i class="bi ${T.ic}"></i><small>${T.t}</small></div>
       <div class="pp-ib"><b>${p.pin ? '<i class="bi bi-pin-angle-fill text-maroon"></i> ' : ''}${esc(p.title || p.text)}</b>
         ${p.title && p.text ? `<div class="small text-muted pp-clip">${esc(p.text)}</div>` : ''}
@@ -463,7 +468,7 @@
   }
   function list(mode) {
     const P = DATA.posts || [], f = list.f || 'active';
-    let L = mode === 'mine' ? P.filter(p => p.owner === S.u || (p.type === 'exams' && isAdmin())) : mode === 'queue' ? P.filter(p => p.status === 'pending') : P;
+    let L = mode === 'mine' ? P.filter(p => p.owner === S.u || (p.type === 'exams' && exMay(p))) : mode === 'queue' ? P.filter(p => p.status === 'pending') : P;
     if (mode === 'all' && f !== 'every') L = L.filter(p => f === 'active' ? ['live', 'soon', 'pending'].includes(state(p)[0]) : state(p)[0] === f);
     body().innerHTML = `${mode === 'all' ? `<div class="d-flex gap-2 mb-2 align-items-center"><small>عرض:</small><select class="form-select form-select-sm w-auto" id="pp-f">${[['active', 'الحالية والمجدولة'], ['live', 'معروض الآن'], ['pending', 'بانتظار الموافقة'],
       ['stopped', 'موقوف'], ['rejected', 'مرفوض'], ['ended', 'منتهي'], ['every', 'الكل']].map(([k, t]) => `<option value="${k}" ${f === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>` : ''}
@@ -481,7 +486,7 @@
       if (x === 'edit') { edit = p.id; draft = JSON.parse(JSON.stringify(Object.assign(blank(p.type), p))); img = null; tab = 'new'; render(); return; }
       if ((x === 'delete' || x === 'withdraw') && !b.dataset.sure) { b.dataset.sure = 1; b.innerHTML = '<i class="bi bi-exclamation-triangle"></i> تأكيد؟'; return; }
       if (x === 'exm' && b.classList.contains('on')) return;
-      if (x === 'exhelp') { const v = it.querySelector('.pp-exhv').value.trim(); return act(b, 'exhelp', { id: p.id, help: v }, 'سطر المساعدة على ' + nm); }
+      if (x === 'extexts') { const v = k => it.querySelector(`[data-x="${k}"]`).value.trim(); return act(b, 'extexts', { id: p.id, help: v('help'), go: v('go'), tips: v('tip').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 8), soon: v('soon') }, 'نصوص لوحة ' + nm); }
       if (x === 'exm') { const t = { exams: 'الامتحانات', both: 'الامتحانات والمحاضرات بالتناوب', lectures: 'المحاضرات' }[b.dataset.v]; return act(b, 'exmode', { id: p.id, show: b.dataset.v }, 'عرض ' + t + ' على ' + nm); }
       const map = { ok: ['review', { ids: [p.id], ok: true, note }, 'موافقة على ' + nm], no: ['review', { ids: [p.id], ok: false, note }, 'رفض ' + nm], stop: ['stop', { id: p.id }, 'إيقاف ' + nm],
         resume: ['resume', { id: p.id }, 'استئناف ' + nm], pin: ['pin', { id: p.id, on: !p.pin }, (p.pin ? 'إلغاء تثبيت ' : 'تثبيت ') + nm], withdraw: ['withdraw', { id: p.id }, 'سحب ' + nm], delete: ['delete', { id: p.id }, 'حذف ' + nm] }[x];
@@ -666,7 +671,8 @@
     .pp-tabs { gap: .25rem; flex-wrap: wrap; } .pp-tabs .nav-link { padding: .35rem .7rem; font-size: .92rem; } .pp-tabs .nav-link.active { background: #901d23; }
     .pp-waitbar { background: #fff8e6; border: 1px solid #f5d38a; border-radius: 10px; padding: .45rem .75rem; margin-bottom: .6rem; font-size: .9rem; }
     .pp-exm { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .4rem 0; padding: .45rem .6rem; background: #fbf0f0; border-radius: 10px; } .pp-exm > small { margin-inline-end: .3rem; }
-    .pp-exh { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; flex-basis: 100%; margin-top: .3rem; } .pp-exh input { flex: 1 1 18rem; max-width: 34rem; }
+    .pp-exh { display: grid; gap: .35rem; flex-basis: 100%; margin-top: .5rem; padding-top: .5rem; border-top: 1px solid #ecd5d6; max-width: 40rem; } .pp-exh label { display: grid; gap: .15rem; }
+    .pp-exh label.pp-exs { display: flex; align-items: center; gap: .4rem; } .pp-exs input { width: 5rem; }
     .pp-exm .btn { border: 1.5px solid #c9ced3; background: #fff; color: #1f2a30; } .pp-exm .btn:hover { border-color: #901d23; color: #901d23; }
     .pp-exm .btn.on { background: #901d23; border-color: #901d23; color: #fff; font-weight: 700; cursor: default; } .pp-exm .btn.on small { opacity: .85; }
     .pp-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; }

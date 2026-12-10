@@ -86,9 +86,14 @@
   // the exams board: while an «exams» post is live on this screen it holds the middle area (not in the rotation):
   // on the right what is running now (or the countdown to the next exam), on the left every exam still to come today
   // grouped by time, page after page, and the next exam days along the bottom
+  // the texts its account sets from «إعلانات الشاشات» (empty alert / tip = not shown; soon = 0: no red alert)
+  const exGo = p => p.go == null ? 'ادخل قاعتك الآن' : p.go;
+  const exTips = p => Array.isArray(p.tips) ? p.tips.filter(Boolean) : p.tip != null ? [p.tip].filter(Boolean) : ['احضر قبل الامتحان بـ15 دقيقة', 'أحضر هويتك الجامعية معك'];
+  const exTip = p => exTips(p).join('\n');
+  const exSoon = p => p.soon == null ? 15 : +p.soon;
   const mn = m => (window.UOP && window.UOP.mins) ? window.UOP.mins(m) : m + ' دقيقة';
   const dd = d => `${WD[new Date(d + 'T12:00:00Z').getUTCDay()]} ${+d.slice(8)}/${+d.slice(5, 7)}`;
-  const chips = e => (e.r || []).map(r => `<bdi dir="ltr">${esc(r)}</bdi>`).join('');
+  const chips = e => (e.r || []).map((r, i) => `<bdi dir="ltr" style="--i:${i}">${esc(r)}</bdi>`).join('');
   function boardHTML(p, now) {
     const v = exView(p, now), X = exData(p);
     if (!v) return '';
@@ -103,8 +108,8 @@
         <div class="xb-more" data-kind="run" data-total="${run.length}"></div>
         ${first && v.today ? `<div class="xb-nx"><i class="bi bi-hourglass-split"></i> التالي <bdi dir="ltr">${esc(first.f)}</bdi> بعد ${mn(toMin(first.f) - now.min)}</div>` : ''}`;
     } else {
-      const left = v.today ? toMin(first.f) - now.min : null, slot = up.filter(e => e.f === first.f), soon = left != null && left <= 15;
-      hero = `${soon ? '<div class="xb-go"><i class="bi bi-door-open-fill"></i> ادخل قاعتك الآن</div>' : ''}<div class="xb-ht gold"><i class="bi bi-alarm"></i> ${v.today ? 'الامتحان القادم' : 'أقرب يوم امتحانات'}</div>
+      const left = v.today ? toMin(first.f) - now.min : null, slot = up.filter(e => e.f === first.f), soon = left != null && left <= exSoon(p);
+      hero = `${soon && exGo(p) ? `<div class="xb-go"><i class="bi bi-door-open-fill"></i> ${esc(exGo(p))}</div>` : ''}<div class="xb-ht gold"><i class="bi bi-alarm"></i> ${v.today ? 'الامتحان القادم' : 'أقرب يوم امتحانات'}</div>
         <div class="xb-cd">${v.today ? `<small>يبدأ بعد</small><b>${left >= 60 ? Math.floor(left / 60) + '<em>س</em> ' + (left % 60) + '<em>د</em>' : left + '<em>دقيقة</em>'}</b>`
           : `<b class="day">${esc(dd(v.day))}</b>`}<span>الساعة <bdi dir="ltr">${esc(first.f)}</bdi> · ${slot.length} ${slot.length > 2 && slot.length < 11 ? 'امتحانات' : 'امتحان'}</span></div>
         ${slot.slice(0, 3).map(e => `<div class="xb-run soon"><b>${esc(e.n)}</b><small>${meta(e)}</small><div class="xb-chips">${chips(e)}</div></div>`).join('')}
@@ -115,12 +120,11 @@
     const pages = [groups];   // one page here; fitBoard() splits it into pages by what really fits on this screen
     const row = e => { const r = v.today && toMin(e.f) <= now.min; return `<div class="xb-e${r ? ' run' : ''}"><div><b>${esc(e.n)}${r ? ' <em>جارٍ</em>' : ''}</b><small>${meta(e)} · حتى <bdi dir="ltr">${esc(e.t)}</bdi></small></div><div class="xb-chips sm">${chips(e)}</div></div>`; };
     const list = pages.map((pg, i) => `<div class="xb-pg${i ? '' : ' on'}">${pg.map(g => `<div class="xb-g" data-f="${esc(g.f)}"><div class="xb-gt"><bdi dir="ltr">${esc(g.f)}</bdi></div><div class="xb-gl">${g.L.map(row).join('')}</div></div>`).join('')}</div>`).join('');
-    const more = (X.days || []).filter(d => d > v.day).slice(0, 4).map(d => `<span><b>${esc(dd(d))}</b> · ${X.exams.filter(e => e.d === d).length} امتحاناً</span>`).join('');
     return `<div class="pp-slide xb"><div class="xb-top"><span class="xb-badge"><i class="bi bi-clipboard-check"></i> ${esc(p.title || X.title || 'الامتحانات')}</span>
         <b>${v.today ? 'امتحانات اليوم' : 'الامتحانات القادمة'} · ${esc(dd(v.day))}</b><span class="xb-cnt">${v.L.length} امتحاناً<span class="xb-pages" hidden> · صفحة <span class="xb-pn">1</span>/<span class="xb-pt">1</span></span></span></div>
-      <div class="xb-body"><section class="xb-hero${run.length ? ' live' : ''}${!run.length && v.today && up.length && toMin(up[0].f) - now.min <= 15 ? ' soon' : ''}">${hero}</section><section class="xb-list">${list}</section></div>
+      <div class="xb-body"><section class="xb-hero${run.length ? ' live' : ''}${!run.length && v.today && up.length && toMin(up[0].f) - now.min <= exSoon(p) ? ' soon' : ''}">${hero}</section><section class="xb-list">${list}</section></div>
       ${p.help ? `<div class="xb-help"><span class="xb-hic"><i class="bi bi-headset"></i></span><span>${esc(p.help)}</span></div>` : ''}
-      <div class="xb-foot"><span class="xb-tip"><i class="bi bi-person-vcard"></i> احضر قبل الامتحان بـ15 دقيقة ومعك الهوية الجامعية</span>${more ? `<span class="xb-next"><i class="bi bi-calendar-week"></i> الأيام القادمة:</span>${more}` : ''}</div></div>`;
+      ${exTips(p).length ? `<div class="xb-ins"><span class="xb-iic"><i class="bi bi-megaphone-fill"></i> تعليمات</span><div class="xb-it">${exTips(p).map((t, i) => `<span class="${i ? '' : 'on'}">${esc(t)}</span>`).join('')}</div>${exTips(p).length > 1 ? `<span class="xb-idots">${exTips(p).map((t, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</span>` : ''}</div>` : ''}</div>`;
   }
   // what fits: the right panel keeps the cards that fit whole (the others are in the list, said in one line); the list
   // is cut into pages where a page is full, an exam never split, its time repeated at the top of the next page
@@ -248,6 +252,32 @@
       .xb-foot > span:not(.xb-tip):not(.xb-next) { background: rgba(255,255,255,.08); border-radius: 999px; padding: .1em .7em; color: #c9d4da; } .xb-foot > span b { color: #fff; margin-inline-end: .35em; }
             .xb-hero.tight .xb-cd b { font-size: 2.6em; } .xb-hero.tight .xb-run b { font-size: 1.1em; } .xb-hero.tight .xb-chips bdi { font-size: .9em; }
       .xb-more[hidden] { display: none; }
+      .xb-ins { display: flex; align-items: center; gap: .8em; padding: .5em 1em; background: rgba(0,0,0,.32); border-top: 1px solid rgba(34,211,238,.25); }
+      .xb-iic { flex: none; background: #22d3ee; color: #062a36; font-weight: 800; border-radius: 999px; padding: .15em .8em; font-size: .9em; }
+      .xb-it { flex: 1; position: relative; height: 1.6em; overflow: hidden; font-size: 1.15em; font-weight: 800; color: #ecfeff; }
+      .xb-it > span { position: absolute; inset: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(.9em); transition: opacity .6s, transform .6s; }
+      .xb-it > span.on { opacity: 1; transform: none; }
+      .xb-idots { display: flex; gap: .3em; } .xb-idots i { width: .5em; height: .5em; border-radius: 50%; background: rgba(255,255,255,.25); } .xb-idots i.on { background: #22d3ee; }
+      /* motion: a light running round the panel, the number dropping in each minute, the alarm ringing, rooms popping up, a glint over the card */
+      @property --xa { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+      .xb-hero { position: relative; isolation: isolate; --xc: rgba(34,211,238,.95); }
+      .xb-hero.live, .xb-hero.soon { --xc: rgba(248,113,113,.95); }
+      .xb-hero::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 3px; pointer-events: none; z-index: 2;
+        background: conic-gradient(from var(--xa), transparent 0 70%, var(--xc) 82%, #fff 85%, var(--xc) 88%, transparent 96%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: xbSpin 5s linear infinite; }
+      @keyframes xbSpin { to { --xa: 360deg; } }
+      .xb-cd b { animation: xbDrop .8s cubic-bezier(.2, 1.4, .4, 1) both, xbGlow 3s ease-in-out .8s infinite; }
+      @keyframes xbDrop { from { opacity: 0; transform: translateY(-.35em) scale(.85); } to { opacity: 1; transform: none; } }
+      .xb-hero.soon .xb-cd b { animation: xbDrop .8s cubic-bezier(.2, 1.4, .4, 1) both, xbSoonT 2s ease-in-out .8s infinite; }
+      .xb-ht i { display: inline-block; transform-origin: 50% 15%; animation: xbRing 5s ease-in-out infinite; }
+      @keyframes xbRing { 0%, 76%, 100% { transform: none; } 80% { transform: rotate(16deg); } 84% { transform: rotate(-14deg); } 88% { transform: rotate(10deg); } 92% { transform: rotate(-6deg); } }
+      .xb-hero .xb-chips bdi { animation: xbPop .45s cubic-bezier(.2, 1.5, .4, 1) both; animation-delay: calc(.35s + var(--i, 0) * 90ms); }
+      @keyframes xbPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+      .xb-hero > * { flex-shrink: 0; } .xb-hero .xb-run { position: relative; overflow: hidden; }
+      .xb-hero .xb-run::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%) no-repeat;
+        background-size: 250% 100%; background-position: 160% 0; animation: xbGlint 6s ease-in-out 1.5s infinite; }
+      @keyframes xbGlint { 0%, 55% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+      @media (prefers-reduced-motion: reduce) { .xb *, .xb-hero::before, .xb-hero .xb-run::after { animation: none !important; } }
       /* the countdown breathes slowly; in the last 15 minutes it turns red and pulses once every 2 seconds */
       .xb-cd b { animation: xbGlow 3s ease-in-out infinite; } @keyframes xbGlow { 50% { text-shadow: 0 0 .55em rgba(34,211,238,.75); } }
       .xb-hero.soon { background: linear-gradient(160deg, rgba(220,38,38,.35), rgba(255,255,255,.04)); border-color: #f87171; animation: xbSoon 2s ease-in-out infinite; }
@@ -390,7 +420,7 @@
     const rows = ['auto', urg && 'auto', 'minmax(0,1fr)', strip && 'auto', 'auto'].filter(Boolean).join(' ');
     return `<div class="pp-mockw"><div class="scr pp-mock" style="grid-template-rows:${rows}">${top}${urg}${mid}${strip}${foot}</div></div>`;
   }
-  window.UOP_PP = { SERVICES, LABEL, TYPES, TONES, ICONS, DEF, DAYL, matches, settingsFor, inTarget, isBuilding, slides, slideHTML, mock, css, safeLink, exLoad, fitBoard };
+  window.UOP_PP = { SERVICES, LABEL, TYPES, TONES, ICONS, DEF, DAYL, matches, settingsFor, inTarget, isBuilding, slides, slideHTML, mock, css, safeLink, exLoad, fitBoard, exGo, exTip, exTips, exSoon };
 
   // ---------------------------------------------------------------- on the screen
   if (!document.getElementById('scr-app')) return;   // not screen.html
@@ -432,6 +462,12 @@
       if (++i > steps) clearInterval(tm);
     };
     const tm = setInterval(tick, every); tick();
+  }
+  let tipAt = 0;
+  function tipTurn(step) {   // the instructions strip: one at a time, the next every 6 seconds (kept across the minute redraw)
+    const L = ov ? ov.querySelectorAll('.xb-it > span') : []; if (!L.length) return;
+    tipAt = (tipAt + step) % L.length; const D = ov.querySelectorAll('.xb-idots i');
+    L.forEach((x, k) => x.classList.toggle('on', k === tipAt)); D.forEach((x, k) => x.classList.toggle('on', k === tipAt));
   }
   function setPage(i) {   // i = -1: the next page
     if (!ov) return; const pg = ov.querySelectorAll('.xb-pg'); if (!pg.length) return;
@@ -527,7 +563,7 @@
     if (tt.length > 1 && Math.floor(Date.now() / 1000) % 8 === 0) { tt.forEach(s => s.classList.remove('on')); tt[++tk % tt.length].classList.add('on'); }
     if (ov && ov.dataset.k === 'al') return;
     if (boardBoth && phase() !== lastPhase) { lastPhase = phase(); draw(); }
-    if (ov && ov.dataset.k === 'ex') { if (Math.floor(Date.now() / 1000) % 10 === 0) setPage(-1); return; }   // the board turns a page every 10 seconds
+    if (ov && ov.dataset.k === 'ex') { const t = Math.floor(Date.now() / 1000); if (t % 10 === 0) setPage(-1); if (t % 6 === 0) tipTurn(1); else tipTurn(0); return; }   // the board turns a page every 10 seconds
     if (!ov && show.length && Date.now() >= nextAt) {
       const set = settingsFor(D, KEY), secs = Math.max(5, Math.min(60, +set.secs || 15));
       const sl = show[si++ % show.length], xv = sl.kind === 'exams' ? exView(sl.p, now()) : null;
