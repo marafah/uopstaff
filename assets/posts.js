@@ -205,7 +205,7 @@
 
   // ---------------------------------------------------------------- page
   // the publishing key: when it stops working (recorded when it is renewed) and a warning from 14 days before
-  const TOKLINK = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('إعلانات الشاشات') + '&description=' + encodeURIComponent('Screen posts page: start the Screen posts workflow only') + '&expires_in=none&target_name=marafah&actions=write';
+  const TOKLINK = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('إعلانات الشاشات' + ' ' + new Date().toISOString().slice(0, 10)) + '&description=' + encodeURIComponent('Screen posts page: start the Screen posts workflow only') + '&expires_in=none&target_name=marafah&actions=write';
   const tokExp = () => ACC && ACC.tok && ACC.tok.exp && ACC.tok.exp !== 'none' ? ACC.tok.exp : null;
   function tokWarn() {
     const x = tokExp(); if (!x || DEMO) return '';
@@ -251,7 +251,7 @@
 
   // ---------------------------------------------------------------- first set-up (the site owner, once)
   function setup() {
-    const NEWTOK = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('إعلانات الشاشات') + '&description=' + encodeURIComponent('Screen posts page: start the Screen posts workflow only') + '&expires_in=none&target_name=marafah&actions=write';   // no expiry: a 30-day key (GitHub's default) stopped the page once
+    const NEWTOK = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('إعلانات الشاشات' + ' ' + new Date().toISOString().slice(0, 10)) + '&description=' + encodeURIComponent('Screen posts page: start the Screen posts workflow only') + '&expires_in=none&target_name=marafah&actions=write';   // no expiry: a 30-day key (GitHub's default) stopped the page once
     app.innerHTML = `<div class="card pp-card0"><div class="card-body">
       <h5 class="fw-bold"><i class="bi bi-gear"></i> إعداد إعلانات الشاشات (مرة واحدة، لصاحب الموقع)</h5>
       <p class="small text-muted">تنشئ هنا حساب المسؤول الأول. كلمة المرور لا تُرسل ولا تُحفظ في أي مكان؛ تُستعمل على جهازك فقط لتشفير مفاتيحك. احفظها في مكان آمن: لا يمكن استعادتها.</p>
