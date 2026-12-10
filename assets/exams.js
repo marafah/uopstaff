@@ -1342,7 +1342,7 @@
   }
   // one time, by the site owner: create the key on GitHub, paste it here; it is stored on the site encrypted with the password
   function setupDlg() {
-    const NEWTOK = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('نشر جدول الامتحانات') + '&description=' + encodeURIComponent('Exams page: start the Publish the exam timetable workflow only') + '&expires_in=366&target_name=marafah&actions=write';
+    const NEWTOK = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('نشر جدول الامتحانات') + '&description=' + encodeURIComponent('Exams page: start the Publish the exam timetable workflow only') + '&expires_in=none&target_name=marafah&actions=write';
     U.modal('<i class="bi bi-gear-fill"></i> إعداد النشر — مرة واحدة لصاحب الموقع', `<form id="ex-suf" autocomplete="off">
       <p class="mb-2">بعد هذا الإعداد ينشر أي عضو في اللجنة، من أي جهاز، بكلمة المرور فقط.</p>
       <ol class="ex-pubsteps">

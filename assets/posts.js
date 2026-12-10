@@ -204,6 +204,16 @@
   }
 
   // ---------------------------------------------------------------- page
+  // the publishing key: when it stops working (recorded when it is renewed) and a warning from 14 days before
+  const TOKLINK = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('إعلانات الشاشات') + '&description=' + encodeURIComponent('Screen posts page: start the Screen posts workflow only') + '&expires_in=none&target_name=marafah&actions=write';
+  const tokExp = () => ACC && ACC.tok && ACC.tok.exp && ACC.tok.exp !== 'none' ? ACC.tok.exp : null;
+  function tokWarn() {
+    const x = tokExp(); if (!x || DEMO) return '';
+    const left = Math.ceil((new Date(x + 'T23:59:59+03:00') - Date.now()) / 864e5);
+    if (left > 14) return '';
+    const msg = left < 0 ? 'انتهت صلاحية مفتاح النشر' : left === 0 ? 'مفتاح النشر ينتهي اليوم' : `مفتاح النشر ينتهي بعد ${left} ${left <= 10 && left > 2 ? 'أيام' : left === 1 ? 'يوم' : left === 2 ? 'يومين' : 'يوماً'}`;
+    return `<div class="alert alert-warning py-2 small"><i class="bi bi-exclamation-triangle-fill"></i> <b>${msg}</b> (${U.numDate(x)}). ${isAdmin() ? 'جدّده الآن من «المفتاح وكلمة المرور» بمفتاح بلا انتهاء حتى لا يتوقف النشر.' : 'أبلغ مسؤول الموقع ليجدّده.'}</div>`;
+  }
   function render() {
     if (ACC === undefined) return;
     if (!ACC || !ACC.users || !Object.keys(ACC.users).length) { setup(); return; }
@@ -217,7 +227,7 @@
     app.innerHTML = (DEMO ? demoBar() : '') + `<div class="pp-top"><div><i class="bi bi-person-circle"></i> <b>${esc(S.a.name)}</b> <small class="text-muted" dir="ltr">${esc(S.u)}</small>
         ${isAdmin() ? '<span class="badge text-bg-dark">مسؤول</span>' : S.a.trusted ? '<span class="badge text-bg-success">نشر مباشر</span>' : '<span class="badge text-bg-secondary">بموافقة المسؤول</span>'}</div>
         <button class="btn btn-sm btn-outline-secondary" id="pp-out"><i class="bi bi-box-arrow-right"></i> خروج</button></div>
-      <div id="pp-wait"></div>${flash}
+      <div id="pp-wait"></div>${tokWarn()}${flash}
       <ul class="nav nav-pills pp-tabs mb-3">${T.map(([k, ic, t]) => `<li class="nav-item"><a href="#" class="nav-link ${tab === k ? 'active' : ''}" data-tab="${k}"><i class="bi ${ic}"></i> ${t}</a></li>`).join('')}</ul>
       <div id="pp-body"></div>`;
     flash = '';
@@ -241,7 +251,7 @@
 
   // ---------------------------------------------------------------- first set-up (the site owner, once)
   function setup() {
-    const NEWTOK = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('إعلانات الشاشات') + '&description=' + encodeURIComponent('Screen posts page: start the Screen posts workflow only') + '&expires_in=366&target_name=marafah&actions=write';
+    const NEWTOK = 'https://github.com/settings/personal-access-tokens/new?name=' + encodeURIComponent('إعلانات الشاشات') + '&description=' + encodeURIComponent('Screen posts page: start the Screen posts workflow only') + '&expires_in=none&target_name=marafah&actions=write';   // no expiry: a 30-day key (GitHub's default) stopped the page once
     app.innerHTML = `<div class="card pp-card0"><div class="card-body">
       <h5 class="fw-bold"><i class="bi bi-gear"></i> إعداد إعلانات الشاشات (مرة واحدة، لصاحب الموقع)</h5>
       <p class="small text-muted">تنشئ هنا حساب المسؤول الأول. كلمة المرور لا تُرسل ولا تُحفظ في أي مكان؛ تُستعمل على جهازك فقط لتشفير مفاتيحك. احفظها في مكان آمن: لا يمكن استعادتها.</p>
@@ -646,8 +656,13 @@
         <input name="p2" class="form-control" dir="ltr" required placeholder="أعد كتابتها" autocomplete="new-password">
         <div id="pp-msg"></div><button class="btn btn-maroon">حفظ كلمة المرور</button></div></form></div>
       ${isAdmin() ? `<div class="col-lg-6"><form class="card" id="pp-tk"><div class="card-body d-grid gap-2"><h6 class="fw-bold mb-0"><i class="bi bi-github"></i> مفتاح النشر</h6>
-        <p class="small text-muted mb-0">آخر تجديد: ${ACC.tok && ACC.tok.at ? U.numDate(ACC.tok.at) : '—'}. صلاحيته سنة؛ جدّده قبل انتهائه (نفس خطوات الإعداد: هذا المستودع فقط، ثم Add permissions ← Actions: Read and write). التجديد هنا يكفي لكل الحسابات.</p>
-        <input name="tok" class="form-control" dir="ltr" placeholder="github_pat_…" required><button class="btn btn-outline-dark">تجديد المفتاح</button></div></form></div>` : ''}</div>`;
+        <p class="small mb-0">آخر تجديد: <b>${ACC.tok && ACC.tok.at ? U.numDate(ACC.tok.at) : '—'}</b> · ينتهي: <b>${tokExp() ? U.numDate(tokExp()) : ACC.tok && ACC.tok.exp === 'none' ? 'لا ينتهي' : 'غير مسجَّل (جدّده من هنا ليُسجَّل)'}</b></p>
+        <ol class="small mb-0 ps-3"><li>افتح <a href="${TOKLINK}" target="_blank" rel="noopener"><b>إنشاء مفتاح GitHub جاهز</b></a> (بحساب marafah): الاسم والصلاحية ومدة «بلا انتهاء» معبّأة.</li>
+          <li>تأكد أن <b>Expiration</b> = <b>No expiration</b>، وفي <b>Repository access</b> اختر <b>Only select repositories</b> ← <b>uopstaff</b>، وفي Permissions: <b>Actions: Read and write</b> فقط.</li>
+          <li><b>Generate token</b>، انسخه والصقه هنا. التجديد هنا يكفي لكل الحسابات.</li></ol>
+        <input name="tok" class="form-control" dir="ltr" placeholder="github_pat_…" required>
+        <label class="small">مدة صلاحيته كما اخترتها في GitHub <select name="exp" class="form-select form-select-sm"><option value="">بلا انتهاء (No expiration) — موصى به</option><option value="366">سنة</option><option value="90">90 يوماً</option><option value="60">60 يوماً</option><option value="30">30 يوماً</option><option value="7">7 أيام</option></select></label>
+        <button class="btn btn-outline-dark">تجديد المفتاح</button></div></form></div>` : ''}</div>`;
     const f = $('#pp-pw');
     $('#pp-gen').onclick = () => { f.p.value = f.p2.value = newPassword(); };
     f.onsubmit = async e => {
@@ -659,7 +674,8 @@
     if ($('#pp-tk')) $('#pp-tk').onsubmit = async e => {
       e.preventDefault();
       const t = e.target.tok.value.trim(), btn = e.target.querySelector('button'); busy(btn, true);
-      try { const tok = await enc(await aesRaw(S.tk), TE.encode(t)); await send('token', { tok }, 'تجديد مفتاح النشر', { tok: t }); S.tok = t; render(); } catch (e2) { busy(btn, false); say(errText(e2)); }
+      const days = +e.target.exp.value, exp = days ? new Date(Date.now() + days * 864e5).toISOString().slice(0, 10) : 'none';
+      try { const tok = await enc(await aesRaw(S.tk), TE.encode(t)); await send('token', { tok, exp }, 'تجديد مفتاح النشر', { tok: t }); S.tok = t; ACC.tok = Object.assign({}, ACC.tok, { exp, at: new Date().toISOString() }); render(); } catch (e2) { busy(btn, false); say(errText(e2)); }
     };
   }
 

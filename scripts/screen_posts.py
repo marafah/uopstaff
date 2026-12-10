@@ -352,10 +352,14 @@ def keyparts(pub, box):
     return {"x": pub["x"], "y": pub["y"]}, {"salt": box["salt"], "iv": box["iv"], "ct": box["ct"]}
 
 
-def tokbox(t):
+def tokbox(t, exp=None):
     if not isinstance(t, dict) or len(b64d(t.get("iv", ""))) != 12 or not 20 < len(b64d(t.get("ct", ""))) < 600:
         raise Refused("مفتاح النشر غير صالح")
-    return {"iv": t["iv"], "ct": t["ct"], "at": iso_now()}
+    box = {"iv": t["iv"], "ct": t["ct"], "at": iso_now()}
+    # when the key stops working, as the admin chose it on GitHub (none = never): the page warns 14 days before
+    if exp == "none" or (exp and re.match(r"^\d{4}-\d{2}-\d{2}$", str(exp))):
+        box["exp"] = exp
+    return box
 
 
 def do(action, d, user, acc, posts, accs):
@@ -366,7 +370,7 @@ def do(action, d, user, acc, posts, accs):
              "trusted": True, "max": 30, "maxDays": 365, "active": True, "created": iso_now(), "by": user}
         a["pub"], a["box"] = keyparts((d.get("account") or {}).get("pub"), (d.get("account") or {}).get("box"))
         users[user] = a
-        accs["tok"] = tokbox(d.get("tok"))
+        accs["tok"] = tokbox(d.get("tok"), d.get("exp"))
         return {"note": "إعداد أول حساب مسؤول"}
 
     if action == "submit":
@@ -548,8 +552,9 @@ def do(action, d, user, acc, posts, accs):
 
     if action == "token":
         need_admin(acc)
-        accs["tok"] = tokbox(d.get("tok"))
-        return {"note": "تجديد مفتاح النشر"}
+        accs["tok"] = tokbox(d.get("tok"), d.get("exp"))
+        e = accs["tok"].get("exp")
+        return {"note": "تجديد مفتاح النشر" + (" (بلا انتهاء)" if e == "none" else " حتى " + e if e else "")}
 
     raise Refused("إجراء غير معروف")
 
