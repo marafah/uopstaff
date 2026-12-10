@@ -103,8 +103,8 @@
         <div class="xb-more" data-kind="run" data-total="${run.length}"></div>
         ${first && v.today ? `<div class="xb-nx"><i class="bi bi-hourglass-split"></i> التالي <bdi dir="ltr">${esc(first.f)}</bdi> بعد ${mn(toMin(first.f) - now.min)}</div>` : ''}`;
     } else {
-      const left = v.today ? toMin(first.f) - now.min : null, slot = up.filter(e => e.f === first.f);
-      hero = `<div class="xb-ht gold"><i class="bi bi-alarm"></i> ${v.today ? 'الامتحان القادم' : 'أقرب يوم امتحانات'}</div>
+      const left = v.today ? toMin(first.f) - now.min : null, slot = up.filter(e => e.f === first.f), soon = left != null && left <= 15;
+      hero = `${soon ? '<div class="xb-go"><i class="bi bi-door-open-fill"></i> ادخل قاعتك الآن</div>' : ''}<div class="xb-ht gold"><i class="bi bi-alarm"></i> ${v.today ? 'الامتحان القادم' : 'أقرب يوم امتحانات'}</div>
         <div class="xb-cd">${v.today ? `<small>يبدأ بعد</small><b>${left >= 60 ? Math.floor(left / 60) + '<em>س</em> ' + (left % 60) + '<em>د</em>' : left + '<em>دقيقة</em>'}</b>`
           : `<b class="day">${esc(dd(v.day))}</b>`}<span>الساعة <bdi dir="ltr">${esc(first.f)}</bdi> · ${slot.length} ${slot.length > 2 && slot.length < 11 ? 'امتحانات' : 'امتحان'}</span></div>
         ${slot.slice(0, 3).map(e => `<div class="xb-run soon"><b>${esc(e.n)}</b><small>${meta(e)}</small><div class="xb-chips">${chips(e)}</div></div>`).join('')}
@@ -118,7 +118,7 @@
     const more = (X.days || []).filter(d => d > v.day).slice(0, 4).map(d => `<span><b>${esc(dd(d))}</b> · ${X.exams.filter(e => e.d === d).length} امتحاناً</span>`).join('');
     return `<div class="pp-slide xb"><div class="xb-top"><span class="xb-badge"><i class="bi bi-clipboard-check"></i> ${esc(p.title || X.title || 'الامتحانات')}</span>
         <b>${v.today ? 'امتحانات اليوم' : 'الامتحانات القادمة'} · ${esc(dd(v.day))}</b><span class="xb-cnt">${v.L.length} امتحاناً<span class="xb-pages" hidden> · صفحة <span class="xb-pn">1</span>/<span class="xb-pt">1</span></span></span></div>
-      <div class="xb-body"><section class="xb-hero${run.length ? ' live' : ''}">${hero}</section><section class="xb-list">${list}</section></div>
+      <div class="xb-body"><section class="xb-hero${run.length ? ' live' : ''}${!run.length && v.today && up.length && toMin(up[0].f) - now.min <= 15 ? ' soon' : ''}">${hero}</section><section class="xb-list">${list}</section></div>
       ${p.help ? `<div class="xb-help"><span class="xb-hic"><i class="bi bi-headset"></i></span><span>${esc(p.help)}</span></div>` : ''}
       <div class="xb-foot"><span class="xb-tip"><i class="bi bi-person-vcard"></i> احضر قبل الامتحان بـ15 دقيقة ومعك الهوية الجامعية</span>${more ? `<span class="xb-next"><i class="bi bi-calendar-week"></i> الأيام القادمة:</span>${more}` : ''}</div></div>`;
   }
@@ -248,6 +248,14 @@
       .xb-foot > span:not(.xb-tip):not(.xb-next) { background: rgba(255,255,255,.08); border-radius: 999px; padding: .1em .7em; color: #c9d4da; } .xb-foot > span b { color: #fff; margin-inline-end: .35em; }
             .xb-hero.tight .xb-cd b { font-size: 2.6em; } .xb-hero.tight .xb-run b { font-size: 1.1em; } .xb-hero.tight .xb-chips bdi { font-size: .9em; }
       .xb-more[hidden] { display: none; }
+      /* the countdown breathes slowly; in the last 15 minutes it turns red and pulses once every 2 seconds */
+      .xb-cd b { animation: xbGlow 3s ease-in-out infinite; } @keyframes xbGlow { 50% { text-shadow: 0 0 .55em rgba(34,211,238,.75); } }
+      .xb-hero.soon { background: linear-gradient(160deg, rgba(220,38,38,.35), rgba(255,255,255,.04)); border-color: #f87171; animation: xbSoon 2s ease-in-out infinite; }
+      @keyframes xbSoon { 50% { box-shadow: 0 0 1.6em rgba(239,68,68,.55), inset 0 0 1.2em rgba(239,68,68,.25); border-color: #fecaca; } }
+      .xb-hero.soon .xb-ht.gold, .xb-hero.soon .xb-cd small, .xb-hero.soon .xb-cd b em { color: #fecaca; }
+      .xb-hero.soon .xb-cd b { animation: xbSoonT 2s ease-in-out infinite; } @keyframes xbSoonT { 50% { color: #fecaca; text-shadow: 0 0 .5em rgba(239,68,68,.9); } }
+      .xb-hero.soon .xb-run.soon { border-inline-start-color: #f87171; }
+      .xb-go { align-self: center; background: #dc2626; color: #fff; font-weight: 800; font-size: 1.15em; border-radius: 999px; padding: .2em 1em; animation: xbSoon 2s ease-in-out infinite; }
       .pp-exams .pp-head .pp-from { color: #e2e8ec; font-weight: 700; }
       .pp-xpg { display: none; flex: 1; min-height: 0; grid-template-columns: 1fr 1fr; gap: 1em; overflow: hidden; } .pp-xc { display: flex; flex-direction: column; gap: .45em; min-height: 0; }
       .pp-xpg.on { display: grid; }
