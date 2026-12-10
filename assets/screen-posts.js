@@ -97,35 +97,61 @@
     let hero;
     if (run.length) {
       hero = `<div class="xb-ht"><i class="xb-dot"></i> جارٍ الآن <span>${run.length}</span></div>
-        ${run.slice(0, run.length > 2 ? 1 : 2).map(e => { const a = toMin(e.f), b = toMin(e.t); return `<div class="xb-run"><b>${esc(e.n)}</b><small>${meta(e)}</small>
+        ${run.slice(0, 3).map(e => { const a = toMin(e.f), b = toMin(e.t); return `<div class="xb-run"><b>${esc(e.n)}</b><small>${meta(e)}</small>
           <div class="xb-chips">${chips(e)}</div><div class="xb-bar"><em style="width:${Math.round(100 * (now.min - a) / Math.max(1, b - a))}%"></em></div>
           <div class="xb-left"><bdi dir="ltr">${esc(e.f)} – ${esc(e.t)}</bdi><span>ينتهي بعد ${mn(b - now.min)}</span></div></div>`; }).join('')}
-        ${run.length > 2 ? `<div class="xb-more">${run.length === 3 ? 'وامتحانان آخران جاريان' : `و${run.length - 1} امتحانات أخرى جارية`} — في القائمة</div>` : ''}
+        <div class="xb-more" data-kind="run" data-total="${run.length}"></div>
         ${first && v.today ? `<div class="xb-nx"><i class="bi bi-hourglass-split"></i> التالي <bdi dir="ltr">${esc(first.f)}</bdi> بعد ${mn(toMin(first.f) - now.min)}</div>` : ''}`;
     } else {
       const left = v.today ? toMin(first.f) - now.min : null, slot = up.filter(e => e.f === first.f);
       hero = `<div class="xb-ht gold"><i class="bi bi-alarm"></i> ${v.today ? 'الامتحان القادم' : 'أقرب يوم امتحانات'}</div>
         <div class="xb-cd">${v.today ? `<small>يبدأ بعد</small><b>${left >= 60 ? Math.floor(left / 60) + '<em>س</em> ' + (left % 60) + '<em>د</em>' : left + '<em>دقيقة</em>'}</b>`
           : `<b class="day">${esc(dd(v.day))}</b>`}<span>الساعة <bdi dir="ltr">${esc(first.f)}</bdi> · ${slot.length} ${slot.length > 2 && slot.length < 11 ? 'امتحانات' : 'امتحان'}</span></div>
-        ${slot.slice(0, 2).map(e => `<div class="xb-run soon"><b>${esc(e.n)}</b><small>${meta(e)}</small><div class="xb-chips">${chips(e)}</div></div>`).join('')}
-        ${slot.length > 2 ? `<div class="xb-more">و${slot.length - 2} أخرى في الموعد نفسه — في القائمة</div>` : ''}`;
+        ${slot.slice(0, 3).map(e => `<div class="xb-run soon"><b>${esc(e.n)}</b><small>${meta(e)}</small><div class="xb-chips">${chips(e)}</div></div>`).join('')}
+        <div class="xb-more" data-kind="slot" data-total="${slot.length}"></div>`;
     }
     // every exam still to come (running ones too), grouped by start time, in pages
     const groups = []; v.L.forEach(e => { const g = groups[groups.length - 1]; if (g && g.f === e.f) g.L.push(e); else groups.push({ f: e.f, L: [e] }); });
-    const w = e => 1 + 0.35 * Math.ceil(Math.max(0, (e.r || []).length - 8) / 12), pages = [[]]; let used = 0;
-    groups.forEach(g => g.L.forEach((e, i) => { const need = w(e) + (i ? 0 : .55);
-      if (used + need > 7.6 && used) { pages.push([]); used = 0; }
-      const pg = pages[pages.length - 1], last = pg[pg.length - 1];
-      if (last && last.f === g.f) last.L.push(e); else { pg.push({ f: g.f, t: e.t, L: [e] }); used += .55; }
-      used += w(e); }));
+    const pages = [groups];   // one page here; fitBoard() splits it into pages by what really fits on this screen
     const row = e => { const r = v.today && toMin(e.f) <= now.min; return `<div class="xb-e${r ? ' run' : ''}"><div><b>${esc(e.n)}${r ? ' <em>جارٍ</em>' : ''}</b><small>${meta(e)} · حتى <bdi dir="ltr">${esc(e.t)}</bdi></small></div><div class="xb-chips sm">${chips(e)}</div></div>`; };
-    const list = pages.map((pg, i) => `<div class="xb-pg${i ? '' : ' on'}">${pg.map(g => `<div class="xb-g"><div class="xb-gt"><bdi dir="ltr">${esc(g.f)}</bdi></div><div class="xb-gl">${g.L.map(row).join('')}</div></div>`).join('')}</div>`).join('');
+    const list = pages.map((pg, i) => `<div class="xb-pg${i ? '' : ' on'}">${pg.map(g => `<div class="xb-g" data-f="${esc(g.f)}"><div class="xb-gt"><bdi dir="ltr">${esc(g.f)}</bdi></div><div class="xb-gl">${g.L.map(row).join('')}</div></div>`).join('')}</div>`).join('');
     const more = (X.days || []).filter(d => d > v.day).slice(0, 4).map(d => `<span><b>${esc(dd(d))}</b> · ${X.exams.filter(e => e.d === d).length} امتحاناً</span>`).join('');
     return `<div class="pp-slide xb"><div class="xb-top"><span class="xb-badge"><i class="bi bi-clipboard-check"></i> ${esc(p.title || X.title || 'الامتحانات')}</span>
-        <b>${v.today ? 'امتحانات اليوم' : 'الامتحانات القادمة'} · ${esc(dd(v.day))}</b><span class="xb-cnt">${v.L.length} امتحاناً${pages.length > 1 ? ` · صفحة <span class="xb-pn">1</span>/${pages.length}` : ''}</span></div>
+        <b>${v.today ? 'امتحانات اليوم' : 'الامتحانات القادمة'} · ${esc(dd(v.day))}</b><span class="xb-cnt">${v.L.length} امتحاناً<span class="xb-pages" hidden> · صفحة <span class="xb-pn">1</span>/<span class="xb-pt">1</span></span></span></div>
       <div class="xb-body"><section class="xb-hero${run.length ? ' live' : ''}">${hero}</section><section class="xb-list">${list}</section></div>
       ${p.help ? `<div class="xb-help"><span class="xb-hic"><i class="bi bi-headset"></i></span><span>${esc(p.help)}</span></div>` : ''}
       <div class="xb-foot"><span class="xb-tip"><i class="bi bi-person-vcard"></i> احضر قبل الامتحان بـ15 دقيقة ومعك الهوية الجامعية</span>${more ? `<span class="xb-next"><i class="bi bi-calendar-week"></i> الأيام القادمة:</span>${more}` : ''}</div></div>`;
+  }
+  // what fits: the right panel keeps the cards that fit whole (the others are in the list, said in one line); the list
+  // is cut into pages where a page is full, an exam never split, its time repeated at the top of the next page
+  function fitBoard(el) {
+    const hero = el && el.querySelector('.xb-hero'); if (!hero) return;
+    hero.classList.remove('tight');
+    const over = x => x.scrollHeight > x.clientHeight + 1, cards = [...hero.querySelectorAll('.xb-run')];
+    while (over(hero) && cards.length > 1) cards.pop().remove();
+    if (over(hero)) hero.classList.add('tight');
+    const more = hero.querySelector('.xb-more');
+    if (more) { const n = +more.dataset.total - hero.querySelectorAll('.xb-run').length, run = more.dataset.kind === 'run';
+      more.textContent = n <= 0 ? '' : (n === 1 ? (run ? 'وامتحان آخر جارٍ' : 'وامتحان آخر في الموعد نفسه') : n === 2 ? (run ? 'وامتحانان آخران جاريان' : 'وامتحانان آخران في الموعد نفسه')
+        : `و${n} ${n <= 10 ? 'امتحانات' : 'امتحاناً'} ${run ? 'أخرى جارية' : 'أخرى في الموعد نفسه'}`) + (n > 0 ? ' — في القائمة' : '');
+      more.hidden = n <= 0; }
+    const list = el.querySelector('.xb-list'); if (!list) return;
+    const pages = () => [...list.querySelectorAll('.xb-pg')], was = Math.max(0, pages().findIndex(x => x.classList.contains('on')));
+    for (let i = 0; i < pages().length; i++) {
+      const pg = pages()[i]; pages().forEach(x => x.classList.toggle('on', x === pg));
+      let guard = 400;
+      while (over(pg) && pg.querySelectorAll('.xb-e').length > 1 && guard--) {
+        const rows = pg.querySelectorAll('.xb-e'), row = rows[rows.length - 1], g = row.closest('.xb-g');
+        let nx = pages()[i + 1]; if (!nx) { nx = document.createElement('div'); nx.className = 'xb-pg'; list.appendChild(nx); }
+        let ng = nx.firstElementChild;
+        if (!ng || ng.dataset.f !== g.dataset.f) { ng = g.cloneNode(true); ng.querySelector('.xb-gl').innerHTML = ''; nx.insertBefore(ng, nx.firstChild); }
+        ng.querySelector('.xb-gl').insertBefore(row, ng.querySelector('.xb-gl').firstChild);
+        if (!g.querySelector('.xb-e')) g.remove();
+      }
+    }
+    const P = pages(), on = Math.min(was, P.length - 1);
+    P.forEach((x, k) => x.classList.toggle('on', k === on));
+    const box = el.querySelector('.xb-pages'); if (box) { box.hidden = P.length < 2; el.querySelector('.xb-pn').textContent = on + 1; el.querySelector('.xb-pt').textContent = P.length; }
   }
   const when = at => { const d = at.slice(0, 10); return `${WD[new Date(d + 'T12:00:00Z').getUTCDay()]} ${+d.slice(8)}/${+d.slice(5, 7)} · <bdi dir="ltr">${esc(at.slice(11))}</bdi>`; };
   const from = p => p.ownerName ? `<span class="pp-from"><i class="bi bi-person-badge"></i> ${esc(p.ownerName)}</span>` : '';
@@ -181,16 +207,16 @@
       .pp-poster .pp-cap b { font-size: 1.6em; font-weight: 800; } .pp-poster .pp-cap span { display: block; font-size: 1.1em; color: #e2e8ec; }
       .pp-poster .pp-cap .pp-qr { margin-inline-start: auto; }
       .pp-poster .pp-prog { position: absolute; top: 0; inset-inline: 0; border-radius: 0; }
-      .xb { padding: 0 !important; gap: 0 !important; overflow: hidden; background: radial-gradient(circle at 100% 0%, #3a2a0b 0, #13232b 38%, #0a1a20 100%) !important; }
-      .xb-top { display: flex; align-items: center; gap: .9em; padding: .6em 1em; background: linear-gradient(90deg, #7a1a21, #9e1f27 40%, #b7791f); position: relative; overflow: hidden; }
+      .xb { padding: 0 !important; gap: 0 !important; overflow: hidden; background: radial-gradient(circle at 100% 0%, #0c2d4d 0, #13232b 38%, #0a1a20 100%) !important; }
+      .xb-top { display: flex; align-items: center; gap: .9em; padding: .6em 1em; background: linear-gradient(90deg, #6d1219, #9e1f27 45%, #be123c); position: relative; overflow: hidden; }
       .xb-top::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%); transform: translateX(100%); animation: xbShine 6s ease-in-out infinite; }
       @keyframes xbShine { 0%, 60% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-      .xb-badge { background: #fbbf24; color: #3a2105; font-weight: 800; border-radius: 999px; padding: .15em .8em; font-size: .9em; white-space: nowrap; }
+      .xb-badge { background: #22d3ee; color: #062a36; font-weight: 800; border-radius: 999px; padding: .15em .8em; font-size: .9em; white-space: nowrap; }
       .xb-top > b { font-size: 1.45em; font-weight: 800; color: #fff; flex: 1; } .xb-cnt { font-weight: 800; color: #fff4d6; font-size: .95em; white-space: nowrap; }
       .xb-body { flex: 1; min-height: 0; display: grid; grid-template-columns: .9fr 1.6fr; gap: 1em; padding: .9em 1em .5em; }
-      .xb-hero { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: .6em; background: linear-gradient(160deg, rgba(251,191,36,.16), rgba(255,255,255,.04)); border: 2px solid rgba(251,191,36,.45); border-radius: 18px; padding: .8em 1em; }
+      .xb-hero { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: .6em; background: linear-gradient(160deg, rgba(34,211,238,.16), rgba(255,255,255,.04)); border: 2px solid rgba(34,211,238,.55); border-radius: 18px; padding: .8em 1em; }
       .xb-hero.live { background: linear-gradient(160deg, rgba(220,38,38,.28), rgba(255,255,255,.04)); border-color: rgba(248,113,113,.7); }
-      .xb-ht { display: flex; align-items: center; gap: .5em; font-size: 1.35em; font-weight: 800; color: #fecaca; } .xb-ht.gold { color: #fde68a; }
+      .xb-ht { display: flex; align-items: center; gap: .5em; font-size: 1.35em; font-weight: 800; color: #fecaca; } .xb-ht.gold { color: #67e8f9; }
       .xb-ht span { background: #dc2626; color: #fff; border-radius: 999px; padding: 0 .55em; font-size: .75em; }
       .xb-dot { width: .7em; height: .7em; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 0 rgba(239,68,68,.7); animation: xbPulse 1.6s infinite; }
       @keyframes xbPulse { 70% { box-shadow: 0 0 0 .7em rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }
@@ -198,28 +224,30 @@
       .xb-run small { display: block; color: #d7e0e5; font-size: .82em; margin: .15em 0 .35em; }
       .xb-chips { display: flex; flex-wrap: wrap; gap: .3em; } .xb-chips bdi { background: #fff; color: #0f172a; font-weight: 800; border-radius: 8px; padding: .05em .45em; font-variant-numeric: tabular-nums; font-size: 1.05em; }
       .xb-chips.sm bdi { background: rgba(255,255,255,.14); color: #fff; font-size: .88em; padding: 0 .4em; }
-      .xb-bar { height: .45em; background: rgba(255,255,255,.15); border-radius: 999px; overflow: hidden; margin-top: .5em; } .xb-bar em { display: block; height: 100%; background: linear-gradient(90deg, #f87171, #fbbf24); }
+      .xb-bar { height: .45em; background: rgba(255,255,255,.15); border-radius: 999px; overflow: hidden; margin-top: .5em; } .xb-bar em { display: block; height: 100%; background: linear-gradient(90deg, #f87171, #fb7185); }
       .xb-left { display: flex; justify-content: space-between; font-size: .85em; color: #fecaca; margin-top: .25em; font-weight: 700; }
-      .xb-more { color: #fde68a; font-size: .85em; } .xb-nx { margin-top: auto; background: rgba(251,191,36,.15); color: #fde68a; border-radius: 12px; padding: .35em .7em; font-weight: 700; }
-      .xb-cd { text-align: center; padding: .2em 0 .3em; } .xb-cd small { display: block; color: #fde68a; font-size: 1em; font-weight: 700; }
-      .xb-cd b { display: block; font-size: 3.6em; line-height: 1.05; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 .4em rgba(251,191,36,.45); }
-      .xb-cd b.day { font-size: 2.4em; } .xb-cd b em { font-style: normal; font-size: .38em; color: #fde68a; margin-inline-start: .1em; }
+      .xb-more { color: #a5f3fc; font-size: .85em; } .xb-nx { margin-top: auto; background: rgba(34,211,238,.15); color: #a5f3fc; border-radius: 12px; padding: .35em .7em; font-weight: 700; }
+      .xb-cd { text-align: center; padding: .2em 0 .3em; } .xb-cd small { display: block; color: #a5f3fc; font-size: 1em; font-weight: 700; }
+      .xb-cd b { display: block; font-size: 3.6em; line-height: 1.05; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 .4em rgba(34,211,238,.55); }
+      .xb-cd b.day { font-size: 2.4em; } .xb-cd b em { font-style: normal; font-size: .38em; color: #a5f3fc; margin-inline-start: .1em; }
       .xb-cd span { color: #e2e8ec; font-size: 1.05em; font-weight: 700; }
-      .xb-run.soon { border-inline-start: 4px solid #fbbf24; }
-      .xb-list { min-height: 0; overflow: hidden; } .xb-pg { display: none; flex-direction: column; gap: .5em; height: 100%; } .xb-pg.on { display: flex; animation: xbIn .6s ease; }
+      .xb-run.soon { border-inline-start: 4px solid #22d3ee; }
+      .xb-list { min-height: 0; overflow: hidden; } .xb-pg { display: none; flex-direction: column; gap: .5em; height: 100%; overflow: hidden; } .xb-pg.on { display: flex; } .xb-pg.on.turn { animation: xbIn .6s ease; }
       @keyframes xbIn { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
       .xb-g { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: .6em; align-items: start; }
-      .xb-gt { background: #fbbf24; color: #2a1802; font-weight: 800; font-size: 1.25em; border-radius: 12px; text-align: center; padding: .3em 0; font-variant-numeric: tabular-nums; }
+      .xb-gt { background: linear-gradient(160deg, #22d3ee, #0ea5e9); color: #04212c; font-weight: 800; font-size: 1.25em; border-radius: 12px; text-align: center; padding: .3em 0; font-variant-numeric: tabular-nums; }
       .xb-gl { display: grid; gap: .35em; min-width: 0; }
       .xb-e { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: .6em; align-items: center; background: rgba(255,255,255,.07); border-radius: 11px; padding: .3em .7em; }
       .xb-e > div:first-child { min-width: 0; } .xb-e b { display: block; font-size: 1.08em; line-height: 1.3; }
       .xb-e b em { font-style: normal; background: #dc2626; color: #fff; border-radius: 999px; padding: 0 .5em; font-size: .7em; vertical-align: middle; }
       .xb-e small { color: #c9d4da; font-size: .78em; } .xb-e .xb-chips { justify-content: flex-end; max-width: 26em; } .xb-e.run { background: rgba(220,38,38,.2); }
-      .xb-help { display: flex; align-items: center; gap: .7em; margin: 0 1em .5em; padding: .4em .9em; border-radius: 14px; background: linear-gradient(90deg, rgba(14,116,144,.55), rgba(14,116,144,.2)); border: 1.5px solid rgba(103,232,249,.45); font-size: 1.05em; font-weight: 700; color: #ecfeff; }
-      .xb-hic { flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; background: #0e7490; display: grid; place-items: center; color: #fff; }
+      .xb-help { display: flex; align-items: center; gap: .7em; margin: 0 1em .5em; padding: .4em .9em; border-radius: 14px; background: linear-gradient(90deg, rgba(109,40,217,.6), rgba(109,40,217,.22)); border: 1.5px solid rgba(196,181,253,.55); font-size: 1.05em; font-weight: 700; color: #f5f3ff; }
+      .xb-hic { flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; background: #7c3aed; display: grid; place-items: center; color: #fff; }
       .xb-foot { display: flex; align-items: center; gap: .6em; padding: .45em 1em; background: rgba(0,0,0,.3); font-size: .85em; flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
-      .xb-tip { color: #fde68a; font-weight: 700; margin-inline-end: auto; } .xb-next { color: #c9d4da; }
+      .xb-tip { color: #a5f3fc; font-weight: 700; margin-inline-end: auto; } .xb-next { color: #c9d4da; }
       .xb-foot > span:not(.xb-tip):not(.xb-next) { background: rgba(255,255,255,.08); border-radius: 999px; padding: .1em .7em; color: #c9d4da; } .xb-foot > span b { color: #fff; margin-inline-end: .35em; }
+            .xb-hero.tight .xb-cd b { font-size: 2.6em; } .xb-hero.tight .xb-run b { font-size: 1.1em; } .xb-hero.tight .xb-chips bdi { font-size: .9em; }
+      .xb-more[hidden] { display: none; }
       .pp-exams .pp-head .pp-from { color: #e2e8ec; font-weight: 700; }
       .pp-xpg { display: none; flex: 1; min-height: 0; grid-template-columns: 1fr 1fr; gap: 1em; overflow: hidden; } .pp-xc { display: flex; flex-direction: column; gap: .45em; min-height: 0; }
       .pp-xpg.on { display: grid; }
@@ -354,7 +382,7 @@
     const rows = ['auto', urg && 'auto', 'minmax(0,1fr)', strip && 'auto', 'auto'].filter(Boolean).join(' ');
     return `<div class="pp-mockw"><div class="scr pp-mock" style="grid-template-rows:${rows}">${top}${urg}${mid}${strip}${foot}</div></div>`;
   }
-  window.UOP_PP = { SERVICES, LABEL, TYPES, TONES, ICONS, DEF, DAYL, matches, settingsFor, inTarget, isBuilding, slides, slideHTML, mock, css, safeLink, exLoad };
+  window.UOP_PP = { SERVICES, LABEL, TYPES, TONES, ICONS, DEF, DAYL, matches, settingsFor, inTarget, isBuilding, slides, slideHTML, mock, css, safeLink, exLoad, fitBoard };
 
   // ---------------------------------------------------------------- on the screen
   if (!document.getElementById('scr-app')) return;   // not screen.html
@@ -400,7 +428,7 @@
   function setPage(i) {   // i = -1: the next page
     if (!ov) return; const pg = ov.querySelectorAll('.xb-pg'); if (!pg.length) return;
     const cur = [...pg].findIndex(x => x.classList.contains('on')), to = i < 0 ? (cur + 1) % pg.length : Math.min(i, pg.length - 1);
-    pg.forEach((x, k) => x.classList.toggle('on', k === to)); const n = ov.querySelector('.xb-pn'); if (n) n.textContent = to + 1;
+    pg.forEach((x, k) => { x.classList.toggle('on', k === to); x.classList.toggle('turn', k === to && i < 0); }); const n = ov.querySelector('.xb-pn'); if (n) n.textContent = to + 1;
   }
   function runPages(el, every) {
     let i = 0;
@@ -466,8 +494,8 @@
     if (ov && ov.dataset.k === 'al') hide();
     if (board) {   // the exams board, redrawn every minute in place (the page being shown stays)
       const html = boardHTML(board, n);
-      if (ov && ov.dataset.k === 'ex') { const pn = ov.querySelectorAll('.xb-pg'), at = [...pn].findIndex(x => x.classList.contains('on')); ov.innerHTML = html; setPage(Math.max(0, at)); }
-      else cover(html, 0, 'ex');
+      if (ov && ov.dataset.k === 'ex') { const pn = ov.querySelectorAll('.xb-pg'), at = [...pn].findIndex(x => x.classList.contains('on')); ov.innerHTML = html; fitBoard(ov); setPage(Math.max(0, at)); }
+      else { cover(html, 0, 'ex'); fitBoard(ov); }
     } else if (ov && ov.dataset.k === 'ex') hide();
   }
   // the middle area covered by a slide; secs = 0: until taken away
@@ -504,6 +532,7 @@
       nextAt = Date.now() + dur * 1000 + Math.max(1, Math.min(30, +set.every || 3)) * 60000;
     }
   }
+  window.addEventListener('resize', () => { if (ov && ov.dataset.k === 'ex' && SCR) { const r = SCR.querySelector('.scr-main').getBoundingClientRect(); Object.assign(ov.style, { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' }); draw(); } });
   setInterval(second, 1000);
   setInterval(draw, 60000);
   load();
