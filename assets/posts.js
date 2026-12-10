@@ -459,7 +459,7 @@
   }
   function list(mode) {
     const P = DATA.posts || [], f = list.f || 'active';
-    let L = mode === 'mine' ? P.filter(p => p.owner === S.u) : mode === 'queue' ? P.filter(p => p.status === 'pending') : P;
+    let L = mode === 'mine' ? P.filter(p => p.owner === S.u || (p.type === 'exams' && isAdmin())) : mode === 'queue' ? P.filter(p => p.status === 'pending') : P;
     if (mode === 'all' && f !== 'every') L = L.filter(p => f === 'active' ? ['live', 'soon', 'pending'].includes(state(p)[0]) : state(p)[0] === f);
     body().innerHTML = `${mode === 'all' ? `<div class="d-flex gap-2 mb-2 align-items-center"><small>عرض:</small><select class="form-select form-select-sm w-auto" id="pp-f">${[['active', 'الحالية والمجدولة'], ['live', 'معروض الآن'], ['pending', 'بانتظار الموافقة'],
       ['stopped', 'موقوف'], ['rejected', 'مرفوض'], ['ended', 'منتهي'], ['every', 'الكل']].map(([k, t]) => `<option value="${k}" ${f === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>` : ''}
