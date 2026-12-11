@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-05T17:33:31Z",
+"updated": "2026-12-11T15:53:45Z",
 "main_line": "+96265799555",
 "main_line_display": "06 5799555",
 "faculties": [
@@ -357,6 +357,14 @@
 "faculty": "boardoftrustees"
 },
 {
+"key": "board_boardoftrustees",
+"name": "مجلس الأمناء",
+"kind": "board",
+"url": "https://www.uop.edu.jo/Ar/BoardofTrustees/Pages/AllStaff.aspx?staffid=2",
+"count": 14,
+"faculty": "boardoftrustees"
+},
+{
 "key": "admin_fit",
 "name": "الكادر الإداري – كلية تكنولوجيا المعلومات",
 "kind": "admin",
@@ -427,17 +435,19 @@
 "url": "https://dentist.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
 "count": 6,
 "faculty": 13
-},
-{
-"key": "board_boardoftrustees",
-"name": "مجلس الأمناء",
-"kind": "board",
-"url": "https://www.uop.edu.jo/Ar/BoardofTrustees/Pages/AllStaff.aspx?staffid=2",
-"count": 14,
-"faculty": "boardoftrustees"
 }
 ],
-"failed": [],
+"failed": [
+"كلية تكنولوجيا المعلومات: 503 Server Error: Service Unavailable for url: https://fit.uop.edu.jo/_api/web/lists/getbytitle('AdministrativeStaff')/items?$top=1000&$orderby=Order0%20asc",
+"كلية الصيدلة والعلوم الطبية: 503 Server Error: Service Unavailable for url: https://pharma.uop.edu.jo/_api/web/lists/getbytitle('AdministrativeStaff')/items?$top=1000&$orderby=Order0%20asc",
+"كلية العلوم الإدارية والمالية: 503 Server Error: Service Unavailable for url: https://fafs.uop.edu.jo/_api/web/lists/getbytitle('AdministrativeStaff')/items?$top=1000&$orderby=Order0%20asc",
+"كلية العمارة والتصميم: 503 Server Error: Service Unavailable for url: https://arch.uop.edu.jo/_api/web/lists/getbytitle('AdministrativeStaff')/items?$top=1000&$orderby=Order0%20asc",
+"كلية الآداب والعلوم: 503 Server Error: Service Unavailable for url: https://artsci.uop.edu.jo/_api/web/lists/getbytitle('AdministrativeStaff')/items?$top=1000&$orderby=Order0%20asc",
+"كلية الحقوق: 503 Server Error: Service Unavailable for url: https://law.uop.edu.jo/_api/web/lists/getbytitle('AdministrativeStaff')/items?$top=1000&$orderby=Order0%20asc",
+"كلية الإعلام: 503 Server Error: Service Unavailable for url: https://mass.uop.edu.jo/_api/web/lists/getbytitle('AdministrativeStaff')/items?$top=1000&$orderby=Order0%20asc",
+"كلية الهندسة: 503 Server Error: Service Unavailable for url: https://eng.uop.edu.jo/_api/web/lists/getbytitle('AdministrativeStaff')/items?$top=1000&$orderby=Order0%20asc",
+"كلية طب الأسنان: 503 Server Error: Service Unavailable for url: https://dentist.uop.edu.jo/_api/web/lists/getbytitle('AdministrativeStaff')/items?$top=1000&$orderby=Order0%20asc"
+],
 "members": [
 {
 "id": "B:boardoftrustees:1",
