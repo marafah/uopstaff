@@ -4,12 +4,12 @@ name: Publishing keys – expiry reminder
 # Two pages start workflows from the browser with a fine-grained GitHub key the site owner made:
 #   exams page («نشر جدول الامتحانات»)  -> data/exams/key.json       (at = when it was set up)
 #   screen posts («إعلانات الشاشات»)    -> data/screens/accounts.json tok (at = when it was set up)
-# Both are made with GitHub's page prefilled to 366 days. The keys are encrypted, so their real end date cannot be
-# read here: this check counts from the set-up date and opens an issue 30 days before day 366 (GitHub also emails
-# the owner a week before). Setting the key up again on the page resets the date and the issue can be closed.
+# The keys are encrypted, so their end date is what the owner chose on GitHub, recorded with the key (exp: a date, or
+# «none» = never). A key without exp is counted from its set-up date: 366 days for the exams page (its link prefilled
+# that), 30 (GitHub's default) for the screen posts key, renewed once without a link: that one stopped the page on 10/12/2026. An issue is opened from 14 days before the end (and once it has passed).
 on:
   schedule:
-    - cron: '37 5 * * 1'         # Mondays, 08:37 Amman time
+    - cron: '37 5 * * *'         # every day, 08:37 Amman time
   workflow_dispatch:
 
 permissions:
@@ -33,17 +33,24 @@ jobs:
           lines = []
           for name, path, get in keys:
               try:
-                  at = get(json.load(open(path, encoding="utf-8"))).get("at")
+                  k = get(json.load(open(path, encoding="utf-8")))
               except FileNotFoundError:
                   continue
+              at, exp = k.get("at"), k.get("exp")
               if not at:
                   continue
               start = datetime.datetime.fromisoformat(at.replace("Z", "+00:00"))
-              left = 366 - (now - start).days
-              print(f"::notice::{name}: set up {start.date()}, about {left} days left", flush=True)
-              if left <= 30:
-                  end = (start + datetime.timedelta(days=366)).date()
-                  lines.append(f"- {name}: أُعدّ في {start.date()}، وينتهي نحو {end} (بقي {max(left, 0)} يوماً)")
+              if exp == "none":
+                  print(f"::notice::{name}: set up {start.date()}, never expires", flush=True)
+                  continue
+              # without exp: the exams page's set-up link prefilled 366 days; the screen posts renewal form had no link (30)
+              assumed = 366 if path.startswith("data/exams") else 30
+              end = datetime.date.fromisoformat(exp) if exp else (start + datetime.timedelta(days=assumed)).date()
+              left = (end - now.date()).days
+              guess = "" if exp else f" (مدته غير مسجّلة؛ حُسبت {assumed} يوماً)"
+              print(f"::notice::{name}: set up {start.date()}, ends {end}{'' if exp else f' (assumed {assumed} days)'}, {left} days left", flush=True)
+              if left <= 14:
+                  lines.append(f"- {name}: أُعدّ في {start.date()}، " + (f"وانتهى في {end}" if left < 0 else f"وينتهي في {end} (بقي {left} يوماً)") + guess)
           if lines:
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
                   out.write("due<<EOF\n" + "\n".join(lines) + "\nEOF\n")
@@ -56,5 +63,5 @@ jobs:
         run: |
           title="تجديد مفتاح النشر قبل انتهاء صلاحيته"
           if [ -z "$(gh issue list --state open --search "$title in:title" --json number --jq '.[].number')" ]; then
-            gh issue create --title "$title" --body "$(printf 'مفتاح GitHub الذي تستعمله الصفحة يقترب من نهاية صلاحيته (366 يوماً من إعداده):\n\n%s\n\nللتجديد: افتح الصفحة المذكورة وأعد إعداد المفتاح (دقيقتان). التحديث الساعي وبقية سير العمل لا تتأثر، فهي تستعمل مفتاح GitHub الخاص بكل تشغيل.' "$DUE")"
+            gh issue create --title "$title" --body "$(printf 'مفتاح GitHub الذي تستعمله الصفحة انتهى أو يقترب من نهاية صلاحيته:\n\n%s\n\nللتجديد: افتح الصفحة المذكورة وأعد إعداد المفتاح بالرابط الجاهز (بلا انتهاء، دقيقتان). التحديث الساعي وبقية سير العمل لا تتأثر، فهي تستعمل مفتاح GitHub الخاص بكل تشغيل.' "$DUE")"
           fi

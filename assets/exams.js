@@ -1351,6 +1351,8 @@
         <li>في <b>Permissions</b> اضغط <b>Add permissions</b> واختر <b>Actions</b>، واجعلها <b>Read and write</b>. (لا تختر غيرها.)</li>
         <li>اضغط <b>Generate token</b> ثم <b>Copy</b>، والصق المفتاح هنا:</li></ol>
       <input name="t" class="form-control mb-2" placeholder="github_pat_…" autocomplete="off" spellcheck="false" required>
+      <label class="form-label small mb-1">مدة صلاحيته كما اخترتها في GitHub (Expiration)</label>
+      <select name="x" class="form-select mb-2"><option value="">بلا انتهاء (No expiration) — موصى به</option><option value="366">سنة</option><option value="90">90 يوماً</option><option value="60">60 يوماً</option><option value="30">30 يوماً</option><option value="7">7 أيام</option></select>
       <div class="row g-2"><div class="col-sm-6"><label class="form-label small mb-1">اسم المستخدم (نفس الدخول)</label><input name="u" class="form-control" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" required></div>
       <div class="col-sm-6"><label class="form-label small mb-1">كلمة المرور (نفس الدخول)</label><input name="p" type="password" class="form-control" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" required></div></div>
       <div id="ex-sust" class="small mt-2" hidden></div>
@@ -1363,7 +1365,7 @@
       if (await sha('uopstaff-research|' + u.trim() + '|' + p) !== GATE) return say('text-danger', '<i class="bi bi-exclamation-triangle-fill"></i> اسم المستخدم أو كلمة المرور غير صحيحة');
       if (!/^(github_pat_|ghp_)\w{20,}$/.test(tok)) return say('text-danger', '<i class="bi bi-exclamation-triangle-fill"></i> هذا لا يبدو مفتاح GitHub. انسخه كاملاً (يبدأ بـ github_pat_).');
       btn.disabled = true; say('text-muted', '<span class="spinner-border spinner-border-sm"></span> يحفظ الإعداد…');
-      try { const k = await seal(tok, u, p); await dispatch(tok, 'setkey', JSON.stringify(k));
+      try { const k = await seal(tok, u, p), days = +f.x.value; k.exp = days ? new Date(Date.now() + days * 864e5).toISOString().slice(0, 10) : 'none'; await dispatch(tok, 'setkey', JSON.stringify(k));
         say('text-muted', '<span class="spinner-border spinner-border-sm"></span> تم. يتأكد من وصول الإعداد إلى الموقع (دقيقة تقريباً)…');
         const t0 = Date.now(), ct = k.ct;
         const poll = setInterval(() => liveCheck().then(() => { if (!document.getElementById('ex-sust')) return clearInterval(poll);

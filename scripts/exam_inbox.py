@@ -75,7 +75,11 @@ def from_request(action, data):
         k = json.loads(data)
         if not (isinstance(k, dict) and all(isinstance(k.get(x), str) and re.fullmatch(r"[A-Za-z0-9+/=]{8,}", k[x]) for x in ("salt", "iv", "ct"))):
             raise ValueError("not an encrypted key")
-        write_json(KEY, {"v": 1, "salt": k["salt"], "iv": k["iv"], "ct": k["ct"], "at": str(k.get("at", ""))[:30]})
+        box = {"v": 1, "salt": k["salt"], "iv": k["iv"], "ct": k["ct"], "at": str(k.get("at", ""))[:30]}
+        exp = str(k.get("exp") or "")   # the validity chosen on GitHub: a date, or «none» (never); read by keys-watch.yml
+        if exp == "none" or re.fullmatch(r"\d{4}-\d{2}-\d{2}", exp):
+            box["exp"] = exp
+        write_json(KEY, box)
         return "publishing key saved"
     raise ValueError(f"unknown action {action!r}")
 
