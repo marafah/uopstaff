@@ -26,8 +26,12 @@ jobs:
       - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara >/dev/null
       - run: pip install requests pillow pdfplumber pypdfium2 pytesseract opencv-python-headless
       - name: Staff directory from uop.edu.jo
+        # www.uop.edu.jo sometimes refuses GitHub's machines (10-13/12/2026, 9 failed runs): then the directory
+        # stays as it was and the rest goes on; before, this one step stopped the timetable and everything after it
+        continue-on-error: true
         run: python scripts/update_data.py
       - name: Academic calendar from uop.edu.jo
+        continue-on-error: true
         run: python scripts/update_calendar.py
       - name: Study timetable from edugate.uop.edu.jo
         # the portal's semester is saved in its own folder (data/terms/<id>/), the other semesters stay as kept;
