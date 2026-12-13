@@ -44,7 +44,7 @@ jobs:
                   print(f"::notice::{name}: set up {start.date()}, never expires", flush=True)
                   continue
               # without exp: the exams page's set-up link prefilled 366 days; the screen posts renewal form had no link (30)
-              assumed = 366 if path.startswith("data/exams") else 30
+              assumed = 30   # GitHub's default; both keys made in 2026 turned out to be 30-day keys
               end = datetime.date.fromisoformat(exp) if exp else (start + datetime.timedelta(days=assumed)).date()
               left = (end - now.date()).days
               guess = "" if exp else f" (مدته غير مسجّلة؛ حُسبت {assumed} يوماً)"
