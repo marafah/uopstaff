@@ -20,7 +20,9 @@
   let ACC, DATA, LOGF, BLDS = [], S = null, tab = 'new', draft = null, img = null, edit = null, wait = [], form = null, flash = '';
 
   // ---------------------------------------------------------------- small helpers
-  const noCache = u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : (r.status === 404 ? null : Promise.reject(new Error(r.status)))).catch(e => { if (e.message === '404') return null; throw e; });
+  // a file of the site, fresh; a network drop («Failed to fetch», a slow or filtering network) is tried again twice
+  const noCache = (u, tries = 3) => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : (r.status === 404 ? null : Promise.reject(new Error(r.status))))
+    .catch(e => { if (e.message === '404') return null; if (tries > 1) return new Promise(ok => setTimeout(ok, 1500 * (4 - tries))).then(() => noCache(u, tries - 1)); throw e; });
   const b64 = b => { b = new Uint8Array(b); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
   const unb64 = s => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(s).length + 3) % 4)), c => c.charCodeAt(0));
   const today = () => U.amman().iso;
@@ -716,10 +718,16 @@
     .pp-exs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 1rem; }
     .pp-demo { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; background: #fff3cd; border: 2px dashed #d39e00; border-radius: 12px; padding: .6rem .9rem; margin-bottom: .8rem; }
   </style>`);
-  Promise.all([noCache('data/screens/accounts.json'), noCache('data/screen_posts.json'), U.getJSON('data/timetable.json')]).then(([a, d, tt]) => {
+  // the timetable (1.2 MB) only gives the buildings' names: when it cannot be had, they come from the screens' own data
+  const ttOr = () => U.getJSON('data/timetable.json').catch(() => U.getJSON('data/timetable.json')).catch(() => null);
+  function start() {
+  app.innerHTML = '<div class="text-center text-muted py-5"><div class="spinner-border spinner-border-sm"></div> يُحمَّل…</div>';
+  Promise.all([noCache('data/screens/accounts.json'), noCache('data/screen_posts.json'), ttOr()]).then(([a, d, tt]) => {
     ACC = a; DATA = d || { posts: [], settings: { default: {}, screens: {} }, alert: null };
-    BLDS = [...new Set(tt.sections.map(s => s.building).filter(b => b && !/^-+$/.test(b)))].sort((x, y) => x.localeCompare(y, 'ar'));
-    U.setDays(tt.days);
+    const fromData = () => [...Object.values((a && a.users) || {}).flatMap(x => x.screens || []), ...(DATA.posts || []).flatMap(p => p.screens || []), ...Object.keys((DATA.settings || {}).screens || {})]
+      .filter(k => k && k !== '*' && !k.startsWith('g:') && !PP.LABEL[k]);
+    BLDS = [...new Set(tt ? tt.sections.map(s => s.building).filter(b => b && !/^-+$/.test(b)) : fromData())].sort((x, y) => x.localeCompare(y, 'ar'));
+    if (tt) U.setDays(tt.days);
     const up = $('#pg-updated'); if (up) up.textContent = DEMO ? 'وضع التجربة: لا يُنشر شيء' : 'تُنشر الإعلانات بعد موافقة مسؤول الموقع';
     if (DEMO) {
       DS = BLDS.find(b => /الهندسة/.test(b)) || BLDS[0];
@@ -728,5 +736,13 @@
       S = { u: 'demo', a: ACC.users.demo, demo: true };
     }
     render();
-  }).catch(e => { app.innerHTML = `<div class="alert alert-danger mt-3">تعذّر التحميل (${esc(e.message)}).</div>`; });
+  }).catch(e => {
+    const net = /fetch|network|load failed/i.test(e.message);
+    app.innerHTML = `<div class="alert alert-danger mt-3"><b>تعذّر تحميل بيانات الإعلانات</b> (${esc(e.message)}).
+      ${net ? '<div class="small mt-1">هذا انقطاع في الاتصال بين هذا الجهاز والموقع (شبكة بطيئة أو تحجب marafah.github.io)، لا خلل في الإعلانات نفسها. جرّب مرة أخرى، أو من شبكة أخرى.</div>' : ''}
+      <button class="btn btn-sm btn-maroon mt-2" id="pp-retry"><i class="bi bi-arrow-clockwise"></i> إعادة المحاولة</button></div>`;
+    app.querySelector('#pp-retry').onclick = start;
+  });
+  }
+  start();
 })();
