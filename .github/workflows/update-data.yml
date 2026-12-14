@@ -43,17 +43,32 @@ jobs:
         # any mismatch fails this step only: the previous plans stay, the other updates are still saved
         continue-on-error: true
         run: python scripts/update_study_plans.py
+      - name: The daily part (advisory plans, course descriptions, finance pages) — at most once a day
+        # these read hundreds of pages and PDFs from the university's sites (about 30 minutes); every hour this was
+        # heavy on them, and since 10/12/2026 their servers have refused GitHub's machines. The timetable, study plans,
+        # staff directory and calendar are still read every run; «Run workflow» by hand runs everything.
+        id: daily
+        run: |
+          last=$(cat data/daily_at.txt 2>/dev/null || echo 0); now=$(date +%s)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $((now - last)) -gt $((20 * 3600)) ]; then
+            echo "run=1" >> "$GITHUB_OUTPUT"; echo "$now" > data/daily_at.txt; echo "daily part: runs now"
+          else
+            echo "run=0" >> "$GITHUB_OUTPUT"; echo "daily part: done $(( (now - last) / 3600 )) h ago, next after 20 h"
+          fi
       - name: Advisory study plans from the faculty sites
         # any failure keeps the previous plans; a faculty that cannot be reached keeps what was read before
+        if: steps.daily.outputs.run == '1'
         continue-on-error: true
         run: python scripts/update_advisory.py
       - name: Course descriptions («وصف المواد») from the department pages
         # a file that cannot be downloaded keeps what was read from it before
+        if: steps.daily.outputs.run == '1'
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/update_course_desc.py
       - name: Advisory plans the text reader could not read (scanned pages), read by Claude
+        if: steps.daily.outputs.run == '1'
         # needs the repository secret ANTHROPIC_API_KEY; without it this step does nothing. A reading is published only
         # when every semester adds up to the total printed in the plan.
         continue-on-error: true
@@ -64,6 +79,7 @@ jobs:
         continue-on-error: true
         run: python scripts/update_office_hours.py
       - name: Finance pages from uop.edu.jo (majors and fees, financial Q&A, grants — word for word)
+        if: steps.daily.outputs.run == '1'
         # a part whose official text no longer matches keeps its last good copy and is flagged on the pages
         continue-on-error: true
         run: python scripts/update_finance.py
