@@ -87,7 +87,8 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Update data $(date -u +'%Y-%m-%d %H:%M')"
             # the exams committee may publish the exam timetable while this runs: take their commit first
-            git pull --rebase --autostash -q origin main || true
+            # generated files (changes.json, advisory_plans.json…) touched by both sides: this run's newer copy wins
+            git pull --rebase -X theirs --autostash -q origin main || { git rebase --abort 2>/dev/null; git pull --no-rebase -X ours -q --no-edit origin main; }
             git push
           elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $((45 * 24 * 3600)) ]; then
             # GitHub pauses scheduled workflows after 60 days without repository activity
