@@ -38,7 +38,7 @@
     const [k, label] = when(e, now), mine = myRooms(e), secs = secsOf(e);
     return `<article class="me-card ${k}"><div class="me-date"><b>${wd(e.date)}</b><span>${dm(e.date)}</span><small>${e.date.slice(0, 4)}</small></div>
       <div class="me-b"><div class="me-h"><span class="me-code" dir="ltr">${esc(e.code)}</span><b>${esc(e.name)}</b><span class="me-when ${k}">${label}</span></div>
-        <div class="me-t"><i class="bi bi-clock"></i> <bdi dir="ltr">${e.from} – ${e.to}</bdi><span>· ${esc(e.dept)}</span></div>
+        <div class="me-t"><i class="bi bi-clock"></i> <bdi dir="ltr">${esc(e.from)} – ${esc(e.to)}</bdi><span>· ${esc(e.dept)}</span></div>
         ${mine.length ? `<div class="me-mine"><i class="bi bi-geo-alt-fill"></i> قاعتك: ${mine.map(r => `<b dir="ltr">${esc(r.room)}</b>${r.lab ? ' <small>(مختبر)</small>' : ''}`).join(' أو ')}
           <a class="me-map" href="campus.html?room=${encodeURIComponent(mine[0].room)}"><i class="bi bi-map"></i> أين القاعة؟</a></div>` : ''}
         <div class="me-rooms">${e.rooms.map(r => `<span class="${mine.includes(r) ? 'on' : ''}${r.lab ? ' lab' : ''}"><i class="bi ${r.lab ? 'bi-pc-display' : 'bi-door-open'}"></i> <b dir="ltr">${esc(r.room)}</b>${r.secs && r.secs.length ? `<small>شعبة ${esc(r.secs.join('، '))}</small>` : `<small>${r.n} طالب</small>`}</span>`).join('')}</div>
@@ -57,7 +57,7 @@
       <nav class="me-tabs">${[['mine', 'bi-person-check', 'امتحاناتي', mine.length], ['all', 'bi-calendar-week', 'كل الامتحانات', EX.exams.length], ['ins', 'bi-person-badge', 'المراقبون', ''], ['fac', 'bi-tools', 'الكلية والفنيون', '']].map(([k, ic, t, n]) => `<button class="${tab === k ? 'on' : ''}" data-tab="${k}"><i class="bi ${ic}"></i> ${t}${n !== '' ? ` <span>${n}</span>` : ''}</button>`).join('')}</nav>
       ${tab === 'mine' ? `
         <div class="me-search"><i class="bi bi-search"></i><input id="me-q" type="search" placeholder="أضف مقرراً: اكتب رمزه أو اسمه…" value="${esc(q)}" autocomplete="off">
-          ${hits.length ? `<ul class="me-hits">${hits.map(e => `<li><button data-add="${esc(e.code)}"><b dir="ltr">${esc(e.code)}</b> ${esc(e.name)} <small>${wd(e.date)} ${dm(e.date)} · ${e.from}</small>${ST.codes.includes(e.code) ? ' <i class="bi bi-check2"></i>' : ''}</button></li>`).join('')}</ul>` : q.length >= 2 ? '<ul class="me-hits"><li class="none">لا مقرر بهذا الاسم أو الرمز في جدول الامتحانات</li></ul>' : ''}</div>
+          ${hits.length ? `<ul class="me-hits">${hits.map(e => `<li><button data-add="${esc(e.code)}"><b dir="ltr">${esc(e.code)}</b> ${esc(e.name)} <small>${wd(e.date)} ${dm(e.date)} · ${esc(e.from)}</small>${ST.codes.includes(e.code) ? ' <i class="bi bi-check2"></i>' : ''}</button></li>`).join('')}</ul>` : q.length >= 2 ? '<ul class="me-hits"><li class="none">لا مقرر بهذا الاسم أو الرمز في جدول الامتحانات</li></ul>' : ''}</div>
         ${clash.length ? `<div class="alert alert-danger"><i class="bi bi-exclamation-octagon-fill"></i> تعارض: ${clash.map(e => esc(e.code)).join(' و ')} في الوقت نفسه. راجع لجنة الامتحانات في كليتك.</div>` : ''}
         ${mine.length && ST.icsAt && ST.icsAt < EX.published ? '<div class="alert alert-warning py-2"><i class="bi bi-arrow-repeat"></i> تغيّر جدول الامتحانات بعد آخر إضافة لتقويمك؛ اضغط «أضف إلى تقويم الهاتف» من جديد لتحديث المواعيد والتذكيرات.</div>' : ''}
         ${mine.length ? `<div class="me-acts"><button class="btn btn-sm btn-ex" id="me-ics"><i class="bi bi-bell-fill"></i> أضف إلى تقويم الهاتف مع تذكير</button><button class="btn btn-sm btn-outline-primary" id="me-share"><i class="bi bi-share"></i> مشاركة</button><button class="btn btn-sm btn-outline-secondary" onclick="print()"><i class="bi bi-printer"></i> طباعة</button></div>
@@ -76,8 +76,8 @@
           return who.slice(0, 3).map(n => { const L = EX.exams.flatMap(e => e.rooms.filter(r => (r.proc || []).includes(n)).map(r => ({ e, r }))).sort((a, b) => a.e.date.localeCompare(b.e.date) || toMin(a.e.from) - toMin(b.e.from));
             return `<h3 class="me-day"><b>${esc(U.shortName(n))}</b><small>${L.length} مراقبة · ${new Set(L.map(x => x.e.date)).size} أيام</small></h3>${HASH[n] ? subBtns('p-' + HASH[n].slice(0, 10) + '.ics', 'مراقباتك') : ''}<div class="me-list">${L.map(({ e, r }) => { const [k, label] = when(e, now);
               return `<article class="me-card ${k}"><div class="me-date"><b>${wd(e.date)}</b><span>${dm(e.date)}</span><small>${e.date.slice(0, 4)}</small></div><div class="me-b"><div class="me-h"><span class="me-code" dir="ltr">${esc(e.code)}</span><b>${esc(e.name)}</b><span class="me-when ${k}">${label}</span></div>
-                <div class="me-t"><i class="bi bi-clock"></i> <bdi dir="ltr">${e.from} – ${e.to}</bdi><span>· ${e.ins.includes(n) ? 'امتحان مقررك' : 'مراقبة'}</span></div>
-                <div class="me-mine"><i class="bi bi-geo-alt-fill"></i> القاعة <b dir="ltr">${esc(r.room)}</b> · ${r.n} طالب${(r.proc || []).length > 1 ? ` · مع ${esc(r.proc.filter(x => x !== n).map(U.shortName).join('، '))}` : ''}</div></div></article>`; }).join('')}</div>`; }).join(''); })()}`}
+                <div class="me-t"><i class="bi bi-clock"></i> <bdi dir="ltr">${esc(e.from)} – ${esc(e.to)}</bdi><span>· ${e.ins.includes(n) ? 'امتحان مقررك' : 'مراقبة'}</span></div>
+                <div class="me-mine"><i class="bi bi-geo-alt-fill"></i> القاعة <b dir="ltr">${esc(r.room)}</b> · ${esc(r.n)} طالب${(r.proc || []).length > 1 ? ` · مع ${esc(r.proc.filter(x => x !== n).map(U.shortName).join('، '))}` : ''}</div></div></article>`; }).join('')}</div>`; }).join(''); })()}`}
       <p class="me-note"><i class="bi bi-info-circle"></i> المرجع المعتمد هو ما تعلنه الكلية ولجنة الامتحانات. احضر قبل الموعد بـ15 دقيقة ومعك الهوية الجامعية.</p>`;
     const inp = $('#me-q') || $('#me-aq') || $('#me-iq');
     if (inp && document.activeElement && document.activeElement.dataset.focus === inp.id) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
@@ -98,8 +98,8 @@
       return `<h3 class="me-day ${d === now.iso ? 'today' : ''}"><b>${wd(d)} ${dm(d)}</b>${d === now.iso ? '<span>اليوم</span>' : ''}<small>${list.length} امتحان · ${new Set(list.flatMap(e => e.rooms.map(r => r.room))).size} قاعة</small></h3>
         ${labs.length ? `<div class="me-labs"><i class="bi bi-pc-display"></i> مختبرات تحتاج تجهيزاً: ${labs.map(r => `<b dir="ltr">${esc(r)}</b>`).join(' ')}</div>` : ''}
         <div class="table-responsive"><table class="table table-sm align-middle me-tbl"><thead><tr><th>الوقت</th><th>المقرر</th><th>القاعة</th><th>الطلبة</th><th>المراقبون</th></tr></thead><tbody>
-        ${list.flatMap(e => e.rooms.filter(r => !LABONLY || r.lab).map((r, k) => `<tr class="${r.lab ? 'lab' : ''}">${k ? '<td></td><td></td>' : `<td dir="ltr" class="t">${e.from}–${e.to}</td><td><b dir="ltr">${esc(e.code)}</b> ${esc(e.name)}</td>`}
-          <td><b dir="ltr">${esc(r.room)}</b>${r.lab ? ' <i class="bi bi-pc-display" title="مختبر"></i>' : ''}</td><td>${r.n}</td><td class="small">${esc((r.proc || []).map(U.shortName).join('، '))}</td></tr>`)).join('')}</tbody></table></div>`; }).join('');
+        ${list.flatMap(e => e.rooms.filter(r => !LABONLY || r.lab).map((r, k) => `<tr class="${r.lab ? 'lab' : ''}">${k ? '<td></td><td></td>' : `<td dir="ltr" class="t">${esc(e.from)}–${esc(e.to)}</td><td><b dir="ltr">${esc(e.code)}</b> ${esc(e.name)}</td>`}
+          <td><b dir="ltr">${esc(r.room)}</b>${r.lab ? ' <i class="bi bi-pc-display" title="مختبر"></i>' : ''}</td><td>${esc(r.n)}</td><td class="small">${esc((r.proc || []).map(U.shortName).join('، '))}</td></tr>`)).join('')}</tbody></table></div>`; }).join('');
   }
   let LABONLY = false;
   function ics() {

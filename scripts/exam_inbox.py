@@ -15,9 +15,11 @@ GitHub-page way, "UOPEXAMS1:" + base64(gzip(json))) are still read, newest first
 """
 import base64
 import gzip
+import hashlib
 import json
 import os
 import re
+import time
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 INBOX = os.path.join(ROOT, "data", "exams", "inbox")
@@ -62,6 +64,53 @@ def write_json(path, obj):
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
 
 
+MAX_AGE = 15 * 60 * 1000   # a signed request is good for 15 minutes, once
+
+
+def verify(action, data, sig):
+    """Who may change the exam timetable is decided here, not by the GitHub key that started the workflow: the request
+    must be signed by the committee's signing key (data/exams/key.json «pub», made at set-up with the password). The
+    first set-up on a site without one is signed by the new key itself; after that a set-up needs the current key too."""
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
+    ts, _, s = (sig or "").partition(".")
+    if not ts.isdigit() or not s:
+        raise ValueError("unsigned request")
+    now = int(time.time() * 1000)
+    if not -60000 < now - int(ts) < MAX_AGE:
+        raise ValueError("request too old (or the clock is off)")
+    try:
+        cur = json.load(open(KEY, encoding="utf-8"))
+    except FileNotFoundError:
+        cur = {}
+    if int(ts) <= int(cur.get("seen") or 0):
+        raise ValueError("request already used")
+    pub = cur.get("pub")
+    if not pub:
+        if action != "setkey":
+            raise ValueError("publishing is not set up with a signing key: set it up again on the exams page")
+        pub = json.loads(data).get("pub")
+    raw = base64.b64decode(s)
+    if len(raw) != 64:
+        raise ValueError("bad signature")
+    der = encode_dss_signature(int.from_bytes(raw[:32], "big"), int.from_bytes(raw[32:], "big"))
+    msg = f"{action}\n{ts}\n{hashlib.sha256(data.encode()).hexdigest()}".encode()
+    try:
+        serialization.load_der_public_key(base64.b64decode(pub)).verify(der, msg, ec.ECDSA(hashes.SHA256()))
+    except (InvalidSignature, ValueError) as e:
+        raise ValueError("signature does not match") from e
+    return int(ts)
+
+
+def remember(ts):
+    """the newest request used, so the same signed request cannot be sent twice"""
+    k = json.load(open(KEY, encoding="utf-8"))
+    k["seen"] = ts
+    write_json(KEY, k)
+
+
 def from_request(action, data):
     if action == "publish":
         doc = check(expand(unz(data, "UOPEXAMS2:")))
@@ -75,7 +124,11 @@ def from_request(action, data):
         k = json.loads(data)
         if not (isinstance(k, dict) and all(isinstance(k.get(x), str) and re.fullmatch(r"[A-Za-z0-9+/=]{8,}", k[x]) for x in ("salt", "iv", "ct"))):
             raise ValueError("not an encrypted key")
-        box = {"v": 1, "salt": k["salt"], "iv": k["iv"], "ct": k["ct"], "at": str(k.get("at", ""))[:30]}
+        if not (re.fullmatch(r"[A-Za-z0-9+/=]{100,400}", str(k.get("pub", ""))) and isinstance(k.get("sk"), dict)
+                and all(re.fullmatch(r"[A-Za-z0-9+/=]{8,}", str(k["sk"].get(x, ""))) for x in ("iv", "ct"))):
+            raise ValueError("no signing key in the set-up")
+        box = {"v": 2, "salt": k["salt"], "iv": k["iv"], "ct": k["ct"], "at": str(k.get("at", ""))[:30],
+               "pub": k["pub"], "sk": {"iv": k["sk"]["iv"], "ct": k["sk"]["ct"]}}
         exp = str(k.get("exp") or "")   # the validity chosen on GitHub: a date, or «none» (never); read by keys-watch.yml
         if exp == "none" or re.fullmatch(r"\d{4}-\d{2}-\d{2}", exp):
             box["exp"] = exp
@@ -111,7 +164,10 @@ def main():
     action = os.environ.get("EXAM_ACTION", "").strip()
     if action:
         try:
-            print("exam request:", from_request(action, os.environ.get("EXAM_DATA", "")))
+            data = os.environ.get("EXAM_DATA", "")
+            ts = verify(action, data, os.environ.get("EXAM_SIG", ""))
+            print("exam request:", from_request(action, data))
+            remember(ts)
         except (ValueError, KeyError, IndexError, TypeError, OSError) as e:
             raise SystemExit(f"exam request rejected: {e}")
     else:

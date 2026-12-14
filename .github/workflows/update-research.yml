@@ -54,11 +54,13 @@ jobs:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           WOS_API_KEY: ${{ secrets.WOS_API_KEY }}
           SCHOLAR: ${{ github.event_name == 'push' && '0' || '1' }}
+          # the «only» input reaches the shell as data, never as code (it used to be pasted into the command itself)
+          ONLY: ${{ github.event.inputs.only }}
           QUICK: ${{ github.event_name == 'push' && '1' || '0' }}   # an upload rebuilds quickly; the heavy Scopus steps run weekly   # quick rebuild after an upload; Scholar is refreshed weekly
         run: |
-          if [ -n "${{ github.event.inputs.only }}" ]; then
+          if [ -n "$ONLY" ]; then
             echo "Single-researcher runs are for checking a match; the published data is not changed."
-            python scripts/update_research.py --only "${{ github.event.inputs.only }}"
+            python scripts/update_research.py --only "$ONLY"
             git checkout -- data/research || true
           else
             python scripts/update_research.py

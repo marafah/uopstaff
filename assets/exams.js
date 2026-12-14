@@ -1217,7 +1217,7 @@
   // The workflow (exam-publish.yml → scripts/exam_inbox.py) writes data/exam_schedule.json or removes it.
   const REPO_API = 'https://api.github.com/repos/marafah/uopstaff';
   const WF = REPO_API + '/actions/workflows/exam-publish.yml/dispatches';
-  const MAGIC = 'UOPEXAMS2:', MAXIN = 64000;
+  const MAGIC = 'UOPEXAMS2:', MAXIN = 63500;   // under GitHub's 65 KB, leaving room for the signature
   let LIVE = null;   // what the site shows now (read from the published file)
   let KEYF = null;   // the encrypted publishing key on the site (null = checking, false = not set up)
   let WATCH = null;
@@ -1253,18 +1253,29 @@
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode('uopstaff-exams-publish|' + u.trim() + '|' + p), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
   }
+  // the GitHub key only starts the workflow; what the workflow does is decided by a signature: a signing key (ECDSA P-256)
+  // made at set-up, kept on the site encrypted with the same password (sk), its public half beside it (pub). The workflow
+  // refuses a request that is not signed by it, or is more than 15 minutes old, or was already used (scripts/exam_inbox.py)
   async function seal(tok, u, p) {
-    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aesKey(u, p, salt), new TextEncoder().encode(tok));
-    return { v: 1, salt: b64u8(salt), iv: b64u8(iv), ct: b64u8(new Uint8Array(ct)), at: new Date().toISOString() };
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iv2 = crypto.getRandomValues(new Uint8Array(12));
+    const aes = await aesKey(u, p, salt), ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, new TextEncoder().encode(tok));
+    const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    const skct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, aes, await crypto.subtle.exportKey('pkcs8', kp.privateKey));
+    return { v: 2, salt: b64u8(salt), iv: b64u8(iv), ct: b64u8(new Uint8Array(ct)), at: new Date().toISOString(),
+      pub: b64u8(new Uint8Array(await crypto.subtle.exportKey('spki', kp.publicKey))), sk: { iv: b64u8(iv2), ct: b64u8(new Uint8Array(skct)) }, _sk: kp.privateKey };
   }
   async function unseal(k, u, p) {
-    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8b64(k.iv) }, await aesKey(u, p, u8b64(k.salt)), u8b64(k.ct));
-    return new TextDecoder().decode(pt);
+    const aes = await aesKey(u, p, u8b64(k.salt));
+    const tok = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8b64(k.iv) }, aes, u8b64(k.ct)));
+    const sk = k.sk ? await crypto.subtle.importKey('pkcs8', await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8b64(k.sk.iv) }, aes, u8b64(k.sk.ct)), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']) : null;
+    return { tok, sk };
   }
-  const dispatch = (tok, action, data) => fetch(WF, { method: 'POST', headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
-    body: JSON.stringify({ ref: 'main', inputs: { action, data: data || '' } }) }).then(r => { if (r.status === 204) return true;
-      throw new Error(r.status === 401 ? 'expired' : r.status === 403 || r.status === 404 ? 'denied' : 'http ' + r.status); });
+  const dispatch = async (tok, action, data, sk) => {
+    const ts = String(Date.now()), msg = action + '\n' + ts + '\n' + await sha(data || '');
+    const sig = sk ? b64u8(new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, sk, new TextEncoder().encode(msg)))) : '';
+    return fetch(WF, { method: 'POST', headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+    body: JSON.stringify({ ref: 'main', inputs: { action, data: data || '', sig: ts + '.' + sig } }) }).then(r => { if (r.status === 204) return true;
+      throw new Error(r.status === 401 ? 'expired' : r.status === 403 || r.status === 404 ? 'denied' : 'http ' + r.status); }); };
   const keyErr = e => e.message === 'expired' ? 'مفتاح النشر منتهي الصلاحية أو أُلغي. يحتاج صاحب الموقع إلى «إعداد النشر» من جديد (دقيقتان).'
     : e.message === 'denied' ? 'مفتاح النشر لا يملك صلاحية تشغيل النشر. يحتاج صاحب الموقع إلى «إعداد النشر» من جديد.' : 'تعذّر الاتصال بـ GitHub. تأكد من الإنترنت وحاول مرة أخرى.';
   function pubPanel() {
@@ -1306,7 +1317,9 @@
   async function keyFor(u, p) {
     await liveCheck();
     if (!KEYF) throw new Error('nokey');
-    try { return await unseal(KEYF, u, p); } catch (e) { throw new Error('nokey'); }
+    let r; try { r = await unseal(KEYF, u, p); } catch (e) { throw new Error('nokey'); }
+    if (!r.sk) throw new Error('nokey');   // a set-up from before signatures: set up again
+    return r;
   }
   const noKeyHtml = '<div class="alert alert-warning mb-0"><i class="bi bi-gear"></i> النشر لم يُعدّ بعد على هذا الموقع (أو تغيّرت كلمة المرور منذ إعداده). يحتاج صاحب الموقع إلى «إعداد النشر» مرة واحدة — دقيقتان فقط.<div class="mt-2"><button class="btn btn-sm btn-ex" data-gosetup>إعداد النشر الآن</button></div></div>';
   function progress(title, msg) {
@@ -1318,11 +1331,11 @@
     const doc0 = pubDoc();
     approve('النشر', `سيُنشر <b>${esc(doc0.title)}</b> (${doc0.exams.length} امتحاناً) على شاشات المباني وصفحة «امتحاناتي».${S.approved ? ` النسخة المعتمدة: ${esc(S.approved)}.` : ' <span class="text-danger">هذه النسخة مسودة غير معتمدة</span> (يمكنك اعتمادها من «الحفظ والاعتماد» أولاً).'}`, async (u, p, fail) => {
       const doc = pubDoc(); let tok, data;
-      try { tok = await keyFor(u, p); } catch (e) { const b = document.getElementById('pgModalB'); b.innerHTML = noKeyHtml; b.onclick = ev => { if (ev.target.closest('[data-gosetup]')) setupDlg(); }; return; }
+      let sk; try { ({ tok, sk } = await keyFor(u, p)); } catch (e) { const b = document.getElementById('pgModalB'); b.innerHTML = noKeyHtml; b.onclick = ev => { if (ev.target.closest('[data-gosetup]')) setupDlg(); }; return; }
       try { data = await pack(doc); } catch (e) { return fail('هذا المتصفح لا يدعم النشر. استخدم Chrome أو Edge حديثاً.'); }
       if (data.length > MAXIN) return fail(`الجدول كبير جداً لنشره دفعة واحدة (${Math.round(data.length / 1000)} ألف حرف). انشر كل مجموعة كليات على حدة.`);
       progress('<i class="bi bi-cloud-arrow-up-fill"></i> نشر الجدول', 'يُنشر الجدول… (دقيقة إلى دقيقتين)');
-      dispatch(tok, 'publish', data).then(() => {
+      dispatch(tok, 'publish', data, sk).then(() => {
         S.pub = { at: doc.published, sig: sig(doc), title: doc.title, n: doc.exams.length };
         watch(L => L && L.id === doc.id, 'ex-pubst', `<i class="bi bi-check-circle-fill"></i> <b>نُشر الجدول</b> (${doc.exams.length} امتحاناً). يظهر على شاشات المباني خلال 3 دقائق.
           <div class="d-flex flex-wrap gap-2 mt-2"><a class="btn btn-sm btn-outline-primary" href="screen.html?b=exams" target="_blank"><i class="bi bi-display"></i> شاشة الامتحانات</a><a class="btn btn-sm btn-outline-primary" href="myexams.html" target="_blank"><i class="bi bi-phone"></i> «امتحاناتي»</a></div>`);
@@ -1332,10 +1345,10 @@
   // take the timetable off the screens and the students' page
   function unpublish(after) {
     approve('إزالة الجدول من الشاشات', 'سيُزال الجدول المنشور من شاشات المباني وصفحة «امتحاناتي»، وتعود الشاشات إلى عرض المحاضرات.', async (u, p) => {
-      let tok;
-      try { tok = await keyFor(u, p); } catch (e) { const b = document.getElementById('pgModalB'); b.innerHTML = noKeyHtml; b.onclick = ev => { if (ev.target.closest('[data-gosetup]')) setupDlg(); }; return; }
+      let tok, sk;
+      try { ({ tok, sk } = await keyFor(u, p)); } catch (e) { const b = document.getElementById('pgModalB'); b.innerHTML = noKeyHtml; b.onclick = ev => { if (ev.target.closest('[data-gosetup]')) setupDlg(); }; return; }
       progress('<i class="bi bi-cloud-slash"></i> إزالة الجدول', 'يُزال الجدول من الشاشات…');
-      dispatch(tok, 'unpublish').then(() => { S.pub = null; if (after) after();
+      dispatch(tok, 'unpublish', '', sk).then(() => { S.pub = null; if (after) after();
         watch(L => L === false, 'ex-pubst', '<i class="bi bi-check-circle-fill"></i> <b>أُزيل الجدول.</b> تعود الشاشات إلى المحاضرات خلال 3 دقائق.');
       }).catch(e => { const b = document.getElementById('ex-pubst'); if (b) { b.className = 'ex-pubst'; b.innerHTML = '<i class="bi bi-x-octagon-fill text-danger"></i> ' + keyErr(e); } });
     });
@@ -1365,7 +1378,11 @@
       if (await sha('uopstaff-research|' + u.trim() + '|' + p) !== GATE) return say('text-danger', '<i class="bi bi-exclamation-triangle-fill"></i> اسم المستخدم أو كلمة المرور غير صحيحة');
       if (!/^(github_pat_|ghp_)\w{20,}$/.test(tok)) return say('text-danger', '<i class="bi bi-exclamation-triangle-fill"></i> هذا لا يبدو مفتاح GitHub. انسخه كاملاً (يبدأ بـ github_pat_).');
       btn.disabled = true; say('text-muted', '<span class="spinner-border spinner-border-sm"></span> يحفظ الإعداد…');
-      try { const k = await seal(tok, u, p), days = +f.x.value; k.exp = days ? new Date(Date.now() + days * 864e5).toISOString().slice(0, 10) : 'none'; await dispatch(tok, 'setkey', JSON.stringify(k));
+      try { const k = await seal(tok, u, p), days = +f.x.value; k.exp = days ? new Date(Date.now() + days * 864e5).toISOString().slice(0, 10) : 'none';
+        // a new set-up is signed by the current signing key when the site has one (so a stolen GitHub key cannot replace it)
+        let signer = k._sk; delete k._sk;
+        if (KEYF && KEYF.pub) { try { const old = await unseal(KEYF, u, p); if (old.sk) signer = old.sk; } catch (e2) { btn.disabled = false; return say('text-danger', '<i class="bi bi-exclamation-triangle-fill"></i> الإعداد الحالي على الموقع لا يُفتح بكلمة المرور هذه. يحتاج صاحب الموقع إلى حذف data/exams/key.json من المستودع ثم الإعداد من جديد.'); } }
+        await dispatch(tok, 'setkey', JSON.stringify(k), signer);
         say('text-muted', '<span class="spinner-border spinner-border-sm"></span> تم. يتأكد من وصول الإعداد إلى الموقع (دقيقة تقريباً)…');
         const t0 = Date.now(), ct = k.ct;
         const poll = setInterval(() => liveCheck().then(() => { if (!document.getElementById('ex-sust')) return clearInterval(poll);
