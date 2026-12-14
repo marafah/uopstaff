@@ -38,7 +38,7 @@ jobs:
       - name: Save the result
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/research/regulations/sources.json
           if ! git diff --cached --quiet; then
             git commit -m "Research regulations checked $(date -u +%Y-%m-%d)"
