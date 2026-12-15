@@ -1,6 +1,11 @@
 /* Shared pieces for the instructor, planner, now and trends pages (same data and look as the timetable page). */
 window.UOP = (function () {
   'use strict';
+  // clickjacking: the pages where one signs in or publishes are never shown inside another site's frame
+  if (window.top !== window.self && /\/(screen-posts|exams|research|finance)[^/]*\.html$/.test(location.pathname)) {
+    document.documentElement.style.display = 'none';
+    try { window.top.location = window.self.location.href; } catch (e) { /* a frame that blocks it: the page stays hidden */ }
+  }
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');

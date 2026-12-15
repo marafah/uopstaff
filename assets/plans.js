@@ -359,7 +359,7 @@
     U.download(t.name.replace(/\s+/g, '_') + '.csv', '﻿' + [t.head].concat(t.rows).map(r => r.map(q).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
   }
   function loadXLSX() {
-    return window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    return window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.integrity = 'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   }
   function exportXLSX() {
     loadXLSX().then(() => {

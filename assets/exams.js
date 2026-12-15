@@ -1001,7 +1001,7 @@
       stats: [['مقرراً', C.length], ['مقعد امتحان', C.reduce((a, c) => a + c.students, 0)], ['يوماً', DAYS.length], ['تعارض', st.clash]],
       sections: outData().map(printSec), note: 'أُعدّ الجدول بأداة «جدول الامتحانات» في بوصلة البترا؛ القاعات والمراقبون مقترحة وتُعتمد من لجنة الامتحانات.', qr: false });
   }
-  const loadXLSX = () => window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const loadXLSX = () => window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js'; s.integrity = 'sha384-OUW9euuUyxyHcAhTqbhI+Iyb8LMssXt/cpz0yXhs9UWG2/R/uaWdakx/4cfww7Vb'; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   // Excel: a cover/matrix sheet (days × periods) and one sheet per table, laid out like an official timetable
   // Excel's print setup (the library cannot write it): every sheet on A4 landscape, fitted to one page wide, centred, with its
   // header row repeated on each printed page. The written file is opened, its sheets and workbook amended, and zipped again.
@@ -1305,14 +1305,18 @@
     U.modal('<i class="bi bi-shield-lock-fill"></i> موافقة على ' + what, `<form id="ex-apf" autocomplete="on">
       <p class="mb-2">${info}</p>
       <div class="row g-2"><div class="col-sm-6"><label class="form-label small mb-1">اسم المستخدم</label><input name="u" class="form-control" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" required></div>
-      <div class="col-sm-6"><label class="form-label small mb-1">كلمة المرور</label><input name="p" type="password" class="form-control" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" required></div></div>
+      <div class="col-sm-6"><label class="form-label small mb-1">كلمة مرور النشر</label><input name="p" type="password" class="form-control" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" required></div></div>
       <div class="text-danger small mt-2" id="ex-aperr" hidden></div>
       <button class="btn btn-ex w-100 mt-3" type="submit"><i class="bi bi-check2-circle"></i> أوافق على ${what}</button></form>`);
     const f = document.getElementById('ex-apf'), err = document.getElementById('ex-aperr'); setTimeout(() => f.u.focus(), 300);
     const fail = m => { err.hidden = false; err.innerHTML = '<i class="bi bi-exclamation-triangle-fill"></i> ' + m; f.querySelector('[type=submit]').disabled = false; };
     f.onsubmit = async e => { e.preventDefault(); err.hidden = true;
-      if (await sha('uopstaff-research|' + f.u.value.trim() + '|' + f.p.value) !== GATE) { fail('اسم المستخدم أو كلمة المرور غير صحيحة'); f.p.value = ''; f.p.focus(); return; }
-      f.querySelector('[type=submit]').disabled = true; then(f.u.value, f.p.value, fail); };
+      // the publishing password is its own (set at «إعداد النشر»): it is checked by opening the key on the site, slowly
+      // (310,000 rounds), never against the site's sign-in hash, which is fast to guess from the page
+      f.querySelector('[type=submit]').disabled = true;
+      await liveCheck().catch(() => {});
+      if (KEYF && KEYF.sk) { try { await unseal(KEYF, f.u.value, f.p.value); } catch (e2) { fail('اسم المستخدم أو كلمة مرور النشر غير صحيحة'); f.p.value = ''; f.p.focus(); return; } }
+      then(f.u.value, f.p.value, fail); };
   }
   async function keyFor(u, p) {
     await liveCheck();
@@ -1366,8 +1370,10 @@
       <input name="t" class="form-control mb-2" placeholder="github_pat_…" autocomplete="off" spellcheck="false" required>
       <label class="form-label small mb-1">مدة صلاحيته كما اخترتها في GitHub (Expiration)</label>
       <select name="x" class="form-select mb-2"><option value="">بلا انتهاء (No expiration) — موصى به</option><option value="366">سنة</option><option value="90">90 يوماً</option><option value="60">60 يوماً</option><option value="30">30 يوماً</option><option value="7">7 أيام</option></select>
-      <div class="row g-2"><div class="col-sm-6"><label class="form-label small mb-1">اسم المستخدم (نفس الدخول)</label><input name="u" class="form-control" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" required></div>
-      <div class="col-sm-6"><label class="form-label small mb-1">كلمة المرور (نفس الدخول)</label><input name="p" type="password" class="form-control" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" required></div></div>
+      <div class="row g-2"><div class="col-sm-6"><label class="form-label small mb-1">اسم المستخدم للنشر</label><input name="u" class="form-control" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" required></div>
+      <div class="col-sm-6"><label class="form-label small mb-1">كلمة مرور النشر (جديدة، 12 حرفاً على الأقل، غير كلمة الدخول)</label><input name="p" type="password" class="form-control" minlength="12" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" required></div></div>
+      <div class="mt-2"><label class="form-label small mb-1">أعد كتابة كلمة مرور النشر</label><input name="p2" type="password" class="form-control" autocomplete="new-password" dir="ltr" required>
+        <div class="form-text">تحفظها اللجنة وحدها. تفتح مفتاح النشر وتوقّع كل نشر، ولا تُرسَل إلى أي مكان.</div></div>
       <div id="ex-sust" class="small mt-2" hidden></div>
       <button class="btn btn-ex w-100 mt-3" type="submit"><i class="bi bi-check2-circle"></i> حفظ الإعداد</button>
       <p class="small text-muted mt-2 mb-0"><i class="bi bi-shield-lock"></i> المفتاح يُحفظ على الموقع مشفّراً بكلمة المرور، ولا يُحفظ على هذا الجهاز. يستطيع فقط تشغيل النشر، ولا يعدّل أي ملف في الموقع.</p></form>`);
@@ -1375,7 +1381,8 @@
     const say = (cls, m) => { st.hidden = false; st.className = 'small mt-2 ' + cls; st.innerHTML = m; };
     f.onsubmit = async e => { e.preventDefault();
       const tok = f.t.value.trim(), u = f.u.value, p = f.p.value;
-      if (await sha('uopstaff-research|' + u.trim() + '|' + p) !== GATE) return say('text-danger', '<i class="bi bi-exclamation-triangle-fill"></i> اسم المستخدم أو كلمة المرور غير صحيحة');
+      if (await sha('uopstaff-research|' + u.trim() + '|' + p) === GATE) return say('text-danger', '<i class="bi bi-exclamation-triangle-fill"></i> اختر لنشر الامتحانات كلمة مرور <b>غير</b> كلمة دخول الموقع.');
+      if (p.length < 12 || p !== f.p2.value) return say('text-danger', '<i class="bi bi-exclamation-triangle-fill"></i> كلمة مرور النشر: 12 حرفاً على الأقل، ومكتوبة مرتين متطابقتين.');
       if (!/^(github_pat_|ghp_)\w{20,}$/.test(tok)) return say('text-danger', '<i class="bi bi-exclamation-triangle-fill"></i> هذا لا يبدو مفتاح GitHub. انسخه كاملاً (يبدأ بـ github_pat_).');
       btn.disabled = true; say('text-muted', '<span class="spinner-border spinner-border-sm"></span> يحفظ الإعداد…');
       try { const k = await seal(tok, u, p), days = +f.x.value; k.exp = days ? new Date(Date.now() + days * 864e5).toISOString().slice(0, 10) : 'none';

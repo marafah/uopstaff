@@ -60,7 +60,7 @@
   // ---------------------------------------------------------------- graph view
   let d3p = null;
   const loadD3 = () => window.d3 ? Promise.resolve() : (d3p = d3p || new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'; s.onload = ok; s.onerror = () => no(new Error('d3')); document.head.appendChild(s); }));
+    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'; s.integrity = 'sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i'; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = () => no(new Error('d3')); document.head.appendChild(s); }));
   function graphShell(list) {
     return `<div class="og-wrap" id="og-wrap"><div class="og-tools no-print">
         <div class="og-crumb" id="og-crumb"></div>

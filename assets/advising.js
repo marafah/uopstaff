@@ -1777,7 +1777,7 @@
     let rows = [];
     try {
       if (/\.xlsx?$/i.test(file.name)) {
-        if (!root.XLSX) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; sc.onload = ok; sc.onerror = () => no(new Error('تعذّر تحميل قارئ Excel')); document.head.appendChild(sc); });
+        if (!root.XLSX) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; sc.integrity = 'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'; sc.crossOrigin = 'anonymous'; sc.onload = ok; sc.onerror = () => no(new Error('تعذّر تحميل قارئ Excel')); document.head.appendChild(sc); });
         const wb = root.XLSX.read(await file.arrayBuffer(), { type: 'array' });
         wb.SheetNames.forEach(n => { rows = rows.concat(root.XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: false })); });
       } else {
