@@ -1,5 +1,5 @@
 {
-"updated": "2026-11-30T11:44:56Z",
+"updated": "2026-12-15T04:57:02Z",
 "source": "https://www.uop.edu.jo/Ar/MoreAbout/Documents/OrganizationalStructure.pdf",
 "revision": "Rev.E",
 "revision_date": "2023-12-20",
@@ -171,7 +171,7 @@
 "kind": "president",
 "unit": {
 "id": "universitypresident",
-"name": "رئاسة الجامعة",
+"name": "",
 "count": 4,
 "academic": 0
 },
@@ -696,7 +696,7 @@
 "kind": "unit",
 "unit": {
 "id": "qualityassuranceplanning",
-"name": "وحدة ضمان الجودة",
+"name": "",
 "count": 3,
 "academic": 0
 },
@@ -1640,7 +1640,7 @@
 "kind": "clinic",
 "unit": {
 "id": "nutritionclinic",
-"name": "مركز الابحاث والتثقيف التغذوي",
+"name": "",
 "count": 3,
 "academic": 0
 },
@@ -1815,7 +1815,7 @@
 "kind": "other",
 "unit": {
 "id": "petranursery",
-"name": "حضانة جامعة البترا",
+"name": "",
 "count": 8,
 "academic": 0
 },
@@ -2037,7 +2037,7 @@
 "kind": "other",
 "unit": {
 "id": "uoplibrary",
-"name": "مكتبة البترا",
+"name": "",
 "count": 9,
 "academic": 0
 },
@@ -2055,7 +2055,7 @@
 "kind": "center",
 "unit": {
 "id": "continuingeducationcenter",
-"name": "مركز التعليم المستمر وخدمة المجتمع",
+"name": "",
 "count": 2,
 "academic": 0
 },
@@ -2096,7 +2096,7 @@
 "kind": "deanship",
 "unit": {
 "id": "studentsaffairs",
-"name": "عمادة شؤون الطلبة",
+"name": "",
 "count": 16,
 "academic": 0
 },
@@ -2264,7 +2264,7 @@
 "kind": "deanship",
 "unit": {
 "id": "admissionsandregistration",
-"name": "عمادة القبول والتسجيل",
+"name": "",
 "count": 9,
 "academic": 0
 },
@@ -2377,7 +2377,7 @@
 "kind": "department",
 "unit": {
 "id": "financedepartment",
-"name": "دائرة الشؤون المالية",
+"name": "",
 "count": 12,
 "academic": 0
 },
@@ -2456,7 +2456,7 @@
 "kind": "department",
 "unit": {
 "id": "hrd",
-"name": "دائرة الموارد البشرية",
+"name": "",
 "count": 4,
 "academic": 0
 },
@@ -2486,7 +2486,7 @@
 "kind": "center",
 "unit": {
 "id": "healthcarecenter",
-"name": "المركز الصحي",
+"name": "",
 "count": 8,
 "academic": 0
 },
@@ -2512,7 +2512,7 @@
 "kind": "center",
 "unit": {
 "id": "computercenter",
-"name": "مركز الحاسوب والمعلومات والسيطرة",
+"name": "",
 "count": 14,
 "academic": 0
 },
@@ -2616,7 +2616,7 @@
 "kind": "department",
 "unit": {
 "id": "procurementsuppliesdepartment",
-"name": "دائرة اللوازم والمشتريات",
+"name": "",
 "count": 5,
 "academic": 0
 },
@@ -2672,7 +2672,7 @@
 "kind": "department",
 "unit": {
 "id": "generalservicesdepartment",
-"name": "دائرة الخدمات العامة",
+"name": "",
 "count": 5,
 "academic": 0
 },
@@ -2758,11 +2758,5 @@
 }
 ]
 },
-"not_in_chart": [
-{
-"id": "petraclub",
-"name": "نادي جامعة البترا",
-"count": 1
-}
-]
+"not_in_chart": []
 }
