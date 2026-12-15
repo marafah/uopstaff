@@ -18,6 +18,12 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    # the university's servers refuse GitHub's machines: with these two secrets set, *.uop.edu.jo is read through
+    # the site's Cloudflare Worker (relay/worker.js, scripts/relay/sitecustomize.py); without them, directly as before
+    env:
+      PYTHONPATH: scripts/relay
+      UOP_RELAY: ${{ secrets.UOP_RELAY }}
+      UOP_RELAY_KEY: ${{ secrets.UOP_RELAY_KEY }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
