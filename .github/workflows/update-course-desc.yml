@@ -19,12 +19,12 @@ jobs:
   read:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
           python-version: "3.12"
       - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara >/dev/null
-      - run: pip install requests pdfplumber pypdfium2 pillow pytesseract
+      - run: pip install requests==2.34.2 pdfplumber==0.11.11 pypdfium2==5.15.2 pillow==13.0.0 pytesseract==0.3.13
       - run: python scripts/update_course_desc.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

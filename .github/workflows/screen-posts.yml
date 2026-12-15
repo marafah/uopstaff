@@ -21,16 +21,16 @@ jobs:
   apply:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
           # only what the request needs (the posts, the accounts, the timetable's buildings, the script): seconds, not the whole site
           sparse-checkout: |
             data
             scripts
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
           python-version: "3.12"
-      - run: pip install -q cryptography pillow
+      - run: pip install -q cryptography==51.0.1 pillow==13.0.0
       - name: Apply the request and publish
         # the request reaches the script only as a variable, never as shell text. Several requests may run at the
         # same time: each one is applied again on the newest copy until its push goes through.

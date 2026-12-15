@@ -64,6 +64,7 @@ def ai_text(names, key):
         return ""
     AI_USED[0] += 1
     t = re.sub(r"\s+", " ", "".join(b.get("text", "") for b in r.json().get("content", []))).strip()
+    t = re.sub(r"[<>\u202a-\u202e\u2066-\u2069]", "", t)[:3000]   # plain text only, bounded (a file may carry instructions to the model)
     AI_CACHE[key] = t
     return t
 LABEL = re.compile(r"وصف|description", re.I)

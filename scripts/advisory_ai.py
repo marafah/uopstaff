@@ -83,19 +83,33 @@ def ask(images):
     return json.loads(m.group(0)) if m else {"plans": []}
 
 
+def clean(v, n):
+    """text read by the model from a file the university published: kept as plain text of a bounded size, never
+    markup, whatever the file may have asked the model to write (prompt injection)"""
+    return re.sub(r"[<>\x00-\x1f\u202a-\u202e\u2066-\u2069]", "", str(v or "")).strip()[:n]
+
+
+def hours_of(v):
+    try:
+        h = int(v)
+    except (TypeError, ValueError):
+        return 0
+    return h if 0 <= h <= 20 else 0
+
+
 def to_read(plan):
     """the reply in the shape of data/advisory_plans.json «reads»; None unless every printed semester total matches"""
     years, checks, bad = [], [], []
     for y in plan.get("years") or []:
         terms = []
         for t in y.get("terms") or []:
-            cs = [{"code": str(c.get("code") or "").strip(), "name": (c.get("name") or "").strip(),
-                   "prereq": "" if str(c.get("prereq") or "").strip() in ("-", "—", "–") else str(c.get("prereq") or "").strip(),
-                   "mark": "", "hours": c.get("hours") or 0} for c in t.get("courses") or [] if (c.get("name") or c.get("code"))]
+            cs = [{"code": re.sub(r"[^0-9A-Za-z\-]", "", str(c.get("code") or ""))[:15], "name": clean(c.get("name"), 160),
+                   "prereq": "" if str(c.get("prereq") or "").strip() in ("-", "—", "–") else clean(c.get("prereq"), 120),
+                   "mark": "", "hours": hours_of(c.get("hours"))} for c in (t.get("courses") or []) if isinstance(c, dict) and (c.get("name") or c.get("code"))]
             if not cs:
                 continue
             read = sum(c["hours"] or 0 for c in cs)
-            printed = t.get("hours")
+            printed = hours_of(t.get("hours")) if t.get("hours") is not None else None
             if printed is not None:
                 checks.append({"year": y.get("year"), "term": t.get("term"), "printed": printed, "read": read})
                 if printed != read:

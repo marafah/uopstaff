@@ -19,12 +19,12 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
           python-version: "3.12"
       - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara >/dev/null
-      - run: pip install requests pillow pdfplumber pypdfium2 pytesseract opencv-python-headless
+      - run: pip install requests==2.34.2 pillow==13.0.0 pdfplumber==0.11.11 pypdfium2==5.15.2 pytesseract==0.3.13 opencv-python-headless==5.1.0.95
       - name: Staff directory from uop.edu.jo
         # www.uop.edu.jo sometimes refuses GitHub's machines (10-13/12/2026, 9 failed runs): then the directory
         # stays as it was and the rest goes on; before, this one step stopped the timetable and everything after it
