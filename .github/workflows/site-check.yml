@@ -1,0 +1,18 @@
+name: Site check (pages load the latest scripts)
+
+on:
+  push:
+    branches: [main]
+    paths: ["*.html", "assets/*.js", "assets/*.css"]
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          fetch-depth: 0   # the date each file last changed
+      - run: python3 scripts/check_versions.py
