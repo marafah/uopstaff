@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-17T13:14:41Z",
-"checked": "2026-12-17T13:14:41Z",
+"updated": "2026-12-17T15:25:09Z",
+"checked": "2026-12-17T15:25:09Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1530,
@@ -25753,7 +25753,7 @@
 "department": "العلوم التربوية / التربية الرياضية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -25790,7 +25790,7 @@
 "department": "العلوم التربوية / التربية الرياضية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -26111,7 +26111,7 @@
 "department": "العلوم التربوية / التربية الرياضية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 9,
 "meetings": [
 {
@@ -28814,7 +28814,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -30346,14 +30346,14 @@
 "time": "[ 22:00_23:00 ] ح الكتروني كامل ث الكتروني كامل",
 "room": "0",
 "section": "6",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. هنادي عدي شاكر الشاكر",
 "building": "-",
 "faculty": "الصيدلة والعلوم الطبية",
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 8,
+"registered": 9,
 "capacity": 9,
 "meetings": [
 {
@@ -34751,7 +34751,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 9,
+"registered": 8,
 "capacity": 30,
 "meetings": [
 {
@@ -36691,7 +36691,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -44693,7 +44693,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 80,
 "meetings": [
 {
@@ -44817,7 +44817,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 4,
+"registered": 3,
 "capacity": 80,
 "meetings": [
 {
@@ -47576,7 +47576,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 30,
 "meetings": [
 {
