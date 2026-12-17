@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-12-17T07:48:40Z",
+"updated": "2026-12-17T13:14:41Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -692,7 +692,7 @@
 {
 "id": "55cca8ffdc",
 "name": "ا.د. عبد العزيز احمد عارف الشرباتي",
-"sections": 2,
+"sections": 3,
 "department": "ادارة الأعمال",
 "faculty": "العلوم الادارية والمالية",
 "email": "abdelaziz.sharabati@uop.edu.jo",
@@ -1821,7 +1821,7 @@
 {
 "id": "b03a9240bf",
 "name": "د. رامي حسن محمود الجبور",
-"sections": 3,
+"sections": 4,
 "department": "ادارة الأعمال",
 "faculty": "العلوم الادارية والمالية",
 "email": "rami.aljbour@uop.edu.jo",
@@ -2011,7 +2011,7 @@
 {
 "id": "40b048f0f1",
 "name": "د. سامي محمد محمود الوقاد",
-"sections": 5,
+"sections": 6,
 "department": "العلوم المالية والمصرفية",
 "faculty": "العلوم الادارية والمالية",
 "email": "swaqqad@uop.edu.jo",
@@ -3227,7 +3227,7 @@
 {
 "id": "68713c4040",
 "name": "د. محمد احمد محمد علقم",
-"sections": 4,
+"sections": 3,
 "department": "المحاسبة",
 "faculty": "العلوم الادارية والمالية",
 "email": "malqam@uop.edu.jo",
@@ -3634,7 +3634,7 @@
 {
 "id": "40b0491bc8",
 "name": "د. محي الدين يحيى توفيق القطب",
-"sections": 3,
+"sections": 4,
 "department": "ادارة الأعمال",
 "faculty": "العلوم الادارية والمالية",
 "email": "malqutop@uop.edu.jo",
@@ -3786,7 +3786,7 @@
 {
 "id": "13df9dd3f7",
 "name": "د. منال راشد عبد الرحيم طقاطقة",
-"sections": 3,
+"sections": 4,
 "department": "ادارة الأعمال",
 "faculty": "العلوم الادارية والمالية",
 "email": "manal.taqatqa@uop.edu.jo",
@@ -4147,7 +4147,7 @@
 {
 "id": "37366d099a",
 "name": "د. نضال امين عبدالفتاح الصالحي",
-"sections": 3,
+"sections": 4,
 "department": "ادارة الأعمال",
 "faculty": "العلوم الادارية والمالية",
 "email": "nidal.alsalhi@uop.edu.jo",
@@ -5219,7 +5219,7 @@
 {
 "id": "38cdf1f763",
 "name": "م. عرين محجوب خليفة الزعبي",
-"sections": 4,
+"sections": 5,
 "department": "ادارة الأعمال",
 "faculty": "العلوم الادارية والمالية",
 "email": "areen.alzubi@uop.edu.jo",
