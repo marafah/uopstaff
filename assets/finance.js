@@ -178,7 +178,7 @@
       fac: `<div class="fn-facs">${byFac()}</div>`, compare: compare() }[st.view] || '';
     $('#fn-fees').innerHTML = `
       ${kpis([[D.programs.length, 'برنامجاً مطروحاً', 'bi-collection'], [bach.length, 'بكالوريوس', 'bi-mortarboard', 'good', `من ${Math.min(...pr(bach))} إلى ${Math.max(...pr(bach))} دينار للساعة`],
-        [mas.length, 'ماجستير', 'bi-award', 'warn', `من ${Math.min(...pr(mas))} إلى ${Math.max(...pr(mas))} دينار للساعة`], [D.fixed.items[0].regular + D.fixed.items[1].regular, 'تسجيل وخدمات لكل فصل اعتيادي', 'bi-receipt', '', 'غير مستردة']])}
+        [mas.length, 'ماجستير', 'bi-award', 'warn', `من ${Math.min(...pr(mas))} إلى ${Math.max(...pr(mas))} دينار للساعة`], [FEE('continuing').regular, 'رسوم التسجيل لكل فصل اعتيادي', 'bi-receipt', '', `للطالب المنتظم؛ فصل الالتحاق ${FEE('new').regular} د.أ`]])}
       <div class="card mb-3 no-print"><div class="card-body fn-bar-row">
         <div><label class="small fw-bold" for="fn-deg">الدرجة</label><select class="form-select form-select-sm" id="fn-deg"><option value="">بكالوريوس وماجستير</option>${['بكالوريوس', 'ماجستير'].map(x => `<option ${x === st.deg ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
         <div><label class="small fw-bold" for="fn-fac">الكلية</label><select class="form-select form-select-sm" id="fn-fac"><option value="">كل الكليات</option>${facs().map(f => `<option ${f === st.fac ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select></div>
@@ -189,12 +189,12 @@
       <div class="fn-head"><h2><i class="bi bi-tags"></i> التخصصات وسعر الساعة <small>${list.length} برنامج · ${esc(D.year)}</small></h2>
         ${views('fn-v', [['table', 'bi-table', 'جدول'], ['cards', 'bi-grid-1x2', 'بطاقات'], ['fac', 'bi-bar-chart-steps', 'حسب الكلية'], ['compare', 'bi-layout-split', `مقارنة${st.cmp.length ? ` (${st.cmp.length})` : ''}`]], st.view)}</div>
       ${body}
-      <p class="fn-foot-note"><i class="bi bi-info-circle"></i> الأسعار كما تنشرها الجامعة: سعر واحد للساعة لكل تخصص، وسعر خاص بغير الأردنيين حيث تنشره الجامعة (تخصصا طب الأسنان). «رسوم ساعات الخطة» = عدد ساعات الخطة × سعر الساعة المنشور، دون رسوم التسجيل والخدمات والمواصلات والمنح.</p>
+      <p class="fn-foot-note"><i class="bi bi-info-circle"></i> الأسعار كما تنشرها الجامعة: سعر واحد للساعة لكل تخصص، وسعر خاص بغير الأردنيين حيث تنشره الجامعة (تخصصا طب الأسنان). «رسوم ساعات الخطة» = عدد ساعات الخطة × سعر الساعة المنشور، دون رسوم التسجيل والمواصلات والمنح.</p>
       <div class="row g-3 mt-1">
         <div class="col-lg-7"><section class="card h-100"><div class="card-header fw-bold"><i class="bi bi-receipt"></i> ${esc(D.fixed.title)}</div><div class="table-responsive"><table class="table align-middle mb-0 tt-table">
-          <thead><tr><th>الرسم</th><th class="text-center">الفصل الاعتيادي</th><th class="text-center">الفصل الصيفي</th><th>متى</th><th class="text-center">مسترد؟</th></tr></thead><tbody>
-          ${D.fixed.items.map(f => `<tr><td><b>${esc(f.name)}</b></td>${f.once ? `<td class="text-center" colspan="2"><b>${f.once}</b> د.أ مرة واحدة</td>` : `<td class="text-center"><b>${f.regular}</b></td><td class="text-center"><b>${f.summer}</b></td>`}
-            <td class="small">${esc(f.when || (f.key === 'insurance' ? faq('التأمين') : 'كل فصل'))}</td><td class="text-center">${f.refund ? '<span class="fn-yes">نعم</span>' : '<span class="fn-no">لا</span>'}</td></tr>`).join('')}</tbody></table></div></section></div>
+          <thead><tr><th>الرسم</th><th class="text-center">الفصل الاعتيادي</th><th class="text-center">الفصل الصيفي</th><th>متى</th></tr></thead><tbody>
+          ${D.fixed.items.map(f => `<tr><td><b>${esc(f.name)}</b></td><td class="text-center"><b>${f.regular}</b></td><td class="text-center"><b>${f.summer}</b></td>
+            <td class="small">${esc(f.when || 'كل فصل')}</td></tr>`).join('')}</tbody></table></div></section></div>
         <div class="col-lg-5"><section class="card h-100"><div class="card-header fw-bold"><i class="bi bi-award"></i> رسوم الماجستير وملاحظات القبول</div><div class="card-body fn-notes">
           <div class="fn-pair"><span>رسوم مناقشة الرسالة / الأطروحة</span><b>${D.masters.thesis_defense} د.أ</b></div><div class="fn-pair"><span>رسوم الامتحان الشامل</span><b>${D.masters.comprehensive} د.أ</b></div>
           ${D.notes.filter(n => !/^رسوم (مناقشة|الامتحان الشامل)/.test(n)).map(n => `<p>${esc(n)}</p>`).join('')}
@@ -217,7 +217,7 @@
       filters: [['الدرجة', st.deg || 'الكل'], ['الكلية', st.fac || 'كل الكليات']], stats: [['عدد البرامج', list.length], ['المصدر', 'الموقع الرسمي للجامعة']],
       sections: [{ columns: ['الكلية', 'التخصص', 'الدرجة', 'الساعات', 'الحد الأدنى', 'سعر الساعة', 'رسوم ساعات الخطة'],
         rows: list.map(p => [p.faculty.replace(/^كلية /, ''), p.name, p.degree, p.hours, p.min, p.price + (p.price_intl ? ` / ${p.price_intl}` : ''), num(p.price * p.hours)]) },
-        { title: D.fixed.title, columns: ['الرسم', 'الفصل الاعتيادي', 'الفصل الصيفي', 'مسترد'], rows: D.fixed.items.map(f => [f.name, f.once ? f.once + ' (مرة واحدة)' : f.regular, f.once ? '—' : f.summer, f.refund ? 'نعم' : 'لا']) }],
+        { title: D.fixed.title, columns: ['الرسم', 'الفصل الاعتيادي', 'الفصل الصيفي', 'متى'], rows: D.fixed.items.map(f => [f.name, f.regular, f.summer, f.when || 'كل فصل']) }],
       note: D.note + ' ' + D.sources.fees }));
   }
 
@@ -241,13 +241,14 @@
       const pc = gpaPct(g); return { pct: pc, why: pc ? `منحة التفوق الأكاديمي (معدل ${g}): ${pc}% بشروطها` : 'المعدل دون 3.67 فلا تُستحق منحة التفوق الأكاديمي.' }; }
     const m = Math.max(0, Math.min(100, parseFloat(cs.pct) || 0)); return { pct: m, why: m ? `خصم أو منحة أخرى: ${m}%` : 'أدخل نسبة الخصم.' };
   }
+  // the two semester fees the university publishes: new students (the first semester) and enrolled students after it
+  const FEE = k => D.fixed.items.find(f => f.key === k) || { regular: 0, summer: 0 };
+  const regPlan = sems => sems > 0 ? FEE('new').regular + (sems - 1) * FEE('continuing').regular : 0;
   function semCalc(p) {
-    const fx = Object.fromEntries(D.fixed.items.map(f => [f.key, f])), summer = cs.sem === 'summer', price = progPrice(p, cs.intl);
+    const summer = cs.sem === 'summer', price = progPrice(p, cs.intl), reg = FEE(cs.first ? 'new' : 'continuing');
     const tuition = price * cs.h, gr = grantOf(p), disc = Math.round(tuition * gr.pct) / 100;
     const lines = [['رسوم الساعات', `${cs.h} ساعة × ${price} د.أ`, tuition, 'hours'], gr.pct ? ['المنحة / الخصم (على الرسوم الدراسية فقط)', `${gr.pct}%`, -disc, 'grant'] : null,
-      ['رسوم التسجيل', 'غير مستردة', summer ? fx.registration.summer : fx.registration.regular, 'fixed'], ['رسوم الخدمات', 'غير مستردة', summer ? fx.services.summer : fx.services.regular, 'fixed']];
-    if (cs.first) lines.push(['رسوم تأمين', 'مستردة عند التخرج أو الانسحاب، مرة واحدة', fx.insurance.regular, 'fixed'], ['رسوم طلب التحاق لأول مرة', 'عند القبول', fx.application.once, 'fixed'],
-      ...(p.degree === 'بكالوريوس' ? [['رسوم امتحانات المستوى', 'عند القبول، لطلبة البكالوريوس', fx.placement.once, 'fixed']] : []));
+      ['رسوم تسجيل الفصل', cs.first ? 'للطلبة المستجدين (فصل الالتحاق)' : 'للطلبة المنتظمين بعد فصل الالتحاق', summer ? reg.summer : reg.regular, 'fixed']];
     if (cs.trans) { const T = TR(); lines.push(['المواصلات (اختياري)', 'مبلغ مقطوع نقداً', summer ? (cs.first ? T.summer_first : T.summer) : (cs.first ? T.regular_first : T.regular), 'fixed']); }
     const L = lines.filter(Boolean), total = L.reduce((a, l) => a + l[2], 0), net = tuition - disc;
     // after early registration, an old student pays 60% of the hours' fees now (not in dentistry) and the rest before the finals
@@ -260,10 +261,10 @@
     const ti = termInfo(cs.term), rows = [];
     if (!ti) return rows;
     if (r.late) {
-      rows.push({ e: ti.lastReg, what: `عند التسجيل: ${D.payment.late_pct}% من رسوم الساعات مع رسوم التسجيل والخدمات`, amount: r.now, note: faq('بعد انتهاء فترة التسجيل المبكر'), when: 'حتى آخر موعد لتسجيل الطلبة القدامى' });
+      rows.push({ e: ti.lastReg, what: `عند التسجيل: ${D.payment.late_pct}% من رسوم الساعات مع رسوم التسجيل`, amount: r.now, note: faq('بعد انتهاء فترة التسجيل المبكر'), when: 'حتى آخر موعد لتسجيل الطلبة القدامى' });
       rows.push({ e: ti.card, what: 'الباقي من رسوم الساعات: قبل دخول الامتحانات النهائية', amount: r.later, note: faq('بطاقة دخول'), when: ti.card ? ti.card.title : '' });
     } else {
-      rows.push({ e: cs.pay === 'early' && ti.early ? ti.early : ti.lastReg, what: cs.pay === 'early' ? `التسجيل المبكر: ${D.payment.early_pct}% من رسوم الساعات مع رسوم التسجيل والخدمات` : 'عند التسجيل: كامل الرسوم',
+      rows.push({ e: cs.pay === 'early' && ti.early ? ti.early : ti.lastReg, what: cs.pay === 'early' ? `التسجيل المبكر: ${D.payment.early_pct}% من رسوم الساعات مع رسوم التسجيل` : 'عند التسجيل: كامل الرسوم',
         amount: r.total, note: faq(cs.pay === 'early' ? 'التسجيل المبكر وكيف' : 'بعد انتهاء فترة التسجيل المبكر'), when: cs.pay === 'early' && ti.early ? ti.early.title : 'حتى آخر موعد لتسجيل الطلبة القدامى' });
     }
     ti.fines.forEach(e => rows.push({ e, what: e.title, amount: 0, note: 'غرامة منشورة في التقويم الجامعي، لا تدخل في المجموع أعلاه.', fine: true }));
@@ -287,15 +288,15 @@
       <div class="card-body"><div class="row g-3 align-items-end"><div class="col-sm-4"><label class="small fw-bold" for="c-dh">الساعات المضافة (+) أو المسحوبة (−)</label><input type="number" step="1" min="${-cs.h}" max="24" class="form-control form-control-sm" id="c-dh" value="${cs.dh}"></div>
         <div class="col-sm-8"><div class="fn-split fn-split-l"><div><small>الساعات بعد التعديل</small><b>${nh}</b></div><div><small>فرق رسوم الساعات</small><b>${diff < 0 ? '−' : diff > 0 ? '+' : ''}${JD(Math.abs(diff))}</b></div>
           ${r.gr.pct ? `<div><small>بعد المنحة ${r.gr.pct}%</small><b>${diff < 0 ? '−' : diff > 0 ? '+' : ''}${JD(Math.abs(diff - disc))}</b></div>` : ''}<div><small>رسوم الفصل بعد التعديل</small><b>${JD(r.total + diff - disc)}</b></div></div></div></div>
-        <p class="fn-formula"><i class="bi bi-calculator"></i> ${Math.abs(cs.dh)} ساعة × ${price} د.أ سعر الساعة في ${esc(progName(p))}. رسوم التسجيل والخدمات لا تتغير بعدد الساعات.</p>
+        <p class="fn-formula"><i class="bi bi-calculator"></i> ${Math.abs(cs.dh)} ساعة × ${price} د.أ سعر الساعة في ${esc(progName(p))}. رسوم التسجيل لا تتغير بعدد الساعات.</p>
         ${ti && ti.withdraw.length ? `<div class="fn-wd mt-2"><b class="small">الانسحاب من الفصل كما ينشره التقويم الجامعي:</b><ul class="fn-cond mt-1 mb-0">${ti.withdraw.map(e => `<li><i class="bi bi-box-arrow-right"></i><span><b>${esc(e.title)}</b>${e.note ? ' – ' + esc(e.note) : ''} · ${esc(dRange(e))} <span class="fn-cd ${when(e).k}">${esc(when(e).txt)}</span></span></li>`).join('')}</ul></div>` : ''}</div></section>`;
   }
   // ---- comparing up to three programmes: the plan's cost at today's prices, and the Tawjihi excellence grant on its hours
   function planFor(p, sems, sums, pct) {
-    const fx = Object.fromEntries(D.fixed.items.map(f => [f.key, f])), price = p.price, tuition = p.hours * price, disc = Math.round(tuition * pct) / 100;
-    const reg = sems * (fx.registration.regular + fx.services.regular), sum = sums * (fx.registration.summer + fx.services.summer), adm = fx.application.once + (p.degree === 'بكالوريوس' ? fx.placement.once : 0);
-    const grad = p.degree === 'ماجستير' ? D.masters.thesis_defense : 0, gross = tuition + reg + sum + adm + grad;
-    return { price, tuition, disc, reg, sum, adm, grad, gross, total: gross - disc };
+    const price = p.price, tuition = p.hours * price, disc = Math.round(tuition * pct) / 100;
+    const reg = regPlan(sems), sum = sums * FEE('continuing').summer;
+    const grad = p.degree === 'ماجستير' ? D.masters.thesis_defense : 0, gross = tuition + reg + sum + grad;
+    return { price, tuition, disc, reg, sum, grad, gross, total: gross - disc };
   }
   const cmpData = () => cs.cmp.map(id => D.programs.find(x => x.id === id)).filter(Boolean).map(p => {
     const sems = p.degree === 'ماجستير' ? cs.cmsm : cs.cmsb, a = parseFloat(cs.avg);
@@ -303,7 +304,7 @@
     return { p, sems, g, c: planFor(p, sems, cs.sums, g.pct) };
   });
   const CMP_ROWS = [['الكلية', x => x.p.faculty], ['الساعات المعتمدة', x => String(x.p.hours)], ['سعر الساعة', x => JD(x.p.price)], ['رسوم ساعات الخطة', x => JD(x.c.tuition)],
-    ['التسجيل والخدمات', x => `${JD(x.c.reg + x.c.sum)} (${x.sems} اعتيادي و${cs.sums} صيفي)`], ['رسوم عند القبول', x => JD(x.c.adm)], ['رسوم مناقشة الرسالة', x => x.c.grad ? JD(x.c.grad) : '—'],
+    ['رسوم التسجيل', x => `${JD(x.c.reg + x.c.sum)} (${x.sems} اعتيادي و${cs.sums} صيفي)`], ['رسوم مناقشة الرسالة', x => x.c.grad ? JD(x.c.grad) : '—'],
     ['المجموع قبل المنحة', x => JD(x.c.gross)], ['منحة تفوق الثانوية', x => x.g.txt], ['المنحة على ساعات الخطة', x => x.c.disc ? '−' + JD(x.c.disc) : '—'], ['المجموع بعد المنحة', x => JD(x.c.total)]];
   function cmpHTML() {
     const C = cmpData(), opts = cur => facs().map(f => `<optgroup label="${esc(f)}">${D.programs.filter(x => x.faculty === f).map(x => `<option value="${x.id}" ${x.id === cur ? 'selected' : ''}>${esc(progName(x))} – ${x.price} د.أ</option>`).join('')}</optgroup>`).join('');
@@ -320,7 +321,7 @@
         <table class="fn-cmp-t">${CMP_ROWS.map(([k, f]) => `<tr class="${/المجموع/.test(k) ? 'sum' : ''}${/المنحة/.test(k) && x.c.disc ? ' grant' : ''}"><td>${k}</td><td>${esc(f(x))}</td></tr>`).join('')}</table></section>`).join('')}</div>
       <section class="card mt-3 fn-notes"><div class="card-body"><ul class="fn-cond mb-0"><li><i class="bi bi-info-circle"></i> بأسعار ${esc(D.year)} المنشورة الآن. عدد الفصول تُدخله أنت؛ مسار الماجستير محسوب بمسار الرسالة (${JD(D.masters.thesis_defense)} رسوم المناقشة).</li>
         <li><i class="bi bi-info-circle"></i> منحة تفوق الثانوية تمنح لعام دراسي كامل، واستمرارها بعده مشروط بالمعدل التراكمي؛ «المنحة على ساعات الخطة» تفترض استمرارها طوال الخطة (انظر <a href="grants.html">المنح والخصومات</a>).</li>
-        <li><i class="bi bi-info-circle"></i> لا تشمل المقارنة التأمين المسترد (${JD(D.fixed.items.find(f => f.key === 'insurance').regular)}) ولا المواصلات ولا السكن.</li></ul></div></section>`;
+        <li><i class="bi bi-info-circle"></i> رسوم التسجيل: فصل الالتحاق برسوم الطلبة المستجدين (${JD(FEE('new').regular)})، وكل فصل بعده برسوم الطلبة المنتظمين. لا تشمل المقارنة المواصلات ولا السكن.</li></ul></div></section>`;
   }
   function calc() {
     const progs = D.programs, p = progs.find(x => x.id === cs.p) || progs.find(x => x.name === 'هندسة البرمجيات') || progs[0];
@@ -333,16 +334,16 @@
     share();
     const opts = facs().map(f => `<optgroup label="${esc(f)}">${progs.filter(x => x.faculty === f).map(x => `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${esc(progName(x))} – ${x.price} د.أ</option>`).join('')}</optgroup>`).join('');
     const sems = cs.sems || (p.degree === 'ماجستير' ? 4 : 8);  // a starting value only: the reader sets the number of semesters
-    const plan = (() => { const fx = Object.fromEntries(D.fixed.items.map(f => [f.key, f])), price = progPrice(p, cs.intl), T = TR();
-      const rows = [['رسوم ساعات الخطة', `${p.hours} ساعة × ${price} د.أ`, p.hours * price], ['التسجيل والخدمات للفصول الاعتيادية', `${sems} فصل × ${fx.registration.regular + fx.services.regular} د.أ`, sems * (fx.registration.regular + fx.services.regular)],
-        ['التسجيل والخدمات للفصول الصيفية', `${cs.sums} فصل × ${fx.registration.summer + fx.services.summer} د.أ`, cs.sums * (fx.registration.summer + fx.services.summer)],
-        ['رسوم عند القبول', `طلب التحاق${p.degree === 'بكالوريوس' ? ' + امتحانات المستوى' : ''}`, fx.application.once + (p.degree === 'بكالوريوس' ? fx.placement.once : 0)],
+    const plan = (() => { const price = progPrice(p, cs.intl), T = TR(), N = FEE('new'), C = FEE('continuing');
+      const rows = [['رسوم ساعات الخطة', `${p.hours} ساعة × ${price} د.أ`, p.hours * price],
+        ['رسوم التسجيل للفصول الاعتيادية', `فصل الالتحاق ${N.regular} د.أ${sems > 1 ? ` + ${sems - 1} فصل × ${C.regular} د.أ` : ''}`, regPlan(sems)],
+        ['رسوم التسجيل للفصول الصيفية', `${cs.sums} فصل × ${C.summer} د.أ`, cs.sums * C.summer],
         ...(p.degree === 'ماجستير' ? [cs.track === 'comp' ? ['رسوم الامتحان الشامل', 'مسار الامتحان الشامل', D.masters.comprehensive] : ['رسوم مناقشة الرسالة / الأطروحة', 'مسار الرسالة', D.masters.thesis_defense]] : []),
         ...(cs.trans ? [['المواصلات', `${sems} فصل اعتيادي و${cs.sums} صيفي`, T.regular_first + Math.max(0, sems - 1) * T.regular + (cs.sums ? T.summer_first + Math.max(0, cs.sums - 1) * T.summer : 0)]] : [])];
       const gr = grantOf(p), gross = rows.reduce((a, x) => a + x[2], 0), disc = gr.pct ? Math.round(p.hours * price * gr.pct) / 100 : 0;
       // the grant applies to the hours' fees only; shown for the whole plan on the condition that it is kept every semester
       if (disc) rows.splice(1, 0, ['المنحة / الخصم (على رسوم الساعات فقط)', `${gr.pct}% من ${JD(p.hours * price)}، إن استمرت طوال الخطة`, -disc]);
-      return { rows, gross, disc, gr, total: gross - disc, insurance: fx.insurance.regular, first: 0 };
+      return { rows, gross, disc, gr, total: gross - disc, first: 0 };
     })();
     $('#fn-calc').innerHTML = `
       <div class="fn-tabs no-print">${views('fn-tab', [['sem', 'bi-calendar3', 'رسوم فصل دراسي'], ['plan', 'bi-signpost-2', 'كلفة البرنامج كاملاً'], ['cmp', 'bi-layout-three-columns', 'مقارنة تخصصات']], cs.tab)}</div>
@@ -374,7 +375,7 @@
             ${(() => { const row = ([n, d, v, k]) => `<tr class="${k}"><td><b>${esc(n)}</b></td><td class="small">${esc(d)}</td><td class="text-end"><b>${v < 0 ? '−' : ''}${JD(Math.abs(v))}</b></td></tr>`;
               const A = r.L.filter(l => l[3] !== 'fixed'), B = r.L.filter(l => l[3] === 'fixed'), sub = (t, v) => `<tr class="sub"><td colspan="2">${t}</td><td class="text-end">${JD(v)}</td></tr>`;
               return `<tr class="grp"><td colspan="3"><i class="bi bi-mortarboard"></i> الرسوم الدراسية</td></tr>${A.map(row).join('')}${A.length > 1 ? sub('صافي الرسوم الدراسية', r.net) : ''}
-                <tr class="grp"><td colspan="3"><i class="bi bi-receipt"></i> رسوم التسجيل والخدمات وغيرها</td></tr>${B.map(row).join('')}${sub('مجموع الرسوم الأخرى', r.total - r.net)}`; })()}
+                <tr class="grp"><td colspan="3"><i class="bi bi-receipt"></i> رسوم التسجيل وغيرها</td></tr>${B.map(row).join('')}${sub('مجموع الرسوم الأخرى', r.total - r.net)}`; })()}
             <tr class="sum"><td colspan="2"><b>المجموع</b></td><td class="text-end"><b>${JD(r.total)}</b></td></tr></tbody></table></div></section>
           ${planHTML(p, r)}${dropHTML(p, r)}
           <section class="card mt-3 fn-notes"><div class="card-header fw-bold fn-ch"><i class="bi bi-journal-text"></i> ملاحظات من التعليمات المنشورة</div><div class="card-body"><ul class="fn-cond mb-0">
@@ -384,12 +385,12 @@
             <li><i class="bi bi-shield-check"></i> المنح تُحسب على الرسوم الدراسية فقط، ومادة العلوم العسكرية لا تُدرج ضمن أي منحة.</li>
             <li><i class="bi bi-house"></i> السكن الداخلي للطالبات غير محسوب؛ أسعاره في <a href="${esc(D.sources.housing)}" target="_blank" rel="noopener">صفحة سكن الطالبات</a>.</li></ul></div></section>`
           : `<section class="fn-total"><div><small>كلفة البرنامج حسب الأرقام المنشورة وعدد الفصول الذي أدخلته</small><b>${JD(plan.total)}</b><span>${esc(progName(p))} · ${p.hours} ساعة · ${sems} فصل اعتيادي و${cs.sums} صيفي</span></div>
-             <div class="fn-split">${plan.disc ? `<div><small>قبل المنحة</small><b>${JD(plan.gross)}</b></div><div><small>المنحة ${plan.gr.pct}%</small><b>−${JD(plan.disc)}</b></div>` : `<div><small>رسوم الساعات وحدها</small><b>${JD(plan.rows[0][2])}</b></div>`}<div><small>تأمين مسترد</small><b>${JD(plan.insurance)}</b></div></div></section>
+             <div class="fn-split">${plan.disc ? `<div><small>قبل المنحة</small><b>${JD(plan.gross)}</b></div><div><small>المنحة ${plan.gr.pct}%</small><b>−${JD(plan.disc)}</b></div>` : `<div><small>رسوم الساعات وحدها</small><b>${JD(plan.rows[0][2])}</b></div>`}<div><small>رسوم التسجيل</small><b>${JD(plan.rows.filter(x => /^رسوم التسجيل/.test(x[0])).reduce((t, x) => t + x[2], 0))}</b></div></div></section>
           <section class="card mt-3"><div class="table-responsive"><table class="table align-middle mb-0 tt-table fn-lines"><thead><tr><th>البند</th><th>التفصيل</th><th class="text-end">المبلغ</th></tr></thead><tbody>
             ${plan.rows.map(([n, d, v]) => `<tr class="${v < 0 ? 'grant' : ''}"><td><b>${esc(n)}</b></td><td class="small">${esc(d)}</td><td class="text-end"><b>${v < 0 ? '−' : ''}${JD(Math.abs(v))}</b></td></tr>`).join('')}
             <tr class="sum"><td colspan="2"><b>المجموع</b></td><td class="text-end"><b>${JD(plan.total)}</b></td></tr></tbody></table></div></section>
           <section class="card mt-3 fn-notes"><div class="card-header fw-bold fn-ch"><i class="bi bi-journal-text"></i> ملاحظات</div><div class="card-body"><ul class="fn-cond mb-0"><li><i class="bi bi-info-circle"></i> بأسعار ${esc(D.year)} المنشورة الآن، دون افتراض أي تغيير مستقبلي. عدد الفصول الاعتيادية والصيفية تُدخله أنت حسب خطتك.</li>
-            <li><i class="bi bi-info-circle"></i> لا يشمل التأمين المسترد ولا السكن.${plan.disc ? ' المنحة محسوبة على رسوم ساعات الخطة كلها بافتراض استمرارها؛ استمرارها مشروط بالمحافظة على المعدل المطلوب فصلاً بفصل (انظر <a href="grants.html">المنح والخصومات</a>)، ومادة العلوم العسكرية لا تُدرج ضمن أي منحة.' : ''}</li></ul></div></section>`}
+            <li><i class="bi bi-info-circle"></i> لا يشمل السكن.${plan.disc ? ' المنحة محسوبة على رسوم ساعات الخطة كلها بافتراض استمرارها؛ استمرارها مشروط بالمحافظة على المعدل المطلوب فصلاً بفصل (انظر <a href="grants.html">المنح والخصومات</a>)، ومادة العلوم العسكرية لا تُدرج ضمن أي منحة.' : ''}</li></ul></div></section>`}
           <div class="d-flex flex-wrap gap-2 no-print mt-2"><button type="button" class="btn btn-sm btn-maroon" id="c-print"><i class="bi bi-printer"></i> طباعة / PDF</button>
             <button type="button" class="btn btn-sm btn-outline-secondary" id="c-link"><i class="bi bi-link-45deg"></i> نسخ رابط هذا الحساب</button>
             <button type="button" class="btn btn-sm btn-outline-secondary" id="c-card"><i class="bi bi-person-vcard"></i> بطاقة الكلفة للمشاركة</button>

@@ -170,27 +170,18 @@ def read_fees_page(t):
     notes_part, fees_part = t[:head.start()], t[head.end():]
     D = "دينار(?:اً|ا)?"
 
-    def two(label, key, refund_word):
-        m = re.search(re.escape(label) + r"[^:]*\((" + refund_word + r")\)\s*:\s*(\d+)\s*" + D + r" للفصل الاعتيادي،?\s*و\s*(\d+)\s*" + D + r" للفصل الصيفي", fees_part)
+    # since 12/2026 the page publishes two semester fees: one for new students (their first semester) and one for
+    # enrolled students after it; registration, services, insurance, application and placement are no longer itemised
+    def two(label, key, who):
+        m = re.search(re.escape(label) + r"\s*(\d+)\s*" + D + r" للفصل الاعتيادي،?\s*و?\s*(\d+)\s*" + D + r" للفصل الصيفي", fees_part)
         if not m:
             raise ReadError(f"لم يُعثر على {label}")
-        return {"key": key, "name": label, "text": clean(m.group(0)), "regular": int(m.group(2)), "summer": int(m.group(3)), "refund": m.group(1) == "مستردة"}
+        return {"key": key, "name": label, "text": clean(m.group(0)), "regular": int(m.group(1)), "summer": int(m.group(2)), "when": who}
 
-    def one(label, key):
-        m = re.search(re.escape(label) + r".*?\((غير مستردة|مستردة)\)\s*:\s*(\d+)\s*" + D + r"(\s*\([^)]*\))?", fees_part)
-        if not m:
-            raise ReadError(f"لم يُعثر على {label}")
-        when = re.findall(r"\((تُدفع[^)]*|لطلبة[^)]*)\)", m.group(0))
-        return {"key": key, "name": label, "text": clean(m.group(0)), "once": int(m.group(2)), "refund": m.group(1) == "مستردة", "when": "، ".join(when)}
-
-    if len(re.findall(r"رسوم\s", fees_part)) != 5:
+    if len(re.findall(r"رسوم\s", fees_part)) != 2:
         raise ReadError("تغيّر عدد بنود رسوم التسجيل")
-    items = [two("رسوم التسجيل", "registration", "غير مستردة|مستردة"), two("رسوم الخدمات", "services", "غير مستردة|مستردة"),
-             two("رسوم تأمين", "insurance", "غير مستردة|مستردة"), one("رسوم طلب التحاق لأول مرة", "application"), one("رسوم امتحانات المستوى", "placement")]
-    # the services fee's description in brackets, as published
-    sv = re.search(r"رسوم الخدمات\s*(\([^)]*\))", fees_part)
-    if sv:
-        items[1]["name"] = "رسوم الخدمات " + sv.group(1)
+    items = [two("رسوم تسجيل الفصل الدراسي للطلبة المستجدين", "new", "فصل الالتحاق"),
+             two("رسوم التسجيل الفصل الدراسي للطلبة المنتظمين بعد فصل الالتحاق", "continuing", "كل فصل بعد فصل الالتحاق")]
     notes = [clean(x) + "." for x in re.split(r"\.(?!\d)", notes_part) if clean(x)]
     masters = {"thesis_defense": num(r"رسوم مناقشة الرسالة\s*/?\s*الأطروحة\s*(\d+)\s*دينار", t, "رسوم مناقشة الرسالة"),
                "comprehensive": num(r"رسوم الامتحان الشامل\s*(\d+)\s*دينار", t, "رسوم الامتحان الشامل")}
@@ -233,7 +224,7 @@ def read_faq(items):
 
 def read_grants(t, programs, faculties):
     t = t.translate(ARABIC_DIGITS)
-    note = re.search(r"لا يخضع طلبة تخصصي.*?\.(?!\d)(?:\s*كما أن مادة العلوم العسكرية.*?\.(?!\d))?", t)
+    note = re.search(r"لا يخضع طلبة تخصصي?.*?\.(?!\d)(?:\s*كما أن مادة العلوم العسكرية.*?\.(?!\d))?", t)
     if not note:
         raise ReadError("لم تُقرأ ملاحظة التخصصات المستثناة")
     note_txt = clean(note.group(0))
@@ -361,10 +352,12 @@ def read_staff(docs):
 def read_docs(get_bin, guide_html, old):
     links = re.findall(r'(?is)<a\b[^>]*href="([^"]+\.pdf)"[^>]*>(.*?)</a>', guide_html)
     found, docs = {}, {}
+    def flat(x):   # the guide's titles carry stray spaces inside words («من ح درجة الماجستير»): compared without spaces
+        return re.sub(r"\s+", "", x)
     for href, label in links:
         label = clean(strip_html(label))
         for key, pat in DOCS:
-            if key not in found and re.search(pat, label):
+            if key not in found and re.search(flat(pat), flat(label)):
                 found[key] = (html.unescape(href), label)
     for key, _ in DOCS:
         if key not in found:
