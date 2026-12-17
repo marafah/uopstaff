@@ -15,6 +15,7 @@ how the source is read, not in the data) is not logged.
 """
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape
 
@@ -70,6 +71,11 @@ def calendar(cd):
 
 
 # ---------------------------------------------------------------- differences
+# a unit's internal id in place of its name («universitypresident»): the source's list of units was not read that run,
+# so the name and the id swap back and forth — a reading gap, not a change at the university (15 and 17/12/2026)
+SLUG = re.compile(r"^[a-z0-9_-]+$")
+
+
 def diff(old, new, fields):
     """(added keys, removed keys, {key: [(field, label, old, new)]}); a field changing on more than a quarter of the
     records at once is a change in how the source is read and is dropped."""
@@ -78,7 +84,8 @@ def diff(old, new, fields):
     changed = {}
     for k in new:
         if k in old:
-            ch = [(f, label, old[k].get(f, ""), new[k].get(f, "")) for f, label in fields if old[k].get(f, "") != new[k].get(f, "")]
+            ch = [(f, label, old[k].get(f, ""), new[k].get(f, "")) for f, label in fields
+                  if old[k].get(f, "") != new[k].get(f, "") and not (SLUG.match(old[k].get(f, "")) or SLUG.match(new[k].get(f, "")))]
             if ch:
                 changed[k] = ch
     common = len([k for k in new if k in old]) or 1
