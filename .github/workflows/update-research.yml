@@ -1,6 +1,6 @@
 name: Update research data
 
-# Refresh of data/research/*.json (the research pages): light every night, full every Friday (see «schedule»).
+# Refresh of data/research/*.json (the research pages): light Sunday to Thursday nights, full on Friday and Saturday (see «schedule»).
 # Optional repository secrets (Settings → Secrets and variables → Actions):
 #   SCOPUS_API_KEY    Elsevier API key from https://dev.elsevier.com (Scopus author metrics + university documents)
 #   SCOPUS_INSTTOKEN  institutional token, only if Elsevier gave you one
@@ -9,12 +9,12 @@ name: Update research data
 #   WOS_API_KEY       free Web of Science Starter API key (developer.clarivate.com, Free Institutional Member plan)
 on:
   schedule:
-    # light, every night 02:23 Amman: researcher profiles from the university, OpenAlex, funded projects, integrity and
-    # Google Scholar for the 40 researchers read longest ago (all of them in about 8 nights); no Scopus quota is spent
-    - cron: '23 23 * * *'
-    # full, every Friday 01:37 Amman (the weekend: the campus computer is free): also Scopus metrics and documents,
-    # the Jordanian universities and Jordan-wide citations
-    - cron: '37 22 * * 4'
+    # light, 02:23 Amman, Sunday to Thursday: researcher profiles from the university, OpenAlex, funded projects,
+    # integrity and Google Scholar for the 40 researchers read longest ago; no Scopus quota is spent
+    - cron: '23 23 * * 0-3,6'
+    # full, Friday and Saturday 01:37 Amman (the weekend: the campus computer is free): also Scopus metrics and
+    # documents, the Jordanian universities and Jordan-wide citations
+    - cron: '37 22 * * 4,5'
   workflow_dispatch:
     inputs:
       only:
@@ -67,7 +67,7 @@ jobs:
           # the «only» input reaches the shell as data, never as code (it used to be pasted into the command itself)
           ONLY: ${{ github.event.inputs.only }}
           # quick: an upload, or the nightly run; full: the Friday run and «Run workflow» by hand
-          QUICK: ${{ (github.event_name == 'push' || github.event.schedule == '23 23 * * *') && '1' || '0' }}
+          QUICK: ${{ (github.event_name == 'push' || github.event.schedule == '23 23 * * 0-3,6') && '1' || '0' }}
         # a single-researcher run is for checking a match: nothing is sent back. «only» is read by Python from the
         # environment, never pasted into the command (no injection through the input)
         run: |
