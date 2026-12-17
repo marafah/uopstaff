@@ -20,16 +20,6 @@
    "link": "https://fafs.uop.edu.jo/Ar/BusinessAdministration/Pages/default.aspx"
   },
   {
-   "id": 9,
-   "faculty": "كلية العلوم الإدارية والمالية",
-   "name": "العلوم المالية والمصرفية",
-   "degree": "بكالوريوس",
-   "hours": 132,
-   "price": 80,
-   "min": "60%",
-   "link": "https://fafs.uop.edu.jo/Ar/BankingAndFinance/Pages/default.aspx"
-  },
-  {
    "id": 10,
    "faculty": "كلية العلوم الإدارية والمالية",
    "name": "المحاسبة",
@@ -130,16 +120,6 @@
    "link": "https://artsci.uop.edu.jo/Ar/ArabicLanguage/Pages/default.aspx"
   },
   {
-   "id": 17,
-   "faculty": "كلية الآداب والعلوم",
-   "name": "اللغة الإنجليزية وآدابها",
-   "degree": "بكالوريوس",
-   "hours": 135,
-   "price": 60,
-   "min": "60%",
-   "link": "https://artsci.uop.edu.jo/Ar/EnglishLanguage/Pages/default.aspx"
-  },
-  {
    "id": 18,
    "faculty": "كلية الآداب والعلوم",
    "name": "اللغة الإنجليزية / الترجمة",
@@ -148,16 +128,6 @@
    "price": 60,
    "min": "60%",
    "link": "https://artsci.uop.edu.jo/Ar/EnglishLanguage/Pages/default.aspx"
-  },
-  {
-   "id": 19,
-   "faculty": "كلية الآداب والعلوم",
-   "name": "اللغة الفرنسية والإنجليزية وآدابهما",
-   "degree": "بكالوريوس",
-   "hours": 135,
-   "price": 60,
-   "min": "60%",
-   "link": "https://artsci.uop.edu.jo/Ar/ModernLanguages/Pages/default.aspx"
   },
   {
    "id": 56,
@@ -170,9 +140,9 @@
    "link": "https://artsci.uop.edu.jo/Ar/EnglishLanguage/Pages/default.aspx"
   },
   {
-   "id": 20,
+   "id": 21,
    "faculty": "كلية الآداب والعلوم",
-   "name": "معلم صف",
+   "name": "الطفولة المبكرة",
    "degree": "بكالوريوس",
    "hours": 135,
    "price": 40,
@@ -180,9 +150,9 @@
    "link": "https://artsci.uop.edu.jo/Ar/EducationalSciences/Pages/default.aspx"
   },
   {
-   "id": 21,
+   "id": 20,
    "faculty": "كلية الآداب والعلوم",
-   "name": "الطفولة المبكرة",
+   "name": "معلم صف",
    "degree": "بكالوريوس",
    "hours": 135,
    "price": 40,
@@ -198,16 +168,6 @@
    "price": 55,
    "min": "60%",
    "link": "https://artsci.uop.edu.jo/Ar/Chemistry/Pages/default.aspx"
-  },
-  {
-   "id": 23,
-   "faculty": "كلية الآداب والعلوم",
-   "name": "الرياضيات",
-   "degree": "بكالوريوس",
-   "hours": 132,
-   "price": 55,
-   "min": "60%",
-   "link": "https://artsci.uop.edu.jo/Ar/Mathematics/Pages/default.aspx"
   },
   {
    "id": 45,
@@ -558,44 +518,20 @@
   "title": "رسوم تسجيل الفصل الدراسي للطلبة المستجدين لعام 2026-2027",
   "items": [
    {
-    "key": "registration",
-    "name": "رسوم التسجيل",
-    "text": "رسوم التسجيل (غير مستردة): 200 دينار للفصل الاعتيادي، و100 دينار للفصل الصيفي",
-    "regular": 200,
-    "summer": 100,
-    "refund": false
+    "key": "new",
+    "name": "رسوم تسجيل الفصل الدراسي للطلبة المستجدين",
+    "text": "رسوم تسجيل الفصل الدراسي للطلبة المستجدين 575 دينار للفصل الاعتيادي، 380 دينار للفصل الصيفي",
+    "regular": 575,
+    "summer": 380,
+    "when": "فصل الالتحاق"
    },
    {
-    "key": "services",
-    "name": "رسوم الخدمات (نشاطات رياضية وفنية وغيرها)",
-    "text": "رسوم الخدمات (نشاطات رياضية وفنية وغيرها) (غير مستردة): 170 ديناراً للفصل الاعتيادي، و85 ديناراً للفصل الصيفي",
-    "regular": 170,
-    "summer": 85,
-    "refund": false
-   },
-   {
-    "key": "insurance",
-    "name": "رسوم تأمين",
-    "text": "رسوم تأمين (مستردة): 100 دينار للفصل الاعتيادي، و100 دينار للفصل الصيفي",
-    "regular": 100,
-    "summer": 100,
-    "refund": true
-   },
-   {
-    "key": "application",
-    "name": "رسوم طلب التحاق لأول مرة",
-    "text": "رسوم طلب التحاق لأول مرة (تُدفع عند القبول) (غير مستردة): 40 ديناراً",
-    "once": 40,
-    "refund": false,
-    "when": "تُدفع عند القبول"
-   },
-   {
-    "key": "placement",
-    "name": "رسوم امتحانات المستوى",
-    "text": "رسوم امتحانات المستوى (تُدفع عند القبول) (غير مستردة): 45 ديناراً (لطلبة البكالوريوس)",
-    "once": 45,
-    "refund": false,
-    "when": "تُدفع عند القبول، لطلبة البكالوريوس"
+    "key": "continuing",
+    "name": "رسوم التسجيل الفصل الدراسي للطلبة المنتظمين بعد فصل الالتحاق",
+    "text": "رسوم التسجيل الفصل الدراسي للطلبة المنتظمين بعد فصل الالتحاق 390 دينار للفصل الاعتيادي، 195 دينار للفصل الصيفي",
+    "regular": 390,
+    "summer": 195,
+    "when": "كل فصل بعد فصل الالتحاق"
    }
   ]
  },
@@ -722,10 +658,9 @@
  },
  "grants": {
   "excluded_majors": [
-   "إدارة سلاسل التوريد والعلوم اللوجستية",
    "دكتور في طب الأسنان"
   ],
-  "excluded_note": "لا يخضع طلبة تخصصي دكتور في طب وجراحة الأسنان وإدارة سلاسل التوريد والعلوم اللوجستية لأي منح تقدمها الجامعة. كما أن مادة العلوم العسكرية لا تُدرج ضمن أي منحة.",
+  "excluded_note": "لا يخضع طلبة تخصص دكتور في طب وجراحة الأسنان لأي منح تقدمها الجامعة. كما أن مادة العلوم العسكرية لا تُدرج ضمن أي منحة.",
   "tawjihi": {
    "title": "منح التفوق في امتحان الثانوية العامة",
    "who": "يشترط لحصول الطالب المستجد على هذه المنحة أن يكون حاصلاً على شهادة الثانوية العامة الأردنية أو الفلسطينية ومن حملة الجنسية الأردنية أو الفلسطينية.",
@@ -807,30 +742,20 @@
   },
   "instructions": "تعليمات رقم (27) لسنة 2015 - تعليمات المنح والتشغيل لطلبة جامعة البترا"
  },
- "review": [
+ "review": [],
+ "changes": [
   {
-   "part": "fees",
-   "kind": "check",
-   "reason": "تغيّر عدد بنود رسوم التسجيل",
-   "url": "https://www.uop.edu.jo/Ar/AdmissionsAndRegistration/Pages/AllCourses.aspx",
-   "since": "2026-12-12T21:55:31+03:00"
+   "part": "docs",
+   "at": "2026-12-17T16:00:06+03:00"
   },
   {
    "part": "grants",
-   "kind": "check",
-   "reason": "لم تُقرأ ملاحظة التخصصات المستثناة",
-   "url": "https://www.uop.edu.jo/Ar/AdmissionsAndRegistration/Pages/AcademicGrants.aspx",
-   "since": "2026-12-12T21:55:31+03:00"
+   "at": "2026-12-17T16:00:06+03:00"
   },
   {
-   "part": "docs",
-   "kind": "check",
-   "reason": "لم يُعثر على وثيقة masters في دليل الأنظمة والتعليمات",
-   "url": "https://www.uop.edu.jo/Ar/AdmissionsAndRegistration/Pages/AllCourses.aspx",
-   "since": "2026-12-02T19:25:29+03:00"
-  }
- ],
- "changes": [
+   "part": "fees",
+   "at": "2026-12-17T16:00:06+03:00"
+  },
   {
    "part": "fees",
    "at": "2026-11-07T00:03:16+03:00"
@@ -842,13 +767,13 @@
  ],
  "note": "صفحة غير رسمية؛ كل الأرقام والنصوص منقولة كما تنشرها جامعة البترا على موقعها الرسمي دون تقدير أو تقريب، والمرجع المعتمد دائرة الشؤون المالية ودائرة القبول والتسجيل.",
  "hashes": {
-  "fees": "b966bf6d19ddb137831c56a3555995efc79ca59e7c61ff5322b1a312de73d3b6",
+  "fees": "d0b809e87f1129286bda63a49461571f008b1db4b614b2b4737035acdbeb1c24",
   "finance": "e7b0129068fc6749f88fdbfa3f9917a02681367e9853ecb5c6caa4b7cfe486f8",
-  "grants": "738b65a63242d00f67b1a73ff282563afd4d19050ec3248717b90a880b0b578e",
-  "docs": "c34db4bc0e3cd0b05297db10c713d24b68e465e62ec4d3bea419c01104b992c0"
+  "grants": "feaf0b4565fa492e00c53505d3c1d48e9e6b18836cf2e8c290e6bb0e434d0e24",
+  "docs": "27312521d98daf4efe212e37dc2e05e15881687bfcff769b5b31a0e5380a84c0"
  },
- "checked": "2026-12-17T07:28:43+03:00",
- "updated": "2026-12-17T07:28:43+03:00",
+ "checked": "2026-12-17T16:00:06+03:00",
+ "updated": "2026-12-17T16:00:06+03:00",
  "docs_index": {
   "overtime_faculty": {
    "title": "تعليمات العمل الإضافي لأعضاء الهيئة التدريسية والمحاضرين المتفرغين في جامعة البترا لسنة 2017",
@@ -875,10 +800,10 @@
    "chars": 15230
   },
   "masters": {
-   "title": "تعليمات منح درجة الماجستير رقم (18) لسنة 2017",
-   "url": "https://www.uop.edu.jo/Ar/MoreAbout/Documents/18%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA%20%D9%85%D9%86%D8%AD%20%D8%AF%D8%B1%D8%AC%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%B3%D8%AA%D9%8A%D8%B1%2020251230.pdf",
-   "sha256": "9f7f5368a181a105af02d439e3fa7ec4c56b813e89683455f860c0ee399a1d24",
-   "chars": 29580
+   "title": "تعليمات من ح درجة الماجستير رقم (18) لسنة 2017",
+   "url": "https://www.uop.edu.jo/Ar/MoreAbout/Documents/18%20%d8%aa%d8%b9%d9%84%d9%8a%d9%85%d8%a7%d8%aa%20%d9%85%d9%86%d8%ad%20%d8%af%d8%b1%d8%ac%d8%a9%20%d8%a7%d9%84%d9%85%d8%a7%d8%ac%d8%b3%d8%aa%d9%8a%d8%b1%2020261202.pdf",
+   "sha256": "106ebfe04bd8080b593708844a5f250af1e68d2066715eaf4892cd6387a12c32",
+   "chars": 0
   },
   "grants_work": {
    "title": "تعليمات المنح والتشغيل لطلبة جامعة البترا لسنة 2015",
