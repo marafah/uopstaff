@@ -1,0 +1,22 @@
+name: Full update (everything, now)
+
+# One button for a complete refresh: starts every update that reads the university's sites, each one in full.
+# They run one after another on the campus computer (scripts/campus/README.md); the site keeps its data until each finishes.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write   # only to start the other workflows
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start every update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for w in update-data.yml update-course-desc.yml update-finance.yml regulations-watch.yml update-research.yml; do
+            gh workflow run "$w" --ref main && echo "started: $w"
+          done
