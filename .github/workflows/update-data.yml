@@ -16,24 +16,29 @@ permissions:
   contents: write
 
 jobs:
-  update:
-    runs-on: ubuntu-latest
-    # the university's servers refuse GitHub's machines: with these two secrets set, *.uop.edu.jo is read through
-    # the site's Cloudflare Worker (relay/worker.js, scripts/relay/sitecustomize.py); without them, directly as before
+  # 1) Reading the university's sites. Since 10/12/2026 their servers refuse cloud machines (GitHub, Cloudflare, Google,
+  #    Amazon: tested 15-17/12/2026) but not ordinary networks, so this job runs on a computer inside the university:
+  #    a self-hosted runner with the label "uop-campus" (scripts/campus/README.md: how it was set up, how to remove it).
+  #    It sends back only the files it changed (scripts/campus/snap.py), never commits, and can only read the repository (its one secret: the key Claude reads course pages with).
+  #    The repository has no pull_request workflows, so no one outside can run code on that computer.
+  fetch:
+    runs-on: [self-hosted, uop-campus]
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    outputs:
+      daily: ${{ steps.daily.outputs.run }}
     env:
-      PYTHONPATH: scripts/relay
-      UOP_RELAY: ${{ secrets.UOP_RELAY }}
-      UOP_RELAY_KEY: ${{ secrets.UOP_RELAY_KEY }}
+      PYTHONUTF8: "1"            # Arabic text: UTF-8 everywhere on Windows too
+      PYTHONIOENCODING: utf-8
+    defaults:
+      run:
+        shell: cmd
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
-        with:
-          python-version: "3.12"
-      - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara >/dev/null
-      - run: pip install requests==2.34.2 pillow==13.0.0 pdfplumber==0.11.11 pypdfium2==5.15.2 pytesseract==0.3.13 opencv-python-headless==5.1.0.95
+      - run: python -m pip install --user -q --disable-pip-version-check requests==2.34.2 pillow==13.0.0 pdfplumber==0.11.11 pypdfium2==5.15.2 pytesseract==0.3.13
+      - run: python scripts/campus/snap.py save
       - name: Staff directory from uop.edu.jo
-        # www.uop.edu.jo sometimes refuses GitHub's machines (10-13/12/2026, 9 failed runs): then the directory
-        # stays as it was and the rest goes on; before, this one step stopped the timetable and everything after it
         continue-on-error: true
         run: python scripts/update_data.py
       - name: Academic calendar from uop.edu.jo
@@ -41,40 +46,62 @@ jobs:
         run: python scripts/update_calendar.py
       - name: Study timetable from edugate.uop.edu.jo
         # the portal's semester is saved in its own folder (data/terms/<id>/), the other semesters stay as kept;
-        # data/timetable.json = the semester being taught by the academic calendar (scripts/terms.py)
         # any mismatch fails this step only: the previous timetable stays, the other updates are still saved
         continue-on-error: true
         run: python scripts/update_timetable.py
       - name: Study plans from edugate.uop.edu.jo
-        # any mismatch fails this step only: the previous plans stay, the other updates are still saved
         continue-on-error: true
         run: python scripts/update_study_plans.py
       - name: The daily part (advisory plans, course descriptions, finance pages) — at most once a day
-        # these read hundreds of pages and PDFs from the university's sites (about 30 minutes); every hour this was
-        # heavy on them, and since 10/12/2026 their servers have refused GitHub's machines. The timetable, study plans,
-        # staff directory and calendar are still read every run; «Run workflow» by hand runs everything.
+        # these read hundreds of pages and PDFs (about 30 minutes): once in 20 hours, or every «Run workflow» by hand
         id: daily
-        run: |
-          last=$(cat data/daily_at.txt 2>/dev/null || echo 0); now=$(date +%s)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $((now - last)) -gt $((20 * 3600)) ]; then
-            echo "run=1" >> "$GITHUB_OUTPUT"; echo "$now" > data/daily_at.txt; echo "daily part: runs now"
-          else
-            echo "run=0" >> "$GITHUB_OUTPUT"; echo "daily part: done $(( (now - last) / 3600 )) h ago, next after 20 h"
-          fi
+        run: python scripts/campus/daily.py ${{ github.event_name }}
       - name: Advisory study plans from the faculty sites
-        # any failure keeps the previous plans; a faculty that cannot be reached keeps what was read before
         if: steps.daily.outputs.run == '1'
         continue-on-error: true
         run: python scripts/update_advisory.py
       - name: Course descriptions («وصف المواد») from the department pages
-        # a file that cannot be downloaded keeps what was read from it before
+        # a file is read again only when it changed; pages that need OCR are read by Claude (ANTHROPIC_API_KEY)
         if: steps.daily.outputs.run == '1'
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/update_course_desc.py
-      - name: Advisory plans the text reader could not read (scanned pages), read by Claude
+      - name: Finance pages from uop.edu.jo (majors and fees, financial Q&A, grants — word for word)
         if: steps.daily.outputs.run == '1'
+        continue-on-error: true
+        run: python scripts/update_finance.py
+      - name: Organizational structure (official chart check, links to the directory)
+        continue-on-error: true
+        run: python scripts/update_org.py
+      - run: python scripts/campus/snap.py diff campus-out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: campus-data
+          path: campus-out
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 2
+
+  # 2) Everything else, on GitHub's machine as before: the files read on campus are laid over a fresh copy
+  update:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        continue-on-error: true   # nothing changed on campus, or the campus machine was off: the rest still runs
+        with:
+          name: campus-data
+          path: .
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
+        with:
+          python-version: "3.12"
+      - run: python scripts/campus/snap.py apply
+      - run: pip install requests==2.34.2 pillow==13.0.0 pdfplumber==0.11.11 pypdfium2==5.15.2
+      - name: Advisory plans the text reader could not read (scanned pages), read by Claude
+        if: needs.fetch.outputs.daily == '1'
         # needs the repository secret ANTHROPIC_API_KEY; without it this step does nothing. A reading is published only
         # when every semester adds up to the total printed in the plan.
         continue-on-error: true
@@ -84,14 +111,6 @@ jobs:
       - name: Office hours backup (from the Google Sheet service)
         continue-on-error: true
         run: python scripts/update_office_hours.py
-      - name: Finance pages from uop.edu.jo (majors and fees, financial Q&A, grants — word for word)
-        if: steps.daily.outputs.run == '1'
-        # a part whose official text no longer matches keeps its last good copy and is flagged on the pages
-        continue-on-error: true
-        run: python scripts/update_finance.py
-      - name: Organizational structure (official chart check, links to the directory)
-        continue-on-error: true
-        run: python scripts/update_org.py
       - name: Instructor pages, calendar subscriptions, seat history (every kept semester; then the default semester)
         continue-on-error: true
         run: python scripts/build_extras.py

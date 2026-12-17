@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from urllib.parse import quote, unquote, urljoin, urlparse
@@ -173,14 +174,15 @@ def render(pdf_bytes, sha, pages):
 def read(pdf_bytes, sha, cache):
     if sha in cache:
         return cache[sha]
-    with open("/tmp/_adv.pdf", "wb") as fh:
+    tmp = os.path.join(tempfile.gettempdir(), "_adv.pdf")   # Linux and the campus Windows machine
+    with open(tmp, "wb") as fh:
         fh.write(pdf_bytes)
     try:
-        plan = advisory_parse.parse("/tmp/_adv.pdf")
+        plan = advisory_parse.parse(tmp)
     except Exception as e:  # a damaged or unusual file: shown as a link only
         plan = {"error": repr(e)[:200], "years": [], "pages": [], "ok": False}
     import pdfplumber
-    with pdfplumber.open("/tmp/_adv.pdf") as pdf:
+    with pdfplumber.open(tmp) as pdf:
         plan["npages"] = len(pdf.pages)
         plan["text_pages"] = sum(1 for p in pdf.pages if len(p.chars) > 150)
     plan.pop("head", None)
