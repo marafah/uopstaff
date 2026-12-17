@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-17T04:28:01Z",
-"checked": "2026-12-17T04:28:01Z",
+"updated": "2026-12-17T06:59:16Z",
+"checked": "2026-12-17T06:59:16Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1524,
@@ -2956,14 +2956,14 @@
 "time": "[ 13:00_14:00 ] ر غير متزامن[ 11:00_12:00 ] ح وجاهي",
 "room": "B24245",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "هيئه تدريسيه",
 "building": "مبنى طب الأسنان",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 39,
+"registered": 40,
 "capacity": 40,
 "meetings": [
 {
@@ -3018,14 +3018,14 @@
 "time": "[ 11:00_12:00 ] ث غير متزامن",
 "room": "B24245",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. محمد طه احمد صالح",
 "building": "مبنى طب الأسنان",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 39,
+"registered": 40,
 "capacity": 40,
 "meetings": [
 {
@@ -3093,14 +3093,14 @@
 "time": "[ 13:00_15:00 ] ح وجاهي",
 "room": "0",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. محمد طه احمد صالح",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -24599,44 +24599,7 @@
 "code": "410111",
 "name": "اللغة العربية للمبتدئين",
 "activity": "نظري",
-"time": "[ 08:00_09:00 ] ح وجاهي ث وجاهي خ وجاهي",
-"room": "06312",
-"section": "1",
-"status": "مفتوحة",
-"instructor": "هيئه تدريسيه",
-"building": "مبنى كلية الآداب والعلوم",
-"faculty": "الآداب والعلوم",
-"department": "مركز اللغات",
-"degree": "البكالوريوس",
-"study_type": "صباحي",
-"registered": 0,
-"capacity": 30,
-"meetings": [
-{
-"day": "ح",
-"start": "08:00",
-"end": "09:00",
-"mode": "وجاهي"
-},
-{
-"day": "ث",
-"start": "08:00",
-"end": "09:00",
-"mode": "وجاهي"
-},
-{
-"day": "خ",
-"start": "08:00",
-"end": "09:00",
-"mode": "وجاهي"
-}
-]
-},
-{
-"code": "410112",
-"name": "اللغة العربية - المستوى المتوسط",
-"activity": "نظري",
-"time": "[ 14:00_15:30 ] ن وجاهي ر وجاهي",
+"time": "[ 14:00_15:00 ] ح وجاهي ث وجاهي خ وجاهي",
 "room": "06319",
 "section": "1",
 "status": "مفتوحة",
@@ -24650,15 +24613,58 @@
 "capacity": 30,
 "meetings": [
 {
-"day": "ن",
+"day": "ح",
 "start": "14:00",
-"end": "15:30",
+"end": "15:00",
 "mode": "وجاهي"
 },
 {
-"day": "ر",
+"day": "ث",
 "start": "14:00",
-"end": "15:30",
+"end": "15:00",
+"mode": "وجاهي"
+},
+{
+"day": "خ",
+"start": "14:00",
+"end": "15:00",
+"mode": "وجاهي"
+}
+]
+},
+{
+"code": "410112",
+"name": "اللغة العربية - المستوى المتوسط",
+"activity": "نظري",
+"time": "[ 14:00_15:00 ] ح وجاهي ث وجاهي خ وجاهي",
+"room": "06107",
+"section": "1",
+"status": "مفتوحة",
+"instructor": "هيئه تدريسيه",
+"building": "مبنى كلية الآداب والعلوم",
+"faculty": "الآداب والعلوم",
+"department": "مركز اللغات",
+"degree": "البكالوريوس",
+"study_type": "صباحي",
+"registered": 0,
+"capacity": 30,
+"meetings": [
+{
+"day": "ح",
+"start": "14:00",
+"end": "15:00",
+"mode": "وجاهي"
+},
+{
+"day": "ث",
+"start": "14:00",
+"end": "15:00",
+"mode": "وجاهي"
+},
+{
+"day": "خ",
+"start": "14:00",
+"end": "15:00",
 "mode": "وجاهي"
 }
 ]
@@ -27387,7 +27393,7 @@
 "code": "501302",
 "name": "الأحياء الدقيقة الصيدلانية",
 "activity": "نظري",
-"time": "[ 11:00_12:00 ] ح وجاهي ث وجاهي",
+"time": "[ 10:00_11:00 ] ح وجاهي ث وجاهي",
 "room": "0",
 "section": "1",
 "status": "مفتوحة",
@@ -27397,19 +27403,19 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
 "day": "ح",
-"start": "11:00",
-"end": "12:00",
+"start": "10:00",
+"end": "11:00",
 "mode": "وجاهي"
 },
 {
 "day": "ث",
-"start": "11:00",
-"end": "12:00",
+"start": "10:00",
+"end": "11:00",
 "mode": "وجاهي"
 }
 ]
@@ -27561,7 +27567,7 @@
 "code": "501330",
 "name": "التقنية الصيدلانية",
 "activity": "نظري",
-"time": "[ 09:30_11:00 ] ح وجاهي ث وجاهي",
+"time": "[ 11:00_12:30 ] ح وجاهي ث وجاهي",
 "room": "0",
 "section": "1",
 "status": "مفتوحة",
@@ -27576,14 +27582,14 @@
 "meetings": [
 {
 "day": "ح",
-"start": "09:30",
-"end": "11:00",
+"start": "11:00",
+"end": "12:30",
 "mode": "وجاهي"
 },
 {
 "day": "ث",
-"start": "09:30",
-"end": "11:00",
+"start": "11:00",
+"end": "12:30",
 "mode": "وجاهي"
 }
 ]
@@ -48333,14 +48339,14 @@
 "time": "[ 14:00_15:00 ] خ غير متزامن",
 "room": "B24245",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. أحمد علي محمد حسين جودة",
 "building": "مبنى طب الأسنان",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 39,
+"registered": 40,
 "capacity": 40,
 "meetings": [
 {
@@ -48408,14 +48414,14 @@
 "time": "[ 09:00_13:00 ] ن وجاهي",
 "room": "0",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. نواف اسماعيل احمد الهزايمه",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -48533,14 +48539,14 @@
 "time": "[ 09:00_12:00 ] خ وجاهي",
 "room": "0",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د.امنه طه محمد سالم",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -48658,14 +48664,14 @@
 "time": "[ 12:00_13:00 ] ر غير متزامن",
 "room": "B24245",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. عبد الكريم شعبان ابراهيم آغا",
 "building": "مبنى طب الأسنان",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 39,
+"registered": 40,
 "capacity": 40,
 "meetings": [
 {
@@ -48733,14 +48739,14 @@
 "time": "[ 12:00_16:00 ] ث وجاهي",
 "room": "0",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. عبد الكريم شعبان ابراهيم آغا",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -48858,14 +48864,14 @@
 "time": "[ 13:00_15:00 ] ن وجاهي",
 "room": "0",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. محمود احمد ميزار عبد العزيز",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -48983,14 +48989,14 @@
 "time": "[ 11:00_12:00 ] ر غير متزامن",
 "room": "B24245",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. منى الاحمدي عبد الحميد المليجي",
 "building": "مبنى طب الأسنان",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 39,
+"registered": 40,
 "capacity": 40,
 "meetings": [
 {
@@ -49058,14 +49064,14 @@
 "time": "[ 09:00_11:00 ] ر وجاهي",
 "room": "0",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. محمود احمد ميزار عبد العزيز",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -49183,14 +49189,14 @@
 "time": "[ 13:00_14:00 ] خ وجاهي",
 "room": "B24245",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. محمد علي حسان محمد",
 "building": "مبنى طب الأسنان",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 39,
+"registered": 40,
 "capacity": 40,
 "meetings": [
 {
@@ -49258,14 +49264,14 @@
 "time": "[ 09:00_11:00 ] ث وجاهي",
 "room": "0",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. محمد علي حسان محمد",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -49383,14 +49389,14 @@
 "time": "[ 10:00_11:00 ] ح غير متزامن",
 "room": "B24245",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. أيمن عبد الحفيظ محمد شناق",
 "building": "مبنى طب الأسنان",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 39,
+"registered": 40,
 "capacity": 40,
 "meetings": [
 {
@@ -49458,14 +49464,14 @@
 "time": "[ 14:00_16:00 ] ر وجاهي",
 "room": "0",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. أيمن عبد الحفيظ محمد شناق",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -49583,14 +49589,14 @@
 "time": "[ 09:00_10:00 ] ح غير متزامن",
 "room": "B24245",
 "section": "1",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. محمود احمد ميزار عبد العزيز",
 "building": "مبنى طب الأسنان",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 39,
+"registered": 40,
 "capacity": 40,
 "meetings": [
 {
