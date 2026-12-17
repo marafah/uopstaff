@@ -31,50 +31,51 @@ jobs:
     env:
       PYTHONUTF8: "1"            # Arabic text: UTF-8 everywhere on Windows too
       PYTHONIOENCODING: utf-8
+    # the campus PC also has an old Python 3.8 (too old for these packages): the launcher picks 3.12
     defaults:
       run:
         shell: cmd
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
-      - run: python -m pip install --user -q --disable-pip-version-check requests==2.34.2 pillow==13.0.0 pdfplumber==0.11.11 pypdfium2==5.15.2 pytesseract==0.3.13
-      - run: python scripts/campus/snap.py save
+      - run: py -3.12 -m pip install --user -q --disable-pip-version-check requests==2.34.2 pillow==13.0.0 pdfplumber==0.11.11 pypdfium2==5.15.2 pytesseract==0.3.13
+      - run: py -3.12 scripts/campus/snap.py save
       - name: Staff directory from uop.edu.jo
         continue-on-error: true
-        run: python scripts/update_data.py
+        run: py -3.12 scripts/update_data.py
       - name: Academic calendar from uop.edu.jo
         continue-on-error: true
-        run: python scripts/update_calendar.py
+        run: py -3.12 scripts/update_calendar.py
       - name: Study timetable from edugate.uop.edu.jo
         # the portal's semester is saved in its own folder (data/terms/<id>/), the other semesters stay as kept;
         # any mismatch fails this step only: the previous timetable stays, the other updates are still saved
         continue-on-error: true
-        run: python scripts/update_timetable.py
+        run: py -3.12 scripts/update_timetable.py
       - name: Study plans from edugate.uop.edu.jo
         continue-on-error: true
-        run: python scripts/update_study_plans.py
+        run: py -3.12 scripts/update_study_plans.py
       - name: The daily part (advisory plans, course descriptions, finance pages) — at most once a day
         # these read hundreds of pages and PDFs (about 30 minutes): once in 20 hours, or every «Run workflow» by hand
         id: daily
-        run: python scripts/campus/daily.py ${{ github.event_name }}
+        run: py -3.12 scripts/campus/daily.py ${{ github.event_name }}
       - name: Advisory study plans from the faculty sites
         if: steps.daily.outputs.run == '1'
         continue-on-error: true
-        run: python scripts/update_advisory.py
+        run: py -3.12 scripts/update_advisory.py
       - name: Course descriptions («وصف المواد») from the department pages
         # a file is read again only when it changed; pages that need OCR are read by Claude (ANTHROPIC_API_KEY)
         if: steps.daily.outputs.run == '1'
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python scripts/update_course_desc.py
+        run: py -3.12 scripts/update_course_desc.py
       - name: Finance pages from uop.edu.jo (majors and fees, financial Q&A, grants — word for word)
         if: steps.daily.outputs.run == '1'
         continue-on-error: true
-        run: python scripts/update_finance.py
+        run: py -3.12 scripts/update_finance.py
       - name: Organizational structure (official chart check, links to the directory)
         continue-on-error: true
-        run: python scripts/update_org.py
-      - run: python scripts/campus/snap.py diff campus-out
+        run: py -3.12 scripts/update_org.py
+      - run: py -3.12 scripts/campus/snap.py diff campus-out
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: campus-data

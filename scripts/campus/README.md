@@ -12,7 +12,7 @@ GitHub و Cloudflare و Google و Amazon (فُحصت بين 15 و17/12/2026)، �
 
 ## التركيب (مرة واحدة، نحو 10 دقائق)
 
-1. **Python**: نزّل Python 3.12 لـ Windows (64-bit) من <https://www.python.org/downloads/windows/>.
+1. **Python 3.12** (حتى لو كان على الجهاز Python أقدم، فهو لا يكفي لهذه الحزم ويبقى كما هو): نزّل Python 3.12 لـ Windows (64-bit) من <https://www.python.org/downloads/windows/>.
    في أول شاشة من المثبّت فعّل **Add python.exe to PATH**، وألغِ **Use admin privileges when installing py.exe**،
    ثم اختر **Install Now**. هذا التثبيت لحسابك فقط ولا يطلب صلاحية مسؤول.
 2. **البرنامج المشغّل (Runner)**: افتح
