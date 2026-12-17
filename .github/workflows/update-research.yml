@@ -33,18 +33,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update:
-    runs-on: ubuntu-latest
+  fetch:
     timeout-minutes: 300
+    # read on the computer inside the university (self-hosted runner «uop-campus»): the university's servers refuse
+    # cloud machines since 10/12/2026 (scripts/campus/README.md). It only reads; GitHub's machine commits.
+    runs-on: [self-hosted, uop-campus]
+    permissions:
+      contents: read
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    defaults:
+      run:
+        shell: cmd
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
-
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
-        with:
-          python-version: '3.12'
-
-      - run: pip install requests==2.34.2
-
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+      - run: py -3.12 -m pip install --user -q --disable-pip-version-check requests==2.34.2
+      - run: py -3.12 scripts/campus/snap.py save
       - name: Build research data
         env:
           OPENALEX_MAILTO: mohammad.arafah@uop.edu.jo
@@ -57,15 +62,32 @@ jobs:
           # the «only» input reaches the shell as data, never as code (it used to be pasted into the command itself)
           ONLY: ${{ github.event.inputs.only }}
           QUICK: ${{ github.event_name == 'push' && '1' || '0' }}   # an upload rebuilds quickly; the heavy Scopus steps run weekly   # quick rebuild after an upload; Scholar is refreshed weekly
+        # a single-researcher run is for checking a match: nothing is sent back. «only» is read by Python from the
+        # environment, never pasted into the command (no injection through the input)
         run: |
-          if [ -n "$ONLY" ]; then
-            echo "Single-researcher runs are for checking a match; the published data is not changed."
-            python scripts/update_research.py --only "$ONLY"
-            git checkout -- data/research || true
-          else
-            python scripts/update_research.py
-          fi
+          py -3.12 -c "import os, subprocess, sys; o = os.environ.get('ONLY', ''); sys.exit(subprocess.call([sys.executable, 'scripts/update_research.py'] + (['--only', o] if o else [])))"
 
+      - if: github.event.inputs.only == '' || github.event.inputs.only == null
+        run: py -3.12 scripts/campus/snap.py diff campus-out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: campus-data
+          path: campus-out
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 2
+
+  commit:
+    needs: fetch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        continue-on-error: true   # nothing changed on campus
+        with:
+          name: campus-data
+          path: .
+      - run: python3 scripts/campus/snap.py apply
       - name: Commit
         run: |
           git config user.name  "github-actions[bot]"

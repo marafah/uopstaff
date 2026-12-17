@@ -2,7 +2,10 @@
 
 منذ 10/12/2026 ترفض خوادم الجامعة (www.uop.edu.jo و edugate.uop.edu.jo) الاتصال من الشبكات السحابية الكبيرة:
 GitHub و Cloudflare و Google و Amazon (فُحصت بين 15 و17/12/2026)، ولا ترفض الشبكات العادية. لذلك صار الجزء الذي يقرأ
-مواقع الجامعة في `update-data.yml` (المهمة `fetch`) يعمل على جهاز داخل الجامعة، ويبقى الباقي على GitHub كما كان.
+مواقع الجامعة (المهمة `fetch`) يعمل على جهاز داخل الجامعة، ويبقى الحفظ على GitHub كما كان، في: `update-data.yml`
+(كل ساعة)، و`update-course-desc.yml`، و`update-finance.yml`، و`regulations-watch.yml`، و`update-research.yml` (أسبوعياً؛
+بدون SERPAPI_KEY يقرأ Google Scholar لـ40 باحثاً فقط في كل دورة، فلا يُثقل شبكة الجامعة).
+يعمل الجهاز مهمة واحدة في كل مرة، والباقي ينتظر دوره.
 
 - الجهاز يقرأ فقط، ولا يكتب في المستودع: صلاحيته `contents: read`. يرسل الملفات التي تغيّرت فقط
   (`scripts/campus/snap.py`)، وجهاز GitHub هو الذي يحفظها.

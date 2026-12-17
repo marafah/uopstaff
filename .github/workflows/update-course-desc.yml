@@ -16,18 +16,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  read:
+  fetch:
+    timeout-minutes: 90
+    # read on the computer inside the university (self-hosted runner «uop-campus»): the university's servers refuse
+    # cloud machines since 10/12/2026 (scripts/campus/README.md). It only reads; GitHub's machine commits.
+    runs-on: [self-hosted, uop-campus]
+    permissions:
+      contents: read
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    defaults:
+      run:
+        shell: cmd
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+      - run: py -3.12 -m pip install --user -q --disable-pip-version-check requests==2.34.2 pdfplumber==0.11.11 pypdfium2==5.15.2 pillow==13.0.0 pytesseract==0.3.13
+      - run: py -3.12 scripts/campus/snap.py save
+      - run: py -3.12 scripts/update_course_desc.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: py -3.12 scripts/campus/snap.py diff campus-out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: campus-data
+          path: campus-out
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 2
+
+  commit:
+    needs: fetch
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        continue-on-error: true   # nothing changed on campus
         with:
-          python-version: "3.12"
-      - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara >/dev/null
-      - run: pip install requests==2.34.2 pdfplumber==0.11.11 pypdfium2==5.15.2 pillow==13.0.0 pytesseract==0.3.13
-      - run: python scripts/update_course_desc.py
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          name: campus-data
+          path: .
+      - run: python3 scripts/campus/snap.py apply
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
