@@ -448,7 +448,12 @@ def main():
         print("no data fetched; leaving data/staff.json unchanged", file=sys.stderr)
         sys.exit(1)
 
-    # one entry per person: the same e-mail on two lists (e.g. a dean listed again by a centre) keeps the first
+    # one entry per person: the same e-mail on two lists (e.g. a dean listed again by a centre) keeps the first.
+    # «first» must not depend on which source answered this run: entries kept from the previous update are appended
+    # at the end, so a dean who is also on a centre's list flipped between the two entries every time a source failed
+    # (22/11/2026: 56 false changes). The academic list always comes first, then the administrative lists, then the board.
+    KIND_ORDER = {"academic": 0, "admin": 1, "board": 2}
+    members.sort(key=lambda m: KIND_ORDER.get(m["source"].split("_")[0], 3))   # stable: keeps each list's own order
     seen, unique = set(), []
     for m in members:
         if m["email"] and m["email"] in seen:
@@ -465,6 +470,24 @@ def main():
             if fid:
                 m["faculty"] = fid
 
+    def unit_list(units, members):
+        """the units the members belong to, by name. A unit the site's unit list did not give this run (its members kept
+        from the previous update) keeps its name from the previous update: never its internal id («universitypresident»),
+        which showed in the directory and made 206 false changes (15 and 17/12/2026)."""
+        out = [{"id": key, "name": ar, "name_en": en, "site": WWW, "unit": True} for key, ar, en, *_ in units if any(m["faculty"] == key for m in members)]
+        have = {u["id"] for u in out} | {f[0] for f in FACULTIES}
+        try:
+            with open(OUT, encoding="utf-8") as f:
+                prev = {u["id"]: u for u in json.load(f).get("faculties", []) if u.get("unit")}
+        except (OSError, ValueError):
+            prev = {}
+        for fid in dict.fromkeys(m["faculty"] for m in members):
+            if fid not in have and fid in prev:
+                out.append(prev[fid])
+                have.add(fid)
+                log(f"unit {fid}: name kept from the previous update")
+        return out
+
     corrections = apply_corrections(members, log)
     cache_photos(s, members, log)
     order = {fid: i for i, fid in enumerate([u[0] for u in units] + [f[0] for f in FACULTIES])}
@@ -473,8 +496,7 @@ def main():
     data = {
         "updated": now,
         "main_line": "+96265799555", "main_line_display": "06 5799555",
-        "faculties": [{"id": key, "name": ar, "name_en": en, "site": WWW, "unit": True} for key, ar, en, *_ in units if any(m["faculty"] == key for m in members)]
-                     + [{"id": fid, "name": ar, "name_en": en, "site": site_url(site)} for fid, ar, en, site in FACULTIES],
+        "faculties": unit_list(units, members) + [{"id": fid, "name": ar, "name_en": en, "site": site_url(site)} for fid, ar, en, site in FACULTIES],
         "ranks": [r[0] for r in RANKS], "roles": [r[1] for r in ROLES],
         "sources": sources, "failed": failed, "members": members,
         # kept with the data so the page's live update applies them too
