@@ -35,12 +35,6 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    # the university's servers refuse GitHub's machines: with these two secrets set, *.uop.edu.jo is read through
-    # the site's Cloudflare Worker (relay/worker.js, scripts/relay/sitecustomize.py); without them, directly as before
-    env:
-      PYTHONPATH: scripts/relay
-      UOP_RELAY: ${{ secrets.UOP_RELAY }}
-      UOP_RELAY_KEY: ${{ secrets.UOP_RELAY_KEY }}
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
