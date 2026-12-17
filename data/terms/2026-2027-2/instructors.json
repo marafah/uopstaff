@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-12-11T15:59:48Z",
+"updated": "2026-12-17T04:28:01Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -386,6 +386,25 @@
 "ics": "data/ics/0e3cc53fff.ics"
 },
 {
+"id": "8098ca843a",
+"name": "أ.د. محمد مصطفى محمد العبادلة",
+"sections": 4,
+"department": "الصيدلة",
+"faculty": "الصيدلة والعلوم الطبية",
+"email": "mohammed.abadleh@uop.edu.jo",
+"ext": "8800",
+"office": "8B-8240",
+"photo": "assets/photos/9effdfabf1c30492.jpg",
+"rank": "أستاذ",
+"job": "مدير مركز الدراسات الدوائية",
+"role": "مدير",
+"profile": "https://pharma.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6D006F00680061006D006D00650064002E0061006200610064006C0065006800400075006F0070002E006500640075002E006A006F00",
+"name_en": "Mohammed Mustafa Abadleh",
+"directory_id": "A:6D006F00680061006D006D00650064002E0061006200610064006C0065006800400075006F0070002E006500640075002E006A006F00",
+"corrected": false,
+"ics": "data/ics/8098ca843a.ics"
+},
+{
 "id": "ef826e1601",
 "name": "أ.د. محمود احمد محمد سعيد السلمان",
 "sections": 3,
@@ -768,7 +787,7 @@
 {
 "id": "17c3af14bf",
 "name": "د. أحمد محمد حسين علي",
-"sections": 12,
+"sections": 9,
 "department": "طب وجراحة الأسنان",
 "faculty": "طب الأسنان",
 "email": "ahmed.ali@uop.edu.jo",
@@ -825,7 +844,7 @@
 {
 "id": "9dea12a088",
 "name": "د. أميرة أحمد عبد النبي أحمد",
-"sections": 9,
+"sections": 8,
 "department": "المعالجة الترميمية والعلوم الطبية الأساسية",
 "faculty": "طب الأسنان",
 "email": "amira.ahmed@uop.edu.jo",
@@ -996,7 +1015,7 @@
 {
 "id": "c2c1223f4e",
 "name": "د. احمد قاسم محمد دراوشه",
-"sections": 8,
+"sections": 7,
 "department": "الكيمياء",
 "faculty": "الآداب والعلوم",
 "email": "adaraosheh@uop.edu.jo",
@@ -1751,7 +1770,7 @@
 "email": "diab.alnaouri@uop.edu.jo",
 "ext": "",
 "office": "4520",
-"photo": "assets/photos/7e48404bc9e3af33.jpg",
+"photo": "assets/photos/688ee60153b4b438.jpg",
 "rank": "أستاذ مساعد",
 "job": "أستاذ مساعد قسم التحريك و الوسائط المتعددة",
 "role": "",
@@ -1954,7 +1973,7 @@
 {
 "id": "4c474ba2a0",
 "name": "د. سامر أحمد الصاوي احمد",
-"sections": 9,
+"sections": 8,
 "department": "المعالجة الترميمية والعلوم الطبية الأساسية",
 "faculty": "طب الأسنان",
 "email": "samer.ahmed@uop.edu.jo",
@@ -2220,7 +2239,7 @@
 {
 "id": "c9060950cb",
 "name": "د. صائب جمال سليم خوري",
-"sections": 6,
+"sections": 5,
 "department": "الكيمياء",
 "faculty": "الآداب والعلوم",
 "email": "saib.alkhouri@uop.edu.jo",
@@ -3417,7 +3436,7 @@
 {
 "id": "b76a2f8033",
 "name": "د. محمد علي حسان محمد",
-"sections": 8,
+"sections": 11,
 "department": "",
 "faculty": "",
 "ics": "data/ics/b76a2f8033.ics"
@@ -3535,25 +3554,6 @@
 "directory_id": "A:6D006F00680061006D006D00610064002E0061006C006A0075006E00690064006900400075006F0070002E006500640075002E006A006F00",
 "corrected": false,
 "ics": "data/ics/a5f1a4a325.ics"
-},
-{
-"id": "41ec81c8d3",
-"name": "د. محمد مصطفى محمد العبادلة",
-"sections": 4,
-"department": "الصيدلة",
-"faculty": "الصيدلة والعلوم الطبية",
-"email": "mohammed.abadleh@uop.edu.jo",
-"ext": "8800",
-"office": "8B-8240",
-"photo": "assets/photos/9effdfabf1c30492.jpg",
-"rank": "أستاذ مشارك",
-"job": "مدير مركز الدراسات الدوائية",
-"role": "مدير",
-"profile": "https://pharma.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6D006F00680061006D006D00650064002E0061006200610064006C0065006800400075006F0070002E006500640075002E006A006F00",
-"name_en": "Mohammed Mustafa Abadleh",
-"directory_id": "A:6D006F00680061006D006D00650064002E0061006200610064006C0065006800400075006F0070002E006500640075002E006A006F00",
-"corrected": false,
-"ics": "data/ics/41ec81c8d3.ics"
 },
 {
 "id": "537470fda4",
@@ -4204,7 +4204,7 @@
 {
 "id": "61a01a4165",
 "name": "د. نهى اسماعيل حمودة سويدان",
-"sections": 6,
+"sections": 4,
 "department": "الكيمياء",
 "faculty": "الآداب والعلوم",
 "email": "nswweidan@uop.edu.jo",
@@ -5238,7 +5238,7 @@
 {
 "id": "e6d4b2ed66",
 "name": "م. عزالدين احمد محمد مطر",
-"sections": 8,
+"sections": 6,
 "department": "هندسة البرمجيات",
 "faculty": "تكنولوجيا المعلومات",
 "email": "imatar@uop.edu.jo",
@@ -5333,7 +5333,7 @@
 {
 "id": "790c39c7c2",
 "name": "م. ليلى عوني خليل قدورة",
-"sections": 5,
+"sections": 6,
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "faculty": "الآداب والعلوم",
 "email": "lqaddoura@uop.edu.jo",
@@ -5580,7 +5580,7 @@
 {
 "id": "b470f938af",
 "name": "م.جمال الدين السيد محمد عبد القادر",
-"sections": 12,
+"sections": 11,
 "department": "المعالجة الترميمية والعلوم الطبية الأساسية",
 "faculty": "طب الأسنان",
 "email": "gamal.abdelkader@uop.edu.jo",
@@ -5656,7 +5656,7 @@
 {
 "id": "5c9a3c6221",
 "name": "هيئه تدريسيه",
-"sections": 98,
+"sections": 99,
 "department": "",
 "faculty": "",
 "ics": "data/ics/5c9a3c6221.ics"
