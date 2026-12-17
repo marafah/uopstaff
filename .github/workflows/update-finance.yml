@@ -3,6 +3,9 @@ name: Update finance pages (fees, Q&A, grants, staff instructions)
 # the hourly «Update staff data…» workflow runs the same script; this one is for an update on demand
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/update_finance.py, .github/workflows/update-finance.yml]
   schedule:
     - cron: "41 3 * * *"   # daily, 06:41 Amman
 
@@ -32,7 +35,17 @@ jobs:
       - run: py -3.12 -m pip install --user -q --disable-pip-version-check requests==2.34.2 pypdfium2==5.15.2
       - run: py -3.12 scripts/campus/snap.py save
       - name: Finance pages from uop.edu.jo, word for word
+        env:
+          FIN_RAW: finance-raw
         run: py -3.12 scripts/update_finance.py
+      - name: What the site sent (kept two days, to check a part the reader kept)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: finance-raw
+          path: finance-raw
+          if-no-files-found: ignore
+          retention-days: 2
       - run: py -3.12 scripts/campus/snap.py diff campus-out
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:

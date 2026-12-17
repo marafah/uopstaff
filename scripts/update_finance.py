@@ -106,12 +106,17 @@ def fetcher(fixtures):
                     raise FetchError(f"{type(e).__name__}: {e}") from e
                 print(f"retry [{name}] {type(e).__name__}", file=sys.stderr)
                 time.sleep(5 * (attempt + 1))
-        if kind == "json":
-            d = r.json()["d"]
-            return d.get("results", d)
         if kind == "bin":
             return r.content
         r.encoding = "utf-8"
+        raw = os.environ.get("FIN_RAW")   # a folder: keep what the site sent (to see why a part was kept), never published
+        if raw:
+            os.makedirs(raw, exist_ok=True)
+            with open(os.path.join(raw, f"{name}.{'json' if kind == 'json' else 'html'}"), "w", encoding="utf-8") as f:
+                f.write(r.text)
+        if kind == "json":
+            d = r.json()["d"]
+            return d.get("results", d)
         return r.text
     return get
 
