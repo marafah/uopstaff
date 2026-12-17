@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/update_finance.py, .github/workflows/update-finance.yml]
+    paths: [scripts/update_finance.py, scripts/campus/finance_diag.py, .github/workflows/update-finance.yml]
   schedule:
     - cron: "41 3 * * *"   # daily, 06:41 Amman
 
@@ -38,6 +38,10 @@ jobs:
         env:
           FIN_RAW: finance-raw
         run: py -3.12 scripts/update_finance.py
+      - name: What the reader saw on the parts it kept (in this log)
+        if: always()
+        continue-on-error: true
+        run: py -3.12 scripts/campus/finance_diag.py finance-raw
       - name: What the site sent (kept two days, to check a part the reader kept)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
