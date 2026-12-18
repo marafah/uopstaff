@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-18T16:18:20Z",
-"checked": "2026-12-18T16:18:20Z",
+"updated": "2026-12-18T18:25:59Z",
+"checked": "2026-12-18T18:25:59Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1530,
@@ -14895,7 +14895,7 @@
 "department": "الأعمال والتجارة الالكترونية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 40,
 "meetings": [
 {
@@ -19178,7 +19178,7 @@
 "department": "ادارة الأعمال",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 20,
 "meetings": [
 {
@@ -19215,7 +19215,7 @@
 "department": "ادارة الأعمال",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -19289,7 +19289,7 @@
 "department": "ادارة الأعمال",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -19326,7 +19326,7 @@
 "department": "ادارة الأعمال",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -19647,7 +19647,7 @@
 "department": "العلوم المالية والمصرفية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 40,
 "meetings": [
 {
@@ -20450,7 +20450,7 @@
 "department": "إدارة سلاسل التوريد والعلوم اللوجستية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -26464,7 +26464,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 0,
 "capacity": 40,
 "meetings": [
 {
@@ -26794,7 +26794,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 40,
 "meetings": [
 {
@@ -26887,7 +26887,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 4,
+"registered": 3,
 "capacity": 40,
 "meetings": [
 {
@@ -44212,7 +44212,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 80,
 "meetings": [
 {
@@ -46207,7 +46207,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 8,
+"registered": 9,
 "capacity": 60,
 "meetings": [
 {
