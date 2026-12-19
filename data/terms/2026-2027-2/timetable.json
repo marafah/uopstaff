@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-19T06:19:52Z",
-"checked": "2026-12-19T06:19:52Z",
+"updated": "2026-12-19T17:43:50Z",
+"checked": "2026-12-19T17:43:50Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1530,
@@ -5954,7 +5954,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -12776,7 +12776,7 @@
 "department": "ادارة الأعمال",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -12998,7 +12998,7 @@
 "department": "ادارة الأعمال",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 4,
+"registered": 5,
 "capacity": 40,
 "meetings": [
 {
@@ -15673,7 +15673,7 @@
 "department": "الأعمال والتجارة الالكترونية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -16574,7 +16574,7 @@
 "department": "ذكاء الأعمال وتحليل البيانات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 6,
+"registered": 7,
 "capacity": 20,
 "meetings": [
 {
@@ -16605,7 +16605,7 @@
 "department": "ذكاء الأعمال وتحليل البيانات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 4,
+"registered": 5,
 "capacity": 40,
 "meetings": [
 {
@@ -16790,7 +16790,7 @@
 "department": "ذكاء الأعمال وتحليل البيانات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 5,
+"registered": 6,
 "capacity": 20,
 "meetings": [
 {
@@ -33990,7 +33990,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 30,
 "meetings": [
 {
@@ -34052,7 +34052,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 30,
 "meetings": [
 {
@@ -34294,7 +34294,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 16,
 "meetings": [
 {
@@ -34436,7 +34436,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 30,
 "meetings": [
 {
@@ -34504,7 +34504,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -35370,7 +35370,7 @@
 "department": "هندسة البرمجيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 30,
 "meetings": [
 {
@@ -35407,7 +35407,7 @@
 "department": "هندسة البرمجيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 30,
 "meetings": [
 {
@@ -35623,7 +35623,7 @@
 "department": "هندسة البرمجيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 6,
+"registered": 7,
 "capacity": 30,
 "meetings": [
 {
@@ -36660,7 +36660,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 24,
 "meetings": [
 {
@@ -38692,7 +38692,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 24,
 "meetings": [
 {
