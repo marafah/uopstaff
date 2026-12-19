@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-17T04:27:29Z",
+"updated": "2026-12-19T13:17:12Z",
 "main_line": "+96265799555",
 "main_line_display": "06 5799555",
 "faculties": [
@@ -4187,28 +4187,6 @@
 "photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20181009.JPG"
 },
 {
-"id": "A:6B006D0061006E0073006F006F007200400075006F0070002E006500640075002E006A006F00",
-"type": "academic",
-"faculty": 2,
-"name": "أ.د.كنزا عبدالهادي حامد منصور",
-"name_en": "Kenza Abdelhadi Mansoor",
-"job": "مساعد الرئيس للاتفاقيات والتعاون الدولي",
-"rank": "أستاذ",
-"rank_order": 1,
-"role": "مساعد عميد / رئيس",
-"sort": 4,
-"department": "الصيدلة",
-"specialization": "الصيدلة – النواتج الطبيعية والعقاقير",
-"qualification": "",
-"ext": "8113",
-"office": "119",
-"email": "kmansoor@uop.edu.jo",
-"photo": "assets/photos/2c3fbc4bbe544ea9.jpg",
-"profile": "https://pharma.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6B006D0061006E0073006F006F007200400075006F0070002E006500640075002E006A006F00",
-"source": "academic_api",
-"photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20122006.jpg"
-},
-{
 "id": "A:6D006F00680061006D006D00610064002E0061006C006D006100680061006400650065006E00400075006F0070002E006500640075002E006A006F00",
 "type": "academic",
 "faculty": 2,
@@ -4537,6 +4515,28 @@
 "profile": "https://pharma.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6E00690064006B0061006900640065006B00400075006F0070002E006500640075002E006A006F00",
 "source": "academic_api",
 "photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20070019.jpg"
+},
+{
+"id": "A:6B006D0061006E0073006F006F007200400075006F0070002E006500640075002E006A006F00",
+"type": "academic",
+"faculty": 2,
+"name": "أ.د.كنزا عبدالهادي حامد منصور",
+"name_en": "Kenza Abdelhadi Mansoor",
+"job": "عضو هيئة تدريس",
+"rank": "أستاذ",
+"rank_order": 1,
+"role": "",
+"sort": 10,
+"department": "الصيدلة",
+"specialization": "الصيدلة – النواتج الطبيعية والعقاقير",
+"qualification": "",
+"ext": "8113",
+"office": "8114",
+"email": "kmansoor@uop.edu.jo",
+"photo": "assets/photos/2c3fbc4bbe544ea9.jpg",
+"profile": "https://pharma.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=6B006D0061006E0073006F006F007200400075006F0070002E006500640075002E006A006F00",
+"source": "academic_api",
+"photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20122006.jpg"
 },
 {
 "id": "A:680061006C006D00610074007500620073006900400075006F0070002E006500640075002E006A006F00",
