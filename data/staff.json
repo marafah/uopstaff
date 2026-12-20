@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T13:25:19Z",
+"updated": "2026-12-20T16:21:06Z",
 "main_line": "+96265799555",
 "main_line_display": "06 5799555",
 "faculties": [
@@ -63,6 +63,13 @@
 "id": "healthcarecenter",
 "name": "المركز الصحي",
 "name_en": "المركز الصحي",
+"site": "https://www.uop.edu.jo",
+"unit": true
+},
+{
+"id": "nutritionclinic",
+"name": "مركز الابحاث والتثقيف التغذوي",
+"name_en": "مركز الابحاث والتثقيف التغذوي",
 "site": "https://www.uop.edu.jo",
 "unit": true
 },
@@ -188,78 +195,6 @@
 "kind": "academic",
 "url": "https://services.uop.edu.jo/InstructorProfile/Services/api/MemberInfo/GetFaculty?fact=0&deptID=0",
 "count": 314
-},
-{
-"key": "admin_fit",
-"name": "الكادر الإداري – كلية تكنولوجيا المعلومات",
-"kind": "admin",
-"url": "https://fit.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"count": 9,
-"faculty": 1
-},
-{
-"key": "admin_pharma",
-"name": "الكادر الإداري – كلية الصيدلة والعلوم الطبية",
-"kind": "admin",
-"url": "https://pharma.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"count": 18,
-"faculty": 2
-},
-{
-"key": "admin_fafs",
-"name": "الكادر الإداري – كلية العلوم الإدارية والمالية",
-"kind": "admin",
-"url": "https://fafs.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"count": 6,
-"faculty": 3
-},
-{
-"key": "admin_arch",
-"name": "الكادر الإداري – كلية العمارة والتصميم",
-"kind": "admin",
-"url": "https://arch.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"count": 21,
-"faculty": 4
-},
-{
-"key": "admin_artsci",
-"name": "الكادر الإداري – كلية الآداب والعلوم",
-"kind": "admin",
-"url": "https://artsci.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"count": 19,
-"faculty": 5
-},
-{
-"key": "admin_law",
-"name": "الكادر الإداري – كلية الحقوق",
-"kind": "admin",
-"url": "https://law.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"count": 3,
-"faculty": 9
-},
-{
-"key": "admin_mass",
-"name": "الكادر الإداري – كلية الإعلام",
-"kind": "admin",
-"url": "https://mass.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"count": 6,
-"faculty": 11
-},
-{
-"key": "admin_eng",
-"name": "الكادر الإداري – كلية الهندسة",
-"kind": "admin",
-"url": "https://eng.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"count": 6,
-"faculty": 12
-},
-{
-"key": "admin_dentist",
-"name": "الكادر الإداري – كلية طب الأسنان",
-"kind": "admin",
-"url": "https://dentist.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"count": 6,
-"faculty": 13
 },
 {
 "key": "admin_boardoftrustees",
@@ -422,6 +357,78 @@
 "faculty": "boardoftrustees"
 },
 {
+"key": "admin_fit",
+"name": "الكادر الإداري – كلية تكنولوجيا المعلومات",
+"kind": "admin",
+"url": "https://fit.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"count": 9,
+"faculty": 1
+},
+{
+"key": "admin_pharma",
+"name": "الكادر الإداري – كلية الصيدلة والعلوم الطبية",
+"kind": "admin",
+"url": "https://pharma.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"count": 18,
+"faculty": 2
+},
+{
+"key": "admin_fafs",
+"name": "الكادر الإداري – كلية العلوم الإدارية والمالية",
+"kind": "admin",
+"url": "https://fafs.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"count": 6,
+"faculty": 3
+},
+{
+"key": "admin_arch",
+"name": "الكادر الإداري – كلية العمارة والتصميم",
+"kind": "admin",
+"url": "https://arch.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"count": 21,
+"faculty": 4
+},
+{
+"key": "admin_artsci",
+"name": "الكادر الإداري – كلية الآداب والعلوم",
+"kind": "admin",
+"url": "https://artsci.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"count": 19,
+"faculty": 5
+},
+{
+"key": "admin_law",
+"name": "الكادر الإداري – كلية الحقوق",
+"kind": "admin",
+"url": "https://law.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"count": 3,
+"faculty": 9
+},
+{
+"key": "admin_mass",
+"name": "الكادر الإداري – كلية الإعلام",
+"kind": "admin",
+"url": "https://mass.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"count": 6,
+"faculty": 11
+},
+{
+"key": "admin_eng",
+"name": "الكادر الإداري – كلية الهندسة",
+"kind": "admin",
+"url": "https://eng.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"count": 6,
+"faculty": 12
+},
+{
+"key": "admin_dentist",
+"name": "الكادر الإداري – كلية طب الأسنان",
+"kind": "admin",
+"url": "https://dentist.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
+"count": 6,
+"faculty": 13
+},
+{
 "key": "board_boardoftrustees",
 "name": "مجلس الأمناء",
 "kind": "board",
@@ -430,29 +437,7 @@
 "faculty": "boardoftrustees"
 }
 ],
-"failed": [
-"مجلس الأمناء: Expecting value: line 2 column 1 (char 2)",
-"رئاسة الجامعة: Expecting value: line 2 column 1 (char 2)",
-"عمادة القبول والتسجيل: Expecting value: line 2 column 1 (char 2)",
-"مركز الحاسوب والمعلومات والسيطرة: Expecting value: line 2 column 1 (char 2)",
-"مركز التعلم الإلكتروني: Expecting value: line 2 column 1 (char 2)",
-"مركز التعليم المستمر وخدمة المجتمع: Expecting value: line 2 column 1 (char 2)",
-"دائرة الشؤون المالية: Expecting value: line 2 column 1 (char 2)",
-"دائرة الموارد البشرية: Expecting value: line 2 column 1 (char 2)",
-"التعلم الإلكتروني: Expecting value: line 2 column 1 (char 2)",
-"وحدة ضمان الجودة: Expecting value: line 2 column 1 (char 2)",
-"المركز الصحي: Expecting value: line 2 column 1 (char 2)",
-"مركز الابحاث والتثقيف التغذوي: Expecting value: line 2 column 1 (char 2)",
-"مكتبة البترا: Expecting value: line 2 column 1 (char 2)",
-"عمادة شؤون الطلبة: Expecting value: line 2 column 1 (char 2)",
-"جامعة خضراء: Expecting value: line 2 column 1 (char 2)",
-"حضانة جامعة البترا: Expecting value: line 2 column 1 (char 2)",
-"دائرة الخدمات العامة: Expecting value: line 2 column 1 (char 2)",
-"نادي جامعة البترا: Expecting value: line 2 column 1 (char 2)",
-"دائرة اللوازم والمشتريات: Expecting value: line 2 column 1 (char 2)",
-"مجلس الأمناء: Expecting value: line 2 column 1 (char 2)",
-"board: Expecting value: line 2 column 1 (char 2)"
-],
+"failed": [],
 "members": [
 {
 "id": "B:boardoftrustees:1",
@@ -2017,6 +2002,72 @@
 "photo_src": "https://www.uop.edu.jo/En/HealthcareCenter/PublishingImages/Staff/Walid%20Naamneh.jpg"
 },
 {
+"id": "S:nutritionclinic:20",
+"type": "admin",
+"faculty": "nutritionclinic",
+"name": "فاتنة عفانة",
+"name_en": "Fatena Afaneh",
+"job": "مشرف مختبر",
+"rank": "",
+"rank_order": 99,
+"role": "",
+"sort": 30,
+"department": "",
+"specialization": "",
+"qualification": "بكالوريوس – جامعة البلقاء التطبيقية",
+"ext": "8404",
+"office": "عيادة التغذية",
+"email": "fatena.afaneh@uop.edu.jo",
+"photo": "",
+"profile": "https://www.uop.edu.jo/Ar/nutritionclinic/Pages/AdministrativeStaff.aspx",
+"source": "admin_nutritionclinic",
+"photo_src": ""
+},
+{
+"id": "S:nutritionclinic:19",
+"type": "admin",
+"faculty": "nutritionclinic",
+"name": "نغم عبد الحميد إرشيد",
+"name_en": "Nagham Abd-Al Hameed Irshaid",
+"job": "مشرف مختبر",
+"rank": "",
+"rank_order": 99,
+"role": "",
+"sort": 30,
+"department": "",
+"specialization": "",
+"qualification": "بكالوريوس – جامعة البترا",
+"ext": "8404",
+"office": "عيادة التغذية",
+"email": "nirshaid@uop.edu.jo",
+"photo": "",
+"profile": "https://www.uop.edu.jo/Ar/nutritionclinic/Pages/AdministrativeStaff.aspx",
+"source": "admin_nutritionclinic",
+"photo_src": ""
+},
+{
+"id": "S:nutritionclinic:18",
+"type": "admin",
+"faculty": "nutritionclinic",
+"name": "نور محمد حامد",
+"name_en": "Noor Mohamad Hamed",
+"job": "مشرف مختبر",
+"rank": "",
+"rank_order": 99,
+"role": "",
+"sort": 30,
+"department": "",
+"specialization": "",
+"qualification": "بكالوريوس – جامعة البترا",
+"ext": "8404",
+"office": "عيادة التغذية",
+"email": "nhamed@uop.edu.jo",
+"photo": "",
+"profile": "https://www.uop.edu.jo/Ar/nutritionclinic/Pages/AdministrativeStaff.aspx",
+"source": "admin_nutritionclinic",
+"photo_src": ""
+},
+{
 "id": "S:uoplibrary:27",
 "type": "admin",
 "faculty": "uoplibrary",
@@ -2913,6 +2964,28 @@
 "ext": "5960",
 "office": "دائرة اللوازم والمشتريات",
 "email": "eabumuall@uop.edu.jo",
+"photo": "",
+"profile": "https://www.uop.edu.jo/Ar/ProcurementSuppliesDepartment/Pages/AdministrativeStaff.aspx",
+"source": "admin_procurementsuppliesdepartment",
+"photo_src": ""
+},
+{
+"id": "S:procurementsuppliesdepartment:4",
+"type": "admin",
+"faculty": "procurementsuppliesdepartment",
+"name": "محمود عمر دبش",
+"name_en": "Mahmoud Omar Dabash",
+"job": "أمين مستودع",
+"rank": "",
+"rank_order": 99,
+"role": "",
+"sort": 30,
+"department": "",
+"specialization": "",
+"qualification": "بكالوريوس محاسبة – جامعة العلوم التطبيقية",
+"ext": "5920",
+"office": "دائرة اللوازم والمشتريات",
+"email": "mdabash@uop.edu.jo",
 "photo": "",
 "profile": "https://www.uop.edu.jo/Ar/ProcurementSuppliesDepartment/Pages/AdministrativeStaff.aspx",
 "source": "admin_procurementsuppliesdepartment",
@@ -5126,28 +5199,6 @@
 "photo_src": "https://pharma.uop.edu.jo/PublishingImages/Stuff/Ammar%20Rusras.jpg"
 },
 {
-"id": "S:pharma:20",
-"type": "admin",
-"faculty": 2,
-"name": "فاتنة فيصل عبد المجيد عفانة",
-"name_en": "Fatena Faisal Abdul Majeed Afaneh",
-"job": "مشرف مختبر",
-"rank": "",
-"rank_order": 99,
-"role": "",
-"sort": 30,
-"department": "",
-"specialization": "",
-"qualification": "بكالوريوس تغذية وتصنيع غذائي – جامعة البلقاء التطبيقية",
-"ext": "8403",
-"office": "كلية الصيدلة والعلوم الطبية",
-"email": "fatena.afaneh@uop.edu.jo",
-"photo": "assets/photos/023566a5b8ec0b24.jpg",
-"profile": "https://pharma.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"source": "admin_pharma",
-"photo_src": "https://pharma.uop.edu.jo/PublishingImages/Stuff/Fatena%20Afaneh.jpg"
-},
-{
 "id": "S:pharma:24",
 "type": "admin",
 "faculty": 2,
@@ -5236,28 +5287,6 @@
 "photo_src": "https://pharma.uop.edu.jo/PublishingImages/Stuff/%D9%86%D8%A7%D9%87%D8%AF%20%D8%B7%D8%A7%D9%87%D8%B1%20%D8%B9%D8%A7%D8%B1%D9%81%20%D9%82%D8%B9%D8%AF%D8%A7%D9%86%20.JPG"
 },
 {
-"id": "S:pharma:18",
-"type": "admin",
-"faculty": 2,
-"name": "نغم عبد الحميد حافظ إرشيد",
-"name_en": "Nagham Abdulhameed Hafez Irshaid",
-"job": "مشرف مختبر",
-"rank": "",
-"rank_order": 99,
-"role": "",
-"sort": 30,
-"department": "",
-"specialization": "",
-"qualification": "بكالوريوس تغذية وحميات سريرية – جامعة البترا",
-"ext": "8403",
-"office": "كلية الصيدلة والعلوم الطبية",
-"email": "nirshaid@uop.edu.jo",
-"photo": "assets/photos/ef13b27f398e3366.jpg",
-"profile": "https://pharma.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"source": "admin_pharma",
-"photo_src": "https://pharma.uop.edu.jo/PublishingImages/Stuff/Nagham%20Irshaid.jpg"
-},
-{
 "id": "S:pharma:12",
 "type": "admin",
 "faculty": 2,
@@ -5278,28 +5307,6 @@
 "profile": "https://pharma.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
 "source": "admin_pharma",
 "photo_src": "https://pharma.uop.edu.jo/PublishingImages/Stuff/%D9%86%D9%88%D8%B1%20%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%AD%D8%B3%D9%86%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B2%20.JPG"
-},
-{
-"id": "S:pharma:16",
-"type": "admin",
-"faculty": 2,
-"name": "نور محمد صبحي حامد",
-"name_en": "Nour Mohammed Subhi Hamed",
-"job": "مشرف مختبر",
-"rank": "",
-"rank_order": 99,
-"role": "",
-"sort": 30,
-"department": "",
-"specialization": "",
-"qualification": "بكالوريوس تغذية – جامعة البترا",
-"ext": "8404",
-"office": "كلية الصيدلة والعلوم الطبية",
-"email": "nhamed@uop.edu.jo",
-"photo": "assets/photos/0d2377b448643c0d.jpg",
-"profile": "https://pharma.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"source": "admin_pharma",
-"photo_src": "https://pharma.uop.edu.jo/PublishingImages/Stuff/%D9%86%D9%88%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B5%D8%A8%D8%AD%D9%8A%20%D8%AD%D8%A7%D9%85%D8%AF%20.JPG"
 },
 {
 "id": "S:pharma:17",
@@ -11110,26 +11117,26 @@
 "photo_src": "https://eng.uop.edu.jo/PublishingImages/Stuff/Eng.%20Aseel%20Assaf.jpg"
 },
 {
-"id": "S:eng:8",
+"id": "S:greencampus:21",
 "type": "admin",
 "faculty": 12,
-"name": "م. أنوار حسن مفلح الشوابكة",
-"name_en": "Eng. Anwar Hasan Muflih Alshawabkah",
-"job": "مشرف مختبر",
+"name": "م. أنوار حسن الشوابكة",
+"name_en": "Eng. Anwar Hasan Alshawabkah",
+"job": "مهندس محترف، قسم الهندسة المدنية، كلية الهندسة",
 "rank": "",
 "rank_order": 99,
 "role": "",
 "sort": 30,
 "department": "",
 "specialization": "",
-"qualification": "ماجستير في الهندسة المدنية / نقل ومرور – الجامعة الأردنية",
+"qualification": "ماجستير في الهندسة المدنية / هندسة المرور والنقل – الجامعة الأردنية",
 "ext": "2115",
 "office": "كلية الهندسة",
 "email": "anwar.shawabkah@uop.edu.jo",
-"photo": "assets/photos/436a704b94514501.jpg",
-"profile": "https://eng.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"source": "admin_eng",
-"photo_src": "https://eng.uop.edu.jo/PublishingImages/Stuff/Eng.%20Anwar%20Alshawabkah.jpg"
+"photo": "assets/photos/ea850cf57b982f42.jpg",
+"profile": "https://www.uop.edu.jo/Ar/GreenCampus/Pages/AdministrativeStaff.aspx",
+"source": "admin_greencampus",
+"photo_src": "https://www.uop.edu.jo/En/GreenCampus/PublishingImages/Staff/Eng.%20Anwar%20Alshawabkah.JPG"
 },
 {
 "id": "S:eng:5",
@@ -11984,28 +11991,6 @@
 "ext": "24016",
 "office": "كلية طب الأسنان",
 "email": "saja.almalahmeh@uop.edu.jo",
-"photo": "",
-"profile": "https://dentist.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"source": "admin_dentist",
-"photo_src": ""
-},
-{
-"id": "S:dentist:8",
-"type": "admin",
-"faculty": 13,
-"name": "محمود عمر دبش",
-"name_en": "Mahmoud Omar Dabash",
-"job": "مأمور مستودع",
-"rank": "",
-"rank_order": 99,
-"role": "",
-"sort": 30,
-"department": "",
-"specialization": "",
-"qualification": "بكالوريوس محاسبة – جامعة العلوم التطبيقية",
-"ext": "5920",
-"office": "دائرة اللوازم والمشتريات",
-"email": "mdabash@uop.edu.jo",
 "photo": "",
 "profile": "https://dentist.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
 "source": "admin_dentist",

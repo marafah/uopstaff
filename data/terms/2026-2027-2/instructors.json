@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-12-20T11:13:22Z",
+"updated": "2026-12-20T16:21:38Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -2353,7 +2353,7 @@
 {
 "id": "68948bfd92",
 "name": "د. عامر محمد عزت مصطفى الجوخدار",
-"sections": 4,
+"sections": 5,
 "department": "هندسة العمارة",
 "faculty": "العمارة و التصميم",
 "email": "amer.aljokhadar@uop.edu.jo",
@@ -3995,7 +3995,7 @@
 {
 "id": "efccaed3f4",
 "name": "د. ميادة فهمي حسين",
-"sections": 4,
+"sections": 3,
 "department": "التصميم الداخلي",
 "faculty": "العمارة و التصميم",
 "email": "malhayali@uop.edu.jo",
@@ -5143,7 +5143,7 @@
 {
 "id": "7725911a65",
 "name": "م. سوزان عطا فارس الزير",
-"sections": 5,
+"sections": 6,
 "department": "التصميم الداخلي",
 "faculty": "العمارة و التصميم",
 "email": "salzeer@uop.edu.jo",
@@ -5276,7 +5276,7 @@
 {
 "id": "e3f8255d3a",
 "name": "م. فاتن يوسف زيدان النشاش",
-"sections": 5,
+"sections": 6,
 "department": "التصميم الداخلي",
 "faculty": "العمارة و التصميم",
 "email": "falnashash@uop.edu.jo",
@@ -5561,7 +5561,7 @@
 {
 "id": "2a6337777e",
 "name": "م. يوسف محمد عبدالله الحاج عبد",
-"sections": 5,
+"sections": 6,
 "department": "تكنولوجيا تصميم الفيلم الرقمي",
 "faculty": "العمارة و التصميم",
 "email": "yousef.alhaj@uop.edu.jo",
@@ -5656,7 +5656,7 @@
 {
 "id": "5c9a3c6221",
 "name": "هيئه تدريسيه",
-"sections": 99,
+"sections": 94,
 "department": "",
 "faculty": "",
 "ics": "data/ics/5c9a3c6221.ics"

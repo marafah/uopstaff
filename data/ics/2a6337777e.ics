@@ -90,6 +90,18 @@ DESCRIPTION:نظري · وجاهي · الإعلام الترويجي ال
  رقمي – الإعلام
 END:VEVENT
 BEGIN:VEVENT
+UID:a71c334435da475b@uopstaff
+DTSTAMP:20270314T000000Z
+DTSTART;TZID=Asia/Amman:20270318T110000
+DTEND;TZID=Asia/Amman:20270318T140000
+RRULE:FREQ=WEEKLY;BYDAY=TH;UNTIL=20270622T205959Z
+SUMMARY:208120 التمثيل البصري المدعوم بالذكاء ا
+ لاصطناعي – ش1
+LOCATION:4228 – مبنى كلية العمارة والتصميم
+DESCRIPTION:نظري · وجاهي · تكنولوجيا تصميم الف
+ يلم الرقمي – العمارة و التصميم
+END:VEVENT
+BEGIN:VEVENT
 UID:3d89fc37e3ddf26d@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270314T120000
