@@ -90,15 +90,14 @@ DESCRIPTION:نظري · وجاهي · العلوم التربوية / ال
  تربية الرياضية – الآداب والعلوم
 END:VEVENT
 BEGIN:VEVENT
-UID:d9a376a667fdbed6@uopstaff
+UID:7edf7b450cf79b57@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270314T090000
 DTEND;TZID=Asia/Amman:20270314T100000
 RRULE:FREQ=WEEKLY;BYDAY=TU,SU;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270516T090000,20270518T090000,20270525T090000,2027
  0606T090000
-SUMMARY:411213 مناهج وأساليب تدريس التربية الري
- اضية – ش1
+SUMMARY:411212 مناهج التربية الرياضية – ش1
 LOCATION:06113 – مبنى كلية الآداب والعلوم
 DESCRIPTION:نظري · وجاهي · العلوم التربوية / ال
  تربية الرياضية – الآداب والعلوم

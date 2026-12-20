@@ -578,13 +578,13 @@ DESCRIPTION:نظري · وجاهي · العلوم التربوية / ال
  تربية الرياضية – الآداب والعلوم
 END:VEVENT
 BEGIN:VEVENT
-UID:17d1d7819143790b@uopstaff
+UID:fb1235814090e385@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270315T110000
 DTEND;TZID=Asia/Amman:20270315T120000
 RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270517T110000,20270519T110000
-SUMMARY:411362 كرة اليد (2) – ش1
+SUMMARY:411368 كرة اليد (2) – ش1
 LOCATION:إلكتروني
 DESCRIPTION:نظري · وجاهي · العلوم التربوية / ال
  تربية الرياضية – الآداب والعلوم
@@ -602,13 +602,13 @@ DESCRIPTION:نظري · وجاهي · العلوم التربوية / ال
  تربية الرياضية – الآداب والعلوم
 END:VEVENT
 BEGIN:VEVENT
-UID:7cf2c96275c4545b@uopstaff
+UID:bc78a578e9f3507b@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270315T093000
 DTEND;TZID=Asia/Amman:20270315T103000
 RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270622T205959Z
 EXDATE;TZID=Asia/Amman:20270517T093000,20270519T093000
-SUMMARY:411465 كرة سلة (2) – ش1
+SUMMARY:411467 كرة سلة (2) – ش1
 LOCATION:إلكتروني
 DESCRIPTION:نظري · وجاهي · العلوم التربوية / ال
  تربية الرياضية – الآداب والعلوم
