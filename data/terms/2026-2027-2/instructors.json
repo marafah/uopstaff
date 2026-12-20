@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-12-20T06:27:12Z",
+"updated": "2026-12-20T11:13:22Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -1230,7 +1230,7 @@
 "email": "inas.abuqaddom@uop.edu.jo",
 "ext": "",
 "office": "",
-"photo": "",
+"photo": "assets/photos/5742cb2c027d2e13.jpg",
 "rank": "أستاذ مساعد",
 "job": "عضو هيئة تدريس",
 "role": "",
@@ -2011,7 +2011,7 @@
 {
 "id": "40b048f0f1",
 "name": "د. سامي محمد محمود الوقاد",
-"sections": 6,
+"sections": 5,
 "department": "العلوم المالية والمصرفية",
 "faculty": "العلوم الادارية والمالية",
 "email": "swaqqad@uop.edu.jo",
@@ -3227,7 +3227,7 @@
 {
 "id": "68713c4040",
 "name": "د. محمد احمد محمد علقم",
-"sections": 3,
+"sections": 4,
 "department": "المحاسبة",
 "faculty": "العلوم الادارية والمالية",
 "email": "malqam@uop.edu.jo",

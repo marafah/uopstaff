@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T17:43:16Z",
+"updated": "2026-12-20T11:12:51Z",
 "main_line": "+96265799555",
 "main_line_display": "06 5799555",
 "faculties": [
@@ -225,7 +225,7 @@
 "name": "الكادر الإداري – مركز الحاسوب والمعلومات والسيطرة",
 "kind": "admin",
 "url": "https://www.uop.edu.jo/Ar/ComputerCenter/Pages/AdministrativeStaff.aspx",
-"count": 15,
+"count": 14,
 "faculty": "computercenter"
 },
 {
@@ -329,7 +329,7 @@
 "name": "الكادر الإداري – دائرة الخدمات العامة",
 "kind": "admin",
 "url": "https://www.uop.edu.jo/Ar/GeneralServicesDepartment/Pages/AdministrativeStaff.aspx",
-"count": 5,
+"count": 4,
 "faculty": "generalservicesdepartment"
 },
 {
@@ -2838,28 +2838,6 @@
 "photo_src": ""
 },
 {
-"id": "S:generalservicesdepartment:22",
-"type": "admin",
-"faculty": "generalservicesdepartment",
-"name": "فؤاد الغبن",
-"name_en": "Foad Ghaben",
-"job": "",
-"rank": "",
-"rank_order": 99,
-"role": "",
-"sort": 30,
-"department": "",
-"specialization": "",
-"qualification": "دبلوم صحافة وإعلام – كلية المجتمع العربي",
-"ext": "",
-"office": "المجمع الإداري",
-"email": "fghaben@uop.edu.jo",
-"photo": "assets/photos/f87db8efb9262b11.jpg",
-"profile": "https://www.uop.edu.jo/Ar/GeneralServicesDepartment/Pages/AdministrativeStaff.aspx",
-"source": "admin_generalservicesdepartment",
-"photo_src": "https://www.uop.edu.jo/En/GeneralServicesDepartment/PublishingImages/Staff/Foad%20Ghaben.jpg"
-},
-{
 "id": "S:generalservicesdepartment:19",
 "type": "admin",
 "faculty": "generalservicesdepartment",
@@ -3389,10 +3367,10 @@
 "ext": "",
 "office": "",
 "email": "inas.abuqaddom@uop.edu.jo",
-"photo": "",
+"photo": "assets/photos/5742cb2c027d2e13.jpg",
 "profile": "https://fit.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=69006E00610073002E0061006200750071006100640064006F006D00400075006F0070002E006500640075002E006A006F00",
 "source": "academic_api",
-"photo_src": ""
+"photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20261042.jpg"
 },
 {
 "id": "A:68006F007300730061006D002E006D00750073007400610066006100400075006F0070002E006500640075002E006A006F00",
