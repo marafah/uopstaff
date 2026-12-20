@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T11:12:51Z",
+"updated": "2026-12-20T13:25:19Z",
 "source": "https://www.uop.edu.jo/Ar/MoreAbout/Documents/OrganizationalStructure.pdf",
 "revision": "Rev.E",
 "revision_date": "2023-12-20",
@@ -762,7 +762,7 @@
 "unit": {
 "id": "13",
 "name": "كلية طب الأسنان",
-"count": 37,
+"count": 38,
 "academic": 32
 },
 "people": [
@@ -1595,7 +1595,7 @@
 "unit": {
 "id": "2",
 "name": "كلية الصيدلة والعلوم الطبية",
-"count": 55,
+"count": 58,
 "academic": 39
 },
 "people": [
@@ -1629,8 +1629,8 @@
 "kind": "clinic",
 "unit": {
 "id": "nutritionclinic",
-"name": "مركز الابحاث والتثقيف التغذوي",
-"count": 3,
+"name": "",
+"count": 0,
 "academic": 0
 },
 "people": []
@@ -2606,7 +2606,7 @@
 "unit": {
 "id": "procurementsuppliesdepartment",
 "name": "دائرة اللوازم والمشتريات",
-"count": 5,
+"count": 4,
 "academic": 0
 },
 "people": [
