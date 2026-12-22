@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T16:21:06Z",
+"updated": "2026-12-22T09:00:04Z",
 "main_line": "+96265799555",
 "main_line_display": "06 5799555",
 "faculties": [
@@ -194,7 +194,7 @@
 "name": "الهيئة التدريسية – خدمة الملفات الأكاديمية",
 "kind": "academic",
 "url": "https://services.uop.edu.jo/InstructorProfile/Services/api/MemberInfo/GetFaculty?fact=0&deptID=0",
-"count": 314
+"count": 315
 },
 {
 "key": "admin_boardoftrustees",
@@ -3945,6 +3945,28 @@
 "photo_src": ""
 },
 {
+"id": "A:73006D006100720069006500400075006F0070002E006500640075002E006A006F00",
+"type": "academic",
+"faculty": 1,
+"name": "م.سعاد مرعي",
+"name_en": "م.سعاد مرعي",
+"job": "عضو هيئة تدريس",
+"rank": "مشرف مختبر",
+"rank_order": 6,
+"role": "",
+"sort": 10,
+"department": "علم الحاسوب",
+"specialization": "- – -",
+"qualification": "",
+"ext": "-",
+"office": "0",
+"email": "smarie@uop.edu.jo",
+"photo": "",
+"profile": "https://fit.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=73006D006100720069006500400075006F0070002E006500640075002E006A006F00",
+"source": "academic_api",
+"photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/-"
+},
+{
 "id": "S:fit:14",
 "type": "admin",
 "faculty": 1,
@@ -4075,28 +4097,6 @@
 "profile": "https://www.uop.edu.jo/Ar/AdmissionsAndRegistration/Pages/AdministrativeStaff.aspx",
 "source": "admin_admissionsandregistration",
 "photo_src": ""
-},
-{
-"id": "S:fit:9",
-"type": "admin",
-"faculty": 1,
-"name": "سعاد جمال مرعي",
-"name_en": "Suad Jamal Marie",
-"job": "مشرف مختبر",
-"rank": "",
-"rank_order": 99,
-"role": "",
-"sort": 30,
-"department": "",
-"specialization": "",
-"qualification": "بكالوريوس – جامعة الزيتونة الأهلية الخاصة",
-"ext": "7321",
-"office": "كلية تكنولوجيا المعلومات",
-"email": "smarie@uop.edu.jo",
-"photo": "assets/photos/939c7c6a9db999d5.jpg",
-"profile": "https://fit.uop.edu.jo/Ar/Pages/AllAdministrativeStaff.aspx",
-"source": "admin_fit",
-"photo_src": "https://fit.uop.edu.jo/PublishingImages/stuff/%D8%B3%D8%B9%D8%A7%D8%AF%20%D8%AC%D9%85%D8%A7%D9%84%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%85%D8%B1%D8%B9%D9%8A%20.jpg"
 },
 {
 "id": "S:fit:16",

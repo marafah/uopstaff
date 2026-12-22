@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T16:21:06Z",
+"updated": "2026-12-22T09:00:04Z",
 "source": "https://www.uop.edu.jo/Ar/MoreAbout/Documents/OrganizationalStructure.pdf",
 "revision": "Rev.E",
 "revision_date": "2023-12-20",
@@ -1223,7 +1223,7 @@
 "id": "1",
 "name": "كلية تكنولوجيا المعلومات",
 "count": 50,
-"academic": 42
+"academic": 43
 },
 "people": [
 {
@@ -1339,7 +1339,7 @@
 "kind": "academic-dept",
 "from_directory": true,
 "dept": "علم الحاسوب",
-"count": 17,
+"count": 18,
 "people": [
 {
 "id": "A:6D006F00680061006D006D00610064002E0061006C006F007500640061007400400075006F0070002E006500640075002E006A006F00",
