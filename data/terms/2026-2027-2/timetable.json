@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-22T22:03:00Z",
-"checked": "2026-12-22T22:03:00Z",
+"updated": "2026-12-23T00:00:33Z",
+"checked": "2026-12-23T00:00:33Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1528,
@@ -35500,7 +35500,7 @@
 "department": "هندسة البرمجيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 6,
+"registered": 7,
 "capacity": 24,
 "meetings": [
 {
@@ -37995,7 +37995,7 @@
 "department": "علم البيانات والذكاء الاصطناعي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -38168,7 +38168,7 @@
 "department": "علم البيانات والذكاء الاصطناعي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -38421,7 +38421,7 @@
 "department": "علم البيانات والذكاء الاصطناعي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 24,
 "meetings": [
 {
