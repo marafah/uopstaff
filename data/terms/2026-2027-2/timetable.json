@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-23T10:13:19Z",
-"checked": "2026-12-23T10:13:19Z",
+"updated": "2026-12-23T14:25:29Z",
+"checked": "2026-12-23T14:25:29Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1529,
@@ -964,7 +964,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 36,
+"registered": 39,
 "capacity": 40,
 "meetings": [
 {
@@ -1112,7 +1112,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 36,
+"registered": 39,
 "capacity": 40,
 "meetings": [
 {
@@ -1205,7 +1205,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 17,
+"registered": 19,
 "capacity": 20,
 "meetings": [
 {
@@ -1223,14 +1223,14 @@
 "time": "[ 09:00_12:00 ] خ وجاهي",
 "room": "0",
 "section": "2",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. سامر أحمد الصاوي احمد",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -1330,7 +1330,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 36,
+"registered": 39,
 "capacity": 40,
 "meetings": [
 {
@@ -1367,7 +1367,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 17,
+"registered": 19,
 "capacity": 20,
 "meetings": [
 {
@@ -1385,14 +1385,14 @@
 "time": "[ 08:00_10:00 ] ر وجاهي",
 "room": "0",
 "section": "2",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "د. أميرة أحمد عبد النبي أحمد",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -1566,7 +1566,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 36,
+"registered": 39,
 "capacity": 40,
 "meetings": [
 {
@@ -1677,7 +1677,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 17,
+"registered": 19,
 "capacity": 20,
 "meetings": [
 {
@@ -1695,14 +1695,14 @@
 "time": "[ 08:00_11:00 ] ث وجاهي",
 "room": "0",
 "section": "2",
-"status": "مفتوحة",
+"status": "مغلقة",
 "instructor": "م.جمال الدين السيد محمد عبد القادر",
 "building": "-",
 "faculty": "طب الأسنان",
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 19,
+"registered": 20,
 "capacity": 20,
 "meetings": [
 {
@@ -1802,7 +1802,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 36,
+"registered": 39,
 "capacity": 40,
 "meetings": [
 {
@@ -1877,7 +1877,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 36,
+"registered": 39,
 "capacity": 40,
 "meetings": [
 {
@@ -3025,7 +3025,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 40,
 "meetings": [
 {
@@ -3106,7 +3106,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 40,
 "meetings": [
 {
@@ -3231,7 +3231,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 20,
 "meetings": [
 {
@@ -4224,7 +4224,7 @@
 "department": "الكيمياء",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -4348,7 +4348,7 @@
 "department": "الكيمياء",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -5818,7 +5818,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -6059,7 +6059,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 40,
 "meetings": [
 {
@@ -6325,7 +6325,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 5,
+"registered": 6,
 "capacity": 40,
 "meetings": [
 {
@@ -6908,7 +6908,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 12,
+"registered": 13,
 "capacity": 40,
 "meetings": [
 {
@@ -7002,7 +7002,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 14,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -7181,7 +7181,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -7206,7 +7206,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 16,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -7237,7 +7237,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 2,
-"capacity": 16,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -7305,7 +7305,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 20,
 "meetings": [
 {
 "day": "ن",
@@ -7336,7 +7336,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 2,
-"capacity": 15,
+"capacity": 20,
 "meetings": [
 {
 "day": "ن",
@@ -7367,7 +7367,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -7404,7 +7404,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -7441,7 +7441,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 12,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -7472,7 +7472,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 2,
-"capacity": 12,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -7596,7 +7596,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 17,
+"capacity": 20,
 "meetings": [
 {
 "day": "ح",
@@ -7633,7 +7633,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 2,
-"capacity": 17,
+"capacity": 20,
 "meetings": [
 {
 "day": "ح",
@@ -7738,7 +7738,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 16,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -8135,7 +8135,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -8166,7 +8166,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -8197,7 +8197,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -8228,7 +8228,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -8259,7 +8259,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -8290,7 +8290,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -8327,7 +8327,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -8364,7 +8364,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -8401,7 +8401,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -8426,7 +8426,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -8451,7 +8451,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -8476,7 +8476,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -8507,7 +8507,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -8544,7 +8544,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 30,
 "meetings": [
 {
 "day": "ن",
@@ -8581,7 +8581,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -8618,7 +8618,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 18,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -8655,7 +8655,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 18,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -8692,7 +8692,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 18,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -8729,7 +8729,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 18,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -8797,7 +8797,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -8834,7 +8834,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -8871,7 +8871,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -9081,7 +9081,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 16,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -9118,7 +9118,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 16,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -9155,7 +9155,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 2,
-"capacity": 16,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -9192,7 +9192,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -9229,7 +9229,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -9681,7 +9681,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -9718,7 +9718,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -9749,7 +9749,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -9786,7 +9786,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -9823,7 +9823,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -9854,7 +9854,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -9885,7 +9885,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -9916,7 +9916,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -9953,7 +9953,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -10108,7 +10108,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -10145,7 +10145,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -10182,7 +10182,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -10213,7 +10213,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -10250,7 +10250,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -10287,7 +10287,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 2,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -10318,7 +10318,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -10355,7 +10355,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 2,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -10392,7 +10392,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -10429,7 +10429,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -10503,7 +10503,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 2,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -10540,7 +10540,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 3,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -10664,7 +10664,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -10695,7 +10695,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 3,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -10726,7 +10726,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -10763,7 +10763,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -10800,7 +10800,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -10837,7 +10837,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -10874,7 +10874,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -10911,7 +10911,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -10948,7 +10948,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -10979,7 +10979,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -11010,7 +11010,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -11035,7 +11035,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -11072,7 +11072,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -11109,7 +11109,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -11140,7 +11140,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 2,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -11171,7 +11171,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -11208,7 +11208,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -11239,7 +11239,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -11270,7 +11270,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 20,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -11369,7 +11369,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -11394,7 +11394,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -11425,7 +11425,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -11456,7 +11456,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 1,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -11493,7 +11493,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -11530,7 +11530,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -11567,7 +11567,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "خ",
@@ -11604,7 +11604,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -11641,7 +11641,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -11672,7 +11672,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -11709,7 +11709,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -11740,7 +11740,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ن",
@@ -11771,7 +11771,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -11808,7 +11808,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "س",
@@ -11845,7 +11845,7 @@
 "degree": "البكالوريوس",
 "study_type": "صباحي",
 "registered": 0,
-"capacity": 15,
+"capacity": 23,
 "meetings": [
 {
 "day": "ح",
@@ -21568,7 +21568,7 @@
 "department": "اللغة الانجليزية وآدابها",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 3,
 "capacity": 30,
 "meetings": [
 {
@@ -21667,7 +21667,7 @@
 "department": "اللغة الانجليزية وآدابها",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -28411,7 +28411,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 9,
 "meetings": [
 {
@@ -28672,7 +28672,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 40,
 "meetings": [
 {
@@ -29504,7 +29504,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 9,
+"registered": 10,
 "capacity": 40,
 "meetings": [
 {
@@ -29690,7 +29690,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 6,
+"registered": 7,
 "capacity": 20,
 "meetings": [
 {
@@ -30665,7 +30665,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -30702,7 +30702,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 20,
 "meetings": [
 {
@@ -31540,7 +31540,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 20,
 "meetings": [
 {
@@ -31596,7 +31596,7 @@
 "department": "التغذية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 11,
+"registered": 10,
 "capacity": 20,
 "meetings": [
 {
@@ -32949,7 +32949,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 36,
+"registered": 39,
 "capacity": 40,
 "meetings": [
 {
@@ -33383,7 +33383,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -33650,7 +33650,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 24,
 "meetings": [
 {
@@ -33805,7 +33805,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 30,
 "meetings": [
 {
@@ -34597,7 +34597,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 30,
 "meetings": [
 {
@@ -35321,7 +35321,7 @@
 "department": "هندسة البرمجيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 30,
 "meetings": [
 {
@@ -35395,7 +35395,7 @@
 "department": "هندسة البرمجيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -36327,7 +36327,7 @@
 "department": "هندسة البرمجيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 6,
+"registered": 7,
 "capacity": 20,
 "meetings": [
 {
@@ -36469,7 +36469,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -36506,7 +36506,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 30,
 "meetings": [
 {
@@ -36642,7 +36642,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 24,
 "meetings": [
 {
@@ -36772,7 +36772,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -36809,7 +36809,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 24,
 "meetings": [
 {
@@ -37173,7 +37173,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 24,
 "meetings": [
 {
@@ -37284,7 +37284,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 4,
+"registered": 5,
 "capacity": 24,
 "meetings": [
 {
@@ -37432,7 +37432,7 @@
 "department": "علم البيانات والذكاء الاصطناعي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 24,
 "meetings": [
 {
@@ -37611,7 +37611,7 @@
 "department": "علم البيانات والذكاء الاصطناعي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -38643,7 +38643,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 24,
 "meetings": [
 {
@@ -38889,7 +38889,7 @@
 "department": "القانون الخاص",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -38994,7 +38994,7 @@
 "department": "القانون الخاص",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -39786,7 +39786,7 @@
 "department": "القانون العام",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -39928,7 +39928,7 @@
 "department": "القانون العام",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -40533,7 +40533,7 @@
 "department": "القانون الخاص",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -44799,7 +44799,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 80,
 "meetings": [
 {
@@ -45559,7 +45559,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 80,
 "meetings": [
 {
@@ -48509,7 +48509,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 40,
 "meetings": [
 {
@@ -48634,7 +48634,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 20,
 "meetings": [
 {
@@ -48759,7 +48759,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 20,
 "meetings": [
 {
@@ -48834,7 +48834,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 40,
 "meetings": [
 {
@@ -48959,7 +48959,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 20,
 "meetings": [
 {
@@ -49084,7 +49084,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 20,
 "meetings": [
 {
@@ -49159,7 +49159,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 40,
 "meetings": [
 {
@@ -49284,7 +49284,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 20,
 "meetings": [
 {
@@ -49359,7 +49359,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 40,
 "meetings": [
 {
@@ -49484,7 +49484,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 20,
 "meetings": [
 {
@@ -49559,7 +49559,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 40,
 "meetings": [
 {
@@ -49684,7 +49684,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 20,
 "meetings": [
 {
@@ -49759,7 +49759,7 @@
 "department": "طب وجراحة الأسنان",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 9,
 "capacity": 40,
 "meetings": [
 {
