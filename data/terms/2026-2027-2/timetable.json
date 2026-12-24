@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-24T11:35:04Z",
-"checked": "2026-12-24T11:35:04Z",
+"updated": "2026-12-24T15:57:59Z",
+"checked": "2026-12-24T15:57:59Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1529,
@@ -20629,7 +20629,7 @@
 "department": "اللغة العربية وآدابها",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -23343,7 +23343,7 @@
 "department": "العلوم التربوية / الطفولة المبكرة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 60,
 "meetings": [
 {
@@ -23522,7 +23522,7 @@
 "department": "العلوم التربويه / تربية الطفل",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
