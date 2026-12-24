@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-24T21:36:49Z",
-"checked": "2026-12-24T21:36:49Z",
+"updated": "2026-12-24T23:31:23Z",
+"checked": "2026-12-24T23:31:23Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1529,
@@ -39668,7 +39668,7 @@
 "department": "القانون العام",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -40274,7 +40274,7 @@
 "department": "القانون العام",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 0,
 "capacity": 30,
 "meetings": [
 {
@@ -46232,7 +46232,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 1,
 "capacity": 60,
 "meetings": [
 {
