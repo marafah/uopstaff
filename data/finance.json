@@ -742,36 +742,7 @@
   },
   "instructions": "تعليمات رقم (27) لسنة 2015 - تعليمات المنح والتشغيل لطلبة جامعة البترا"
  },
- "review": [
-  {
-   "part": "fees",
-   "kind": "fetch",
-   "reason": "HTTPError: 404 Client Error: Not Found for url: https://www.uop.edu.jo/_api/web/lists/getbytitle('UniversityMajor')/items?$expand=Faculty&$select=Faculty/TitleAR,Faculty/ID,Title,TitleAR,MajorType,NumberOfHours,LowRate,LowRateAR,LowRate2,LowRate2AR,CostOfHour,CostOfHour2,ID,LinkAR&$orderby=Order0%20asc&$top=1000",
-   "url": "https://www.uop.edu.jo/Ar/AdmissionsAndRegistration/Pages/AllCourses.aspx",
-   "since": "2026-12-24T13:55:17+03:00"
-  },
-  {
-   "part": "finance",
-   "kind": "fetch",
-   "reason": "HTTPError: 404 Client Error: Not Found for url: https://www.uop.edu.jo/en/FinanceDepartment/_api/web/lists/getbytitle('ContentItems')/items?$select=ID,TitleAR,DescriptionAR&$top=500",
-   "url": "https://www.uop.edu.jo/Ar/FinanceDepartment/Pages/ImportantFinancialInformation.aspx",
-   "since": "2026-12-24T13:55:17+03:00"
-  },
-  {
-   "part": "grants",
-   "kind": "fetch",
-   "reason": "HTTPError: 404 Client Error: Not Found for url: https://www.uop.edu.jo/Ar/AdmissionsAndRegistration/Pages/AcademicGrants.aspx",
-   "url": "https://www.uop.edu.jo/Ar/AdmissionsAndRegistration/Pages/AcademicGrants.aspx",
-   "since": "2026-12-24T13:55:17+03:00"
-  },
-  {
-   "part": "docs",
-   "kind": "fetch",
-   "reason": "HTTPError: 404 Client Error: Not Found for url: https://www.uop.edu.jo/Ar/MoreAbout/Pages/GuideLawsRegulationsInstructions.aspx",
-   "url": "https://www.uop.edu.jo/Ar/AdmissionsAndRegistration/Pages/AllCourses.aspx",
-   "since": "2026-12-24T13:55:17+03:00"
-  }
- ],
+ "review": [],
  "changes": [
   {
    "part": "docs",
@@ -801,8 +772,8 @@
   "grants": "feaf0b4565fa492e00c53505d3c1d48e9e6b18836cf2e8c290e6bb0e434d0e24",
   "docs": "27312521d98daf4efe212e37dc2e05e15881687bfcff769b5b31a0e5380a84c0"
  },
- "checked": "2026-12-24T13:55:17+03:00",
- "updated": "2026-12-24T13:55:17+03:00",
+ "checked": "2026-12-24T14:35:49+03:00",
+ "updated": "2026-12-24T14:35:49+03:00",
  "docs_index": {
   "overtime_faculty": {
    "title": "تعليمات العمل الإضافي لأعضاء الهيئة التدريسية والمحاضرين المتفرغين في جامعة البترا لسنة 2017",

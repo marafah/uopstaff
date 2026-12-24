@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-24T07:55:13Z",
-"checked": "2026-12-24T07:55:13Z",
+"updated": "2026-12-24T11:35:04Z",
+"checked": "2026-12-24T11:35:04Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1529,
@@ -29628,7 +29628,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -29659,7 +29659,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
