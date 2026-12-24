@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-22T16:52:04Z",
+"updated": "2026-12-24T07:54:42Z",
 "source": "https://www.uop.edu.jo/Ar/MoreAbout/Documents/OrganizationalStructure.pdf",
 "revision": "Rev.E",
 "revision_date": "2023-12-20",
@@ -905,8 +905,8 @@
 "unit": {
 "id": "4",
 "name": "كلية العمارة والتصميم",
-"count": 51,
-"academic": 29
+"count": 52,
+"academic": 30
 },
 "people": [
 {
@@ -1023,7 +1023,7 @@
 "kind": "academic-dept",
 "from_directory": true,
 "dept": "هندسة العمارة",
-"count": 8,
+"count": 9,
 "people": []
 }
 ]

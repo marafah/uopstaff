@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T14:24:55Z",
+"updated": "2026-12-24T07:54:42Z",
 "main_line": "+96265799555",
 "main_line_display": "06 5799555",
 "faculties": [
@@ -194,7 +194,7 @@
 "name": "الهيئة التدريسية – خدمة الملفات الأكاديمية",
 "kind": "academic",
 "url": "https://services.uop.edu.jo/InstructorProfile/Services/api/MemberInfo/GetFaculty?fact=0&deptID=0",
-"count": 315
+"count": 316
 },
 {
 "key": "admin_boardoftrustees",
@@ -7243,6 +7243,28 @@
 "profile": "https://arch.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=64006900610062002E0061006C006E0061006F00750072006900400075006F0070002E006500640075002E006A006F00",
 "source": "academic_api",
 "photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20242021.png"
+},
+{
+"id": "A:61006D0072006F002E0079006100670068006900400075006F0070002E006500640075002E006A006F00",
+"type": "academic",
+"faculty": 4,
+"name": "د. عمرو عبدالله عبدالمطلب ياغي",
+"name_en": "Amro Abdallah Yaghi",
+"job": "عضو هيئة تدريسية",
+"rank": "أستاذ مساعد",
+"rank_order": 3,
+"role": "",
+"sort": 10,
+"department": "هندسة العمارة",
+"specialization": "هندسة معمارية – Urban Planning and Design Activism",
+"qualification": "",
+"ext": "2425",
+"office": "2425",
+"email": "amro.yaghi@uop.edu.jo",
+"photo": "assets/photos/5722fe4fb8458c45.jpg",
+"profile": "https://arch.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=61006D0072006F002E0079006100670068006900400075006F0070002E006500640075002E006A006F00",
+"source": "academic_api",
+"photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20193001.JPG"
 },
 {
 "id": "A:6E002E00660061007900790061006400400075006F0070002E006500640075002E006A006F00",
