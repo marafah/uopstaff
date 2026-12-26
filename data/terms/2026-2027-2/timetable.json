@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-26T04:20:34Z",
-"checked": "2026-12-26T04:20:34Z",
+"updated": "2026-12-26T13:14:59Z",
+"checked": "2026-12-26T13:14:59Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1529,
@@ -17722,7 +17722,7 @@
 "department": "التسويق الرقمي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 0,
 "capacity": 40,
 "meetings": [
 {
@@ -19178,7 +19178,7 @@
 "department": "ادارة الأعمال",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 40,
 "meetings": [
 {
@@ -24356,7 +24356,7 @@
 "department": "العلوم التربويه / معلم الصف",
 "degree": "الماجستير",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -24406,7 +24406,7 @@
 "department": "العلوم التربويه / معلم الصف",
 "degree": "الماجستير",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -26167,7 +26167,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 40,
 "meetings": [
 {
@@ -39786,7 +39786,7 @@
 "department": "القانون العام",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -40163,7 +40163,7 @@
 "department": "القانون العام",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -42696,7 +42696,7 @@
 "department": "العلاقات العامة والترويج الرقمي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 30,
 "meetings": [
 {
@@ -45163,7 +45163,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 6,
+"registered": 7,
 "capacity": 80,
 "meetings": [
 {
@@ -45559,7 +45559,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 5,
+"registered": 6,
 "capacity": 80,
 "meetings": [
 {
@@ -47638,7 +47638,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 6,
+"registered": 5,
 "capacity": 80,
 "meetings": [
 {
