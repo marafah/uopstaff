@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-25T22:13:47Z",
-"checked": "2026-12-25T22:13:47Z",
+"updated": "2026-12-26T04:20:34Z",
+"checked": "2026-12-26T04:20:34Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1529,
@@ -5818,7 +5818,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 40,
 "meetings": [
 {
@@ -6090,7 +6090,7 @@
 "department": "العلوم الأساسية / الرياضيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -33414,7 +33414,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -33594,7 +33594,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -36580,7 +36580,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 4,
+"registered": 5,
 "capacity": 24,
 "meetings": [
 {
@@ -47638,7 +47638,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 5,
+"registered": 6,
 "capacity": 80,
 "meetings": [
 {
