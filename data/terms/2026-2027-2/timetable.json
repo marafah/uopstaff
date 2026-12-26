@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-26T18:11:17Z",
-"checked": "2026-12-26T18:11:17Z",
+"updated": "2026-12-26T20:30:15Z",
+"checked": "2026-12-26T20:30:15Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1529,
@@ -23689,7 +23689,7 @@
 "department": "العلوم التربويه / معلم الصف",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 60,
 "meetings": [
 {
