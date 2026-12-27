@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-27T16:16:53Z",
-"checked": "2026-12-27T16:16:53Z",
+"updated": "2026-12-27T19:12:22Z",
+"checked": "2026-12-27T19:12:22Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1529,
@@ -7632,7 +7632,7 @@
 "department": "هندسة العمارة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -10286,7 +10286,7 @@
 "department": "التصميم الجرافيكي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 23,
 "meetings": [
 {
@@ -14617,7 +14617,7 @@
 "department": "المحاسبة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -14685,7 +14685,7 @@
 "department": "المحاسبة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -23689,7 +23689,7 @@
 "department": "العلوم التربويه / معلم الصف",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 60,
 "meetings": [
 {
@@ -27361,7 +27361,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 6,
+"registered": 7,
 "capacity": 40,
 "meetings": [
 {
@@ -27994,7 +27994,7 @@
 "department": "الصيدلة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 7,
+"registered": 8,
 "capacity": 40,
 "meetings": [
 {
@@ -33805,7 +33805,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 30,
 "meetings": [
 {
@@ -34003,7 +34003,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 5,
+"registered": 4,
 "capacity": 30,
 "meetings": [
 {
@@ -34065,7 +34065,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -37871,7 +37871,7 @@
 "department": "علم البيانات والذكاء الاصطناعي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 5,
+"registered": 4,
 "capacity": 30,
 "meetings": [
 {
@@ -39056,7 +39056,7 @@
 "department": "القانون الخاص",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 20,
 "meetings": [
 {
@@ -39087,7 +39087,7 @@
 "department": "القانون الخاص",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -39297,7 +39297,7 @@
 "department": "القانون الخاص",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 20,
 "meetings": [
 {
@@ -39495,7 +39495,7 @@
 "department": "القانون الخاص",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 30,
 "meetings": [
 {
@@ -40200,7 +40200,7 @@
 "department": "القانون العام",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 2,
+"registered": 3,
 "capacity": 30,
 "meetings": [
 {
@@ -43122,7 +43122,7 @@
 "department": "الهندسة المدنية",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 20,
 "meetings": [
 {
@@ -45404,7 +45404,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 9,
+"registered": 10,
 "capacity": 80,
 "meetings": [
 {
@@ -46158,7 +46158,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 8,
+"registered": 10,
 "capacity": 60,
 "meetings": [
 {
@@ -46195,7 +46195,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 4,
+"registered": 5,
 "capacity": 60,
 "meetings": [
 {
@@ -46750,7 +46750,7 @@
 "department": "اللغة الانجليزية وآدابها",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 60,
 "meetings": [
 {
@@ -47046,7 +47046,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 80,
 "meetings": [
 {
