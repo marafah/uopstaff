@@ -89,6 +89,18 @@ DESCRIPTION:نظري · وجاهي · التصميم الداخلي – ا
  لعمارة و التصميم
 END:VEVENT
 BEGIN:VEVENT
+UID:7bf3f917cb45e351@uopstaff
+DTSTAMP:20270314T000000Z
+DTSTART;TZID=Asia/Amman:20270318T103000
+DTEND;TZID=Asia/Amman:20270318T133000
+RRULE:FREQ=WEEKLY;BYDAY=TH;UNTIL=20270622T205959Z
+SUMMARY:202364 مهارات مهنية للتصميم الداخلي – ش
+ 1
+LOCATION:4220 – مبنى كلية العمارة والتصميم
+DESCRIPTION:نظري · وجاهي · التصميم الداخلي – ا
+ لعمارة و التصميم
+END:VEVENT
+BEGIN:VEVENT
 UID:b5598fe418656cc0@uopstaff
 DTSTAMP:20270314T000000Z
 DTSTART;TZID=Asia/Amman:20270314T080000
