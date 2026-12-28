@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-12-28T08:18:11Z",
+"updated": "2026-12-28T12:32:10Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -2300,25 +2300,6 @@
 "directory_id": "A:64007500680061002E0061006C0073006D00610064006900400075006F0070002E006500640075002E006A006F00",
 "corrected": false,
 "ics": "data/ics/66239ce830.ics"
-},
-{
-"id": "3ab5292313",
-"name": "د. ضرار حسن عبد القادر عبد القادر",
-"sections": 4,
-"department": "الصيدلة",
-"faculty": "الصيدلة والعلوم الطبية",
-"email": "derar.balawi@uop.edu.jo",
-"ext": "8211",
-"office": "",
-"photo": "assets/photos/23582a63ad830575.jpg",
-"rank": "أستاذ مشارك",
-"job": "عضو هيئة تدريس",
-"role": "",
-"profile": "https://pharma.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=640065007200610072002E00620061006C00610077006900400075006F0070002E006500640075002E006A006F00",
-"name_en": "Derar Hasan abdel-Qader",
-"directory_id": "A:640065007200610072002E00620061006C00610077006900400075006F0070002E006500640075002E006A006F00",
-"corrected": false,
-"ics": "data/ics/3ab5292313.ics"
 },
 {
 "id": "5c8f2d6262",
@@ -4778,6 +4759,25 @@
 "directory_id": "A:73006100660069006E006F00750072002E006100620061007A006100400075006F0070002E006500640075002E006A006F00",
 "corrected": false,
 "ics": "data/ics/94441f6cbf.ics"
+},
+{
+"id": "8c729fa5e7",
+"name": "د.ضرار حسن عبد القادر عبد القادر",
+"sections": 4,
+"department": "الصيدلة",
+"faculty": "الصيدلة والعلوم الطبية",
+"email": "derar.balawi@uop.edu.jo",
+"ext": "8211",
+"office": "",
+"photo": "assets/photos/23582a63ad830575.jpg",
+"rank": "أستاذ مشارك",
+"job": "عضو هيئة تدريس",
+"role": "",
+"profile": "https://pharma.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=640065007200610072002E00620061006C00610077006900400075006F0070002E006500640075002E006A006F00",
+"name_en": "Derar Hasan abdel-Qader",
+"directory_id": "A:640065007200610072002E00620061006C00610077006900400075006F0070002E006500640075002E006A006F00",
+"corrected": false,
+"ics": "data/ics/8c729fa5e7.ics"
 },
 {
 "id": "98ebbfe685",
