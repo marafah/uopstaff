@@ -1,6 +1,6 @@
 {
 "term": "الفصل الثاني 2027/2026",
-"updated": "2026-12-28T12:32:10Z",
+"updated": "2026-12-28T19:15:00Z",
 "teaching": {
 "start": "2027-03-14",
 "end": "2027-06-22",
@@ -1072,7 +1072,7 @@
 {
 "id": "3a3473d423",
 "name": "د. اسامة منير يوسف نعيم",
-"sections": 2,
+"sections": 1,
 "department": "التصميم الداخلي",
 "faculty": "العمارة و التصميم",
 "email": "o.naim@uop.edu.jo",
@@ -3984,7 +3984,7 @@
 {
 "id": "efccaed3f4",
 "name": "د. ميادة فهمي حسين",
-"sections": 4,
+"sections": 3,
 "department": "التصميم الداخلي",
 "faculty": "العمارة و التصميم",
 "email": "malhayali@uop.edu.jo",
@@ -4022,7 +4022,7 @@
 {
 "id": "8f15d67f33",
 "name": "د. ناصر ثابت احمد المغربي الحسني",
-"sections": 6,
+"sections": 5,
 "department": "التصميم الداخلي",
 "faculty": "العمارة و التصميم",
 "email": "nalmughrabi@uop.edu.jo",
@@ -5151,7 +5151,7 @@
 {
 "id": "7725911a65",
 "name": "م. سوزان عطا فارس الزير",
-"sections": 6,
+"sections": 5,
 "department": "التصميم الداخلي",
 "faculty": "العمارة و التصميم",
 "email": "salzeer@uop.edu.jo",
@@ -5664,7 +5664,7 @@
 {
 "id": "5c9a3c6221",
 "name": "هيئه تدريسيه",
-"sections": 90,
+"sections": 88,
 "department": "",
 "faculty": "",
 "ics": "data/ics/5c9a3c6221.ics"
