@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-27T20:47:18Z",
+"updated": "2026-12-28T08:17:38Z",
 "main_line": "+96265799555",
 "main_line_display": "06 5799555",
 "faculties": [
@@ -5727,6 +5727,28 @@
 "photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/%D8%AF.%20%D8%B3%D9%87%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AC%D8%A7%D8%BA%D9%88%D8%A8%20%281%292022112756312.jpg"
 },
 {
+"id": "A:73006900730073006100400075006F0070002E006500640075002E006A006F00",
+"type": "academic",
+"faculty": 3,
+"name": "د. سوزان سمير ذيب عيسى",
+"name_en": "Suzan Sameer Issa",
+"job": "استاذ مشارك",
+"rank": "أستاذ مشارك",
+"rank_order": 2,
+"role": "",
+"sort": 10,
+"department": "العلوم المالية والمصرفية",
+"specialization": "العلوم المالية والمصرفية – المصارف",
+"qualification": "",
+"ext": "9206",
+"office": "9206",
+"email": "sissa@uop.edu.jo",
+"photo": "assets/photos/da671a41e8379f62.jpg",
+"profile": "https://fafs.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=73006900730073006100400075006F0070002E006500640075002E006A006F00",
+"source": "academic_api",
+"photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20070164.jpeg"
+},
+{
 "id": "A:6D0061006C00710061006D00400075006F0070002E006500640075002E006A006F00",
 "type": "academic",
 "faculty": 3,
@@ -6033,28 +6055,6 @@
 "profile": "https://fafs.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=730075006A006F00750064002E0061006C006B0068006100740069006200400075006F0070002E006500640075002E006A006F00",
 "source": "academic_api",
 "photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20251003.jpeg"
-},
-{
-"id": "A:73006900730073006100400075006F0070002E006500640075002E006A006F00",
-"type": "academic",
-"faculty": 3,
-"name": "د. سوزان سمير ذيب عيسى",
-"name_en": "Suzan Sameer Issa",
-"job": "استاذ مشارك",
-"rank": "أستاذ مساعد",
-"rank_order": 3,
-"role": "",
-"sort": 10,
-"department": "العلوم المالية والمصرفية",
-"specialization": "العلوم المالية والمصرفية – المصارف",
-"qualification": "",
-"ext": "9206",
-"office": "9206",
-"email": "sissa@uop.edu.jo",
-"photo": "assets/photos/da671a41e8379f62.jpg",
-"profile": "https://fafs.uop.edu.jo/Ar/Pages/AcademicStaffInfo.aspx?uid=73006900730073006100400075006F0070002E006500640075002E006A006F00",
-"source": "academic_api",
-"photo_src": "https://services.uop.edu.jo/InstructorProfile/ProfileImage/20070164.jpeg"
 },
 {
 "id": "A:740061007200690071002E00740061006C006100660068006100400075006F0070002E006500640075002E006A006F00",
