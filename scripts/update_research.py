@@ -530,7 +530,33 @@ def _scopus_row(e):
             'EID': e.get('eid', ''), 'Open Access': 'Yes' if str(e.get('openaccessFlag')).lower() == 'true' else '',
             'ISSN': '; '.join(x for x in [e.get('prism:issn', ''), e.get('prism:eIssn', '')] if x),
             'Author(s) ID': ';'.join(a.get('authid', '') for a in (e.get('author') or [])),
-            'Authors': e.get('dc:creator', '')}
+            'Authors': e.get('dc:creator', ''), '_affs': _scopus_affs(e)}
+
+
+def _scopus_affs(e):
+    """[[institution, country]] of one document in the API's complete view (one entry per Scopus affiliation profile)"""
+    out = []
+    for a in (e.get('affiliation') or []):
+        nm, c = (html.unescape(str(a.get(k) or '')).strip() for k in ('affilname', 'affiliation-country'))
+        if (nm or c) and [nm, c] not in out:
+            out.append([nm, c])
+    return out
+
+
+def save_scopus_docs(rows):
+    """data/research/scopus_docs.json: the university's Scopus documents with their co-authoring institutions, for
+    research_collab.py. The light runs do not ask Scopus, so they rebuild the page from this copy."""
+    affs = sum(1 for r in rows if r.get('_affs'))
+    before = len((load_json(os.path.join(OUT, 'scopus_docs.json'), {}) or {}).get('docs') or [])
+    if affs < 0.9 * len(rows) or len(rows) < 0.9 * before:   # an incomplete answer never replaces a good copy
+        log(f'  ! scopus_docs.json kept: {len(rows)} documents, {affs} with affiliations (before: {before})')
+        return
+    cols = ['EID', 'Year', 'Cited by', 'Title', 'Source title', 'ISSN']
+    index, docs = {}, []
+    for r in rows:
+        docs.append([r.get(c) or '' for c in cols] + [[index.setdefault(tuple(a), len(index)) for a in r.get('_affs') or []]])
+    save_json('scopus_docs.json', {'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d'), 'source': 'Scopus Search API',
+                                   'cols': cols + ['affs'], 'affs': [list(a) for a in index], 'docs': docs})
 
 
 def scopus_query_all(query, full, limit=5000):
@@ -559,6 +585,11 @@ def scopus_search_docs(researchers_ids=()):
     if not full:
         rows, state = scopus_query_all(f'AF-ID({UOP_AFID})', full=False)
     log(f'scopus api: {len(rows)} documents ({"complete view" if full else "standard view"}, {state})')
+    if full:
+        try:
+            save_scopus_docs(rows)
+        except Exception as e:  # noqa: BLE001  (an extra; never fail the run for it)
+            log(f'  ! scopus_docs.json: {e}')
     if not rows or full:
         return rows
     by_eid = {r['EID']: r for r in rows if r['EID']}

@@ -1,5 +1,5 @@
 /* intl.html: who University of Petra publishes with outside the university: countries, institutions, and over time,
-   from the official Scopus export (collab.json, every co-author affiliation per document), filterable by faculty and
+   from Scopus (collab.json, every co-author affiliation per document), filterable by faculty and
    period; and partners worth approaching among Jordanian universities: strong in a subject area (their Scopus documents
    of the last five years) but with few joint documents with Petra yet. */
 (async function () {
@@ -34,7 +34,7 @@
   <section class="rs-section rs-kpis" id="it-kpis"></section>
   <nav class="rs-tabs no-print" id="it-tabs"><button data-t="ctry"><i class="bi bi-globe2"></i> الدول</button><button data-t="inst"><i class="bi bi-bank"></i> المؤسسات الشريكة</button><button data-t="trend"><i class="bi bi-graph-up"></i> عبر السنوات</button><button data-t="jo"><i class="bi bi-lightbulb"></i> شركاء أردنيون مقترحون</button></nav>
   <div id="it-body"></div>
-  <p class="rs-note">المصدر: تصدير Scopus الرسمي لجامعة البترا (${esc(C.source || '')}، ${R.n(C.docs_total)} وثيقة) وعمود الانتماءات لكل مؤلف؛ تُوحَّد أسماء المؤسسات آلياً، فقد تظهر مؤسسة بأكثر من اسم أو يُدمج فرعان. تصفية الكلية تعتمد على مطابقة باحثي البترا في الوثيقة.</p>`;
+  <p class="rs-note">المصدر: وثائق جامعة البترا في Scopus (${esc(C.source || '')}، ${R.n(C.docs_total)} وثيقة) وعمود الانتماءات لكل مؤلف؛ تُوحَّد أسماء المؤسسات آلياً، فقد تظهر مؤسسة بأكثر من اسم أو يُدمج فرعان. تصفية الكلية تعتمد على مطابقة باحثي البترا في الوثيقة.</p>`;
 
   const sel = () => docs.filter(d => d.y >= st.from && d.y <= st.to && (!st.fac || d.fac.includes(st.fac)));
   function kpis(S) {

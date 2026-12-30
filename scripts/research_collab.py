@@ -1,7 +1,8 @@
-"""External collaboration of University of Petra (data/research/collab.json), from the official Scopus export of the
-university (data/research/scopus_export/*.csv, column «Affiliations»): every co-authoring institution and country per
-document, linked to the Petra researchers of this site; plus, from the Jordan comparison (jordan/docs.tsv), how strong
-each Jordanian university is in every Scopus subject area and how much it already publishes with Petra.
+"""External collaboration of University of Petra (data/research/collab.json): every co-authoring institution and country
+per document, from the Scopus API (data/research/scopus_docs.json, saved by the full runs of update_research.py). The
+official Scopus export (data/research/scopus_export/*.csv, column «Affiliations») fills in what the API did not return,
+and is the only source when there is no API copy. Documents are linked to the Petra researchers of this site; plus,
+from the Jordan comparison (jordan/docs.tsv), how strong each Jordanian university is in every Scopus subject area and how much it already publishes with Petra.
 
 Run on its own (python scripts/research_collab.py) or from update_research.py; it only reads local files."""
 import csv
@@ -97,12 +98,47 @@ def quartiles():
     return by_issn, by_title
 
 
-def build():
+def api_rows():
+    """(rows shaped like the CSV export, date) from scopus_docs.json; ([], '') when there is no API copy"""
+    path = os.path.join(OUT, 'scopus_docs.json')
+    if not os.path.exists(path):
+        return [], ''
+    D = json.load(open(path, encoding='utf-8'))
+    # «;» separates affiliations in the export; Scopus sends no country for a few profiles
+    affs = [', '.join(x.replace(';', ',') for x in a if x) for a in D['affs']]
+    rows = []
+    for d in D['docs']:
+        r = dict(zip(D['cols'], d))
+        r['Affiliations'] = '; '.join(affs[i] for i in r.pop('affs'))
+        rows.append(r)
+    return rows, D.get('updated', '')
+
+
+def load_rows():
+    """(documents, source label): the API copy first, completed by the newest export"""
     csv.field_size_limit(10 ** 9)
     files = sorted(glob.glob(os.path.join(OUT, 'scopus_export', '*.csv')))
-    if not files:
+    exported = []
+    if files:
+        with open(files[-1], encoding='utf-8-sig', newline='') as f:
+            exported = list(csv.DictReader(f))
+    rows, date = api_rows()
+    if not rows:
+        return exported, os.path.basename(files[-1]) if files else ''
+    by_eid = {r['EID']: r for r in rows if r.get('EID')}
+    for x in exported:
+        r = by_eid.get(x.get('EID'))
+        if r is None:
+            rows.append(x)
+        elif not r['Affiliations']:
+            r['Affiliations'] = x.get('Affiliations') or ''
+    return rows, f'Scopus API {date}'
+
+
+def build():
+    rows, source = load_rows()
+    if not rows:
         return None
-    rows = list(csv.DictReader(open(files[-1], encoding='utf-8-sig')))
     works = json.load(open(os.path.join(OUT, 'works.json'), encoding='utf-8'))['works']
     by_eid = {w['eid'].replace('2-s2.0-', ''): w for w in works if w.get('eid')}
     by_issn, by_title = quartiles()
@@ -155,7 +191,7 @@ def build():
         out_docs.append([d['y'], d['c'], fx.get(d['f'], -1), d['q'], sorted(ix[k] for k in d['inst'] if k in ix),
                          sorted(cx[c] for c in d['ctry']), d['r'], d['id'], d['t'][:220], d['v'][:120]])
     insts = [[names[k].most_common(1)[0][0], country_of[k].most_common(1)[0][0]] for k in keep]
-    out = {'source': os.path.basename(files[-1]), 'docs_total': len(docs), 'fields': fields,
+    out = {'source': source, 'docs_total': len(docs), 'fields': fields,
            'countries': [[c, ISO.get(c, '')] for c in clist], 'insts': insts, 'docs': out_docs,
            'cols': ['y', 'c', 'f', 'q', 'inst', 'ctry', 'r', 'id', 't', 'v'], 'jo': jordan_partners()}
     return out
@@ -206,11 +242,11 @@ def jordan_partners():
 def main():
     out = build()
     if not out:
-        print('collab: no Scopus export')
+        print('collab: no Scopus documents (API copy or export)')
         return
     with open(os.path.join(OUT, 'collab.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-    print(f"collab: {out['docs_total']} documents, {len(out['insts'])} institutions, {len(out['countries'])} countries")
+    print(f"collab: {out['source']}, {out['docs_total']} documents, {len(out['insts'])} institutions, {len(out['countries'])} countries")
 
 
 if __name__ == '__main__':
