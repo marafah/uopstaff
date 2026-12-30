@@ -98,18 +98,44 @@ def quartiles():
     return by_issn, by_title
 
 
+# a Scopus affiliation profile can be a unit of a university («School of Business University of Jordan») or name no
+# institution at all («Faculty of Medicine», Egypt)
+UNIT = re.compile(r'^(the\s+)?(faculty|facult[ée]|school|college|department|dept\.?|division)\b', re.I)
+# institutions whose profile name has none of the words of UNI and ORG
+ORG_API = re.compile(r'niversi[td]|yliopisto|ülikool|h[oö]g?[sc]h?s?kol|hochschule|\b[ée]cole\b|pharmaceutical|commission|society|'
+                     r'authority|administration, |\bdrug administration|healthcare|directorate|aviation|\bhct-|cirad|astrazeneca', re.I)
+
+
+def api_institutions(affs):
+    """{index of an affiliation in the API copy: (institution or '', country)}: units are given to their university,
+    '' = a unit whose university Scopus does not name"""
+    parents = defaultdict(set)
+    for nm, c in affs:
+        if UNI.search(nm) and not UNIT.match(nm):
+            parents[c].add(nm)
+    out = {}
+    for i, (nm, c) in enumerate(affs):
+        if UNIT.match(nm):
+            k = key(nm)
+            up = [p for p in parents[c] if k.endswith(' ' + key(p))]
+            got = max(up, key=len) if up else (institution(f'{nm}, {c}') or ('',))[0] if UNI.search(nm) else ''
+        else:
+            got = nm if UNI.search(nm) or ORG.search(nm) or ORG_API.search(nm) else ''
+        out[i] = (got, c)
+    return out
+
+
 def api_rows():
     """(rows shaped like the CSV export, date) from scopus_docs.json; ([], '') when there is no API copy"""
     path = os.path.join(OUT, 'scopus_docs.json')
     if not os.path.exists(path):
         return [], ''
     D = json.load(open(path, encoding='utf-8'))
-    # «;» separates affiliations in the export; Scopus sends no country for a few profiles
-    affs = [', '.join(x.replace(';', ',') for x in a if x) for a in D['affs']]
+    named = api_institutions(D['affs'])
     rows = []
     for d in D['docs']:
         r = dict(zip(D['cols'], d))
-        r['Affiliations'] = '; '.join(affs[i] for i in r.pop('affs'))
+        r['_inst'] = [named[i] for i in r.pop('affs')]
         rows.append(r)
     return rows, D.get('updated', '')
 
@@ -130,8 +156,14 @@ def load_rows():
         r = by_eid.get(x.get('EID'))
         if r is None:
             rows.append(x)
-        elif not r['Affiliations']:
+            continue
+        if not r['_inst'] or len(r['_inst']) >= 80:   # the API stops at 100 authors: the export has them all
+            r['_inst'] = None
             r['Affiliations'] = x.get('Affiliations') or ''
+            continue
+        unnamed = {c for nm, c in r['_inst'] if not nm and c}
+        if unnamed:   # the export names the university of these units
+            r['_inst'] += [g for g in map(institution, (x.get('Affiliations') or '').split(';')) if g and g[1] in unnamed]
     return rows, f'Scopus API {date}'
 
 
@@ -152,6 +184,15 @@ def build():
         except ValueError:
             y = 0
         inst, ctry = set(), set()
+        for nm, c in r.get('_inst') or []:
+            if c in ISO:
+                ctry.add(c)
+            if not nm or c not in ISO or HOME.search(nm):
+                continue
+            k = key(nm)
+            names[k][nm] += 1
+            country_of.setdefault(k, Counter())[c] += 1
+            inst.add(k)
         for a in (r.get('Affiliations') or '').split(';'):
             got = institution(a)
             if not got:
