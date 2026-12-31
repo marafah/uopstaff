@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-30T22:11:49Z",
-"checked": "2026-12-30T22:11:49Z",
+"updated": "2026-12-31T11:05:32Z",
+"checked": "2026-12-31T11:05:32Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1523,
@@ -34393,7 +34393,7 @@
 "department": "علم الحاسوب",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 3,
+"registered": 4,
 "capacity": 30,
 "meetings": [
 {
@@ -36339,7 +36339,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -36506,7 +36506,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -36537,7 +36537,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 24,
 "meetings": [
 {
@@ -36568,7 +36568,7 @@
 "department": "أمن المعلومات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 24,
 "meetings": [
 {
