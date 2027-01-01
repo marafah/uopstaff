@@ -1,5 +1,5 @@
 {
-"updated": "2027-01-01T08:28:15Z",
+"updated": "2027-01-01T10:17:32Z",
 "main_line": "+96265799555",
 "main_line_display": "06 5799555",
 "faculties": [
@@ -196,6 +196,13 @@
 "مدير"
 ],
 "sources": [
+{
+"key": "academic_api",
+"name": "الهيئة التدريسية – خدمة الملفات الأكاديمية",
+"kind": "academic",
+"url": "https://services.uop.edu.jo/InstructorProfile/Services/api/MemberInfo/GetFaculty?fact=0&deptID=0",
+"count": 316
+},
 {
 "key": "admin_boardoftrustees",
 "name": "الكادر الإداري – مجلس الأمناء",
@@ -443,18 +450,9 @@
 "url": "https://www.uop.edu.jo/Ar/BoardofTrustees/Pages/AllStaff.aspx?staffid=2",
 "count": 14,
 "faculty": "boardoftrustees"
-},
-{
-"key": "academic_api",
-"name": "الهيئة التدريسية – خدمة الملفات الأكاديمية",
-"kind": "academic",
-"url": "https://services.uop.edu.jo/InstructorProfile/Services/api/MemberInfo/GetFaculty?fact=0&deptID=0",
-"count": 316
 }
 ],
-"failed": [
-"academic: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
-],
+"failed": [],
 "members": [
 {
 "id": "B:boardoftrustees:1",
