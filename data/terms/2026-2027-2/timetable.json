@@ -1,6 +1,6 @@
 {
-"updated": "2027-01-02T06:32:01Z",
-"checked": "2027-01-02T06:32:01Z",
+"updated": "2027-01-02T14:35:55Z",
+"checked": "2027-01-02T14:35:55Z",
 "source": "https://edugate.uop.edu.jo/timetable",
 "term": "الفصل الثاني 2027/2026",
 "count": 1523,
@@ -8549,7 +8549,7 @@
 "department": "التصميم الداخلي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 0,
 "capacity": 23,
 "meetings": [
 {
@@ -8623,7 +8623,7 @@
 "department": "التصميم الداخلي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 23,
 "meetings": [
 {
@@ -12572,7 +12572,7 @@
 "department": "ادارة الأعمال",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 40,
 "meetings": [
 {
@@ -12794,7 +12794,7 @@
 "department": "ادارة الأعمال",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 40,
 "meetings": [
 {
@@ -17697,7 +17697,7 @@
 "department": "التسويق الرقمي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 4,
+"registered": 5,
 "capacity": 40,
 "meetings": [
 {
@@ -35716,7 +35716,7 @@
 "department": "هندسة البرمجيات",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 10,
 "meetings": [
 {
@@ -37457,7 +37457,7 @@
 "department": "علم البيانات والذكاء الاصطناعي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 0,
+"registered": 1,
 "capacity": 24,
 "meetings": [
 {
@@ -37630,7 +37630,7 @@
 "department": "علم البيانات والذكاء الاصطناعي",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 1,
+"registered": 2,
 "capacity": 30,
 "meetings": [
 {
@@ -45553,7 +45553,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 10,
+"registered": 11,
 "capacity": 80,
 "meetings": [
 {
@@ -47397,7 +47397,7 @@
 "department": "العلوم الأساسية - متطلبات الجامعة",
 "degree": "البكالوريوس",
 "study_type": "صباحي",
-"registered": 5,
+"registered": 6,
 "capacity": 80,
 "meetings": [
 {
